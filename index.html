@@ -92,6 +92,26 @@ article.read h2{margin-top:6px}
 .back{background:none;border:0;padding:0;color:var(--danube);font-weight:600;cursor:pointer;margin-bottom:16px}
 .about{margin-top:28px;padding:18px;border-radius:12px;background:var(--danube-soft);display:grid;gap:6px}
 .about p{margin:0;max-width:65ch}
+.tag.pick{background:var(--ochre-soft);color:var(--ochre);border-color:transparent;font-weight:600}
+.job.featured{border-color:color-mix(in srgb,var(--ochre) 45%,var(--line))}
+.news{margin-top:28px;padding:20px;border-radius:12px;background:var(--surface);border:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.news>div{min-width:0;flex:1 1 300px;display:grid;gap:4px}
+.news p{margin:0;color:var(--muted);font-size:.92rem;max-width:60ch}
+.contact-box{margin-top:28px;padding:22px;border-radius:12px;background:var(--surface);border:1px solid var(--line);display:grid;gap:6px}
+.contact-box form{display:grid;gap:14px;margin-top:10px;max-width:640px}
+.contact-box label{display:grid;gap:6px;font-weight:600;font-size:.9rem;min-width:0}
+.contact-box input,.contact-box select,.contact-box textarea{width:100%;min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-weight:400}
+.contact-box textarea{resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.row2{grid-template-columns:1fr}}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.ct-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.ct-actions .book{margin-top:0}
+.ct-status{font-size:.88rem;color:var(--muted)}
+.ct-status.ok{color:var(--danube);font-weight:600}
+.ct-status.err{color:var(--ochre);font-weight:600}
+.ct-privacy{margin:0;font-size:.8rem;color:var(--muted)}
+.book:disabled{opacity:.6;cursor:wait}
 .hired-line{margin:22px 0 0;font-size:.92rem;color:var(--muted)}
 .hired-line a{font-weight:600}
 .story h1{margin:6px 0 14px}
@@ -145,7 +165,8 @@ footer p{margin:0 0 6px;max-width:75ch}
     <button class="more" id="more" hidden data-i18n="more"></button>
     <!-- Ad slot: paste an ad code here later and remove "hidden" -->
     <div class="ad-slot" id="ad-slot" hidden></div>
-    <p class="hired-line"><span data-i18n="hiredLine"></span> <a href="#o-meni" data-i18n="hiredLink"></a></p>
+    <p class="hired-line"><span data-i18n="hiredLine"></span> <a href="#o-meni" data-contact="hired" data-i18n="hiredLink"></a></p>
+    <div class="news" data-news></div>
     <div class="about">
       <h3 data-i18n="aboutTitle"></h3>
       <p data-i18n="aboutText"></p>
@@ -177,11 +198,29 @@ footer p{margin:0 0 6px;max-width:75ch}
       <div id="story-body"></div>
     </article>
     <div class="grid" id="feedback"></div>
+    <section class="contact-box" id="kontakt" aria-labelledby="contact-title">
+      <h2 id="contact-title" data-i18n="ctTitle"></h2>
+      <p class="lede" data-i18n="ctLede"></p>
+      <form id="contact-form" novalidate>
+        <div class="row2">
+          <label><span data-i18n="ctName"></span><input id="ct-name" name="name" autocomplete="name" required></label>
+          <label><span data-i18n="ctEmail"></span><input id="ct-email" name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <label><span data-i18n="ctTopic"></span><select id="ct-topic" name="topic"></select></label>
+        <label><span data-i18n="ctMsg"></span><textarea id="ct-msg" name="message" rows="6" required></textarea></label>
+        <input type="checkbox" id="ct-bot" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="ct-actions"><button class="book" id="ct-send" type="submit" data-i18n="ctSend"></button><span class="ct-status" id="ct-status" role="status"></span></div>
+        <p class="ct-privacy" data-i18n="ctPrivacy"></p>
+      </form>
+      <p class="book-note" id="ct-soon" hidden data-i18n="ctSoon"></p>
+    </section>
+    <div class="news" data-news></div>
   </section>
 </main>
 
 <footer><div class="wrap">
   <p data-i18n-html="foot1"></p>
+  <p><a href="#o-meni" data-contact="question" data-i18n="footContact"></a></p>
   <p data-i18n="foot2"></p>
 </div></footer>
 
@@ -197,6 +236,10 @@ const PRICES = { resume: "", interview: "", coaching: "" };
 const FEEDBACK_FORM_URL = "";
 const HIRED_FORM_URL = "";
 const CONTACT_EMAIL = "";
+/* NEWSLETTER_URL: link to your newsletter signup page (for example a Kit landing page). */
+const NEWSLETTER_URL = "";
+/* WEB3FORMS_KEY: the access key Web3Forms emails you. Messages from the contact form go to that email. */
+const WEB3FORMS_KEY = "";
 /* ============================================= */
 
 const T = {
@@ -223,9 +266,16 @@ const T = {
          "Znam kako severnoamerički poslodavci biraju kandidate, a kao sertifikovani Erickson coach mogu da pomognem onima koji žele ličnu podršku. Pretraga poslova će uvek ostati besplatna."],
   fbTitle:"Pošaljite utisak",fbText:"Šta vam koristi, šta nedostaje, koji poslovi bi vam trebali? Svaki komentar pomaže da platforma bude bolja.",fbBtn:"Pošalji utisak",
   hiredTitle:"Dobili ste posao?",hiredText:"Ako ste našli posao preko Globalnih Poslova, javite mi. Vaša priča može da ohrabri nekog drugog da se prijavi.",hiredBtn:"Podelite svoju priču",
+  pick:"★ Preporuka Globalnih Poslova",
+  newsTitle:"Bilten Globalnih Poslova",newsText:"Prijavite se i saznajte prvi za nove ponude, savete za karijeru i strategije traženja posla. Otprilike jednom mesečno. Bez spama, odjava jednim klikom.",newsBtn:"Prijavi se na bilten",newsSoon:"Prijava na bilten uskoro.",
+  ctTitle:"Javite se",ctLede:"Pitanje, predlog, posao koji želite da podelite ili priča o novom poslu? Pišite mi, odgovaram lično.",
+  ctName:"Ime",ctEmail:"Email",ctTopic:"Tema",ctMsg:"Poruka",ctSend:"Pošalji poruku",
+  ctTopics:{question:"Pitanje",feedback:"Utisak o sajtu",hired:"Dobio/la sam posao",coaching:"Coaching i podrška",job:"Imam posao za oglas",other:"Nešto drugo"},
+  ctSending:"Šaljem…",ctOk:"Hvala! Poruka je poslata. Odgovoriću vam na email.",ctErr:"Poruka nije poslata. Proverite internet vezu i pokušajte ponovo.",
+  ctInvalid:"Popunite ime, ispravan email i poruku.",ctPrivacy:"Vaš email koristim samo da vam odgovorim.",ctSoon:"Kontakt forma uskoro.",
   formSoon:"Obrazac uskoro.",emailLabel:"Ili pišite na:",
   book:"Zakaži termin",bookNote:"Zakazivanje uskoro.",priceTbd:"Cena uskoro",
-  foot1:'Oglasi: <a href="https://jobicy.com" target="_blank" rel="noopener">Jobicy</a> i <a href="https://remoteok.com" target="_blank" rel="noopener">Remote OK</a>. Svaki oglas vodi na originalni izvor.',foot2:"© 2026 Globalni Poslovi"},
+  foot1:'Oglasi: <a href="https://jobicy.com" target="_blank" rel="noopener">Jobicy</a> i <a href="https://remoteok.com" target="_blank" rel="noopener">Remote OK</a>. Svaki oglas vodi na originalni izvor.',foot2:"© 2026 Globalni Poslovi",footContact:"Kontakt"},
  en:{navJobs:"Jobs",navArticles:"Guides",navCoaching:"Support",navAbout:"About",
   heroTitle:"Jobs you can do from Serbia",
   heroLede:"Remote, asynchronous roles at international companies, filtered so you only see the ones that accept candidates in Serbia. Searching is free, always.",
@@ -249,9 +299,16 @@ const T = {
          "I know how North American employers choose candidates, and as a trained Erickson coach I can help people who want individual support. Searching for jobs here will always stay free."],
   fbTitle:"Share your feedback",fbText:"What's useful, what's missing, what jobs would you like to see? Every comment helps make the platform better.",fbBtn:"Send feedback",
   hiredTitle:"Got a job?",hiredText:"If you found a job through Globalni Poslovi, let me know. Your story can encourage someone else to apply.",hiredBtn:"Share your story",
+  pick:"★ Recommended by Globalni Poslovi",
+  newsTitle:"The Globalni Poslovi newsletter",newsText:"Sign up to be the first to find out about new offers, career tips and job search strategies. About once a month. No spam, unsubscribe in one click.",newsBtn:"Subscribe",newsSoon:"Newsletter signup coming soon.",
+  ctTitle:"Get in touch",ctLede:"A question, a suggestion, a job you'd like to share, or news about a new job? Write to me. I reply personally.",
+  ctName:"Name",ctEmail:"Email",ctTopic:"Topic",ctMsg:"Message",ctSend:"Send message",
+  ctTopics:{question:"Question",feedback:"Feedback on the site",hired:"I got a job",coaching:"Coaching and support",job:"I have a job to post",other:"Something else"},
+  ctSending:"Sending…",ctOk:"Thank you! Your message was sent. I'll reply by email.",ctErr:"Your message wasn't sent. Check your connection and try again.",
+  ctInvalid:"Please fill in your name, a valid email and a message.",ctPrivacy:"I use your email only to reply to you.",ctSoon:"Contact form coming soon.",
   formSoon:"Form coming soon.",emailLabel:"Or write to:",
   book:"Book a session",bookNote:"Booking coming soon.",priceTbd:"Price coming soon",
-  foot1:'Listings: <a href="https://jobicy.com" target="_blank" rel="noopener">Jobicy</a> and <a href="https://remoteok.com" target="_blank" rel="noopener">Remote OK</a>. Every listing links to its original source.',foot2:"© 2026 Globalni Poslovi"}
+  foot1:'Listings: <a href="https://jobicy.com" target="_blank" rel="noopener">Jobicy</a> and <a href="https://remoteok.com" target="_blank" rel="noopener">Remote OK</a>. Every listing links to its original source.',foot2:"© 2026 Globalni Poslovi",footContact:"Contact"}
 };
 
 const CATS = [
@@ -305,7 +362,7 @@ function applyLang() {
   document.querySelectorAll("[data-i18n-html]").forEach(el => el.innerHTML = T[lang][el.dataset.i18nHtml]);
   document.querySelectorAll("[data-i18n-ph]").forEach(el => el.placeholder = T[lang][el.dataset.i18nPh]);
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
-  renderCats(); renderJobs(); renderArticles(); renderServices(); renderAbout();
+  renderCats(); renderJobs(); renderArticles(); renderServices(); renderAbout(); renderNews();
   const full = $("article-full"); if (!full.hidden) openArticle(+full.dataset.idx);
 }
 
@@ -331,14 +388,15 @@ function renderJobs() {
   $("jobs").innerHTML = list.slice(0, shown).map(j => {
     const c = CATS.find(x => x.id === j.category) || CATS[CATS.length - 1];
     const cur = j.currency ? j.currency + " " : "";
-    const sal = j.salaryMin ? `${cur}${fmt(j.salaryMin)}${j.salaryMax && j.salaryMax !== j.salaryMin ? "–" + fmt(j.salaryMax) : ""}${L.perYear}` : L.noSal;
+    const sal = j.salaryText ? j.salaryText : j.salaryMin ? `${cur}${fmt(j.salaryMin)}${j.salaryMax && j.salaryMax !== j.salaryMin ? "–" + fmt(j.salaryMax) : ""}${L.perYear}` : L.noSal;
     const d = daysAgo(j.published);
     const url = String(j.url || "").startsWith("https://") ? j.url : "#";
-    return `<div class="job"><div>
+    return `<div class="job${j.featured ? " featured" : ""}"><div>
       <h3>${esc(j.title)}</h3>
       <div class="co">${esc(j.company)}${d !== null ? " · " + esc(L.days(d)) : ""}</div>
       ${j.excerpt ? `<p class="ex">${esc(j.excerpt)}</p>` : ""}
       <div class="tags">
+        ${j.featured ? `<span class="tag pick">${esc(L.pick)}</span>` : ""}
         <span class="tag ok">✓ ${esc(j.eligible === "anywhere" ? L.okAnywhere : L.okEurope)}</span>
         ${j.async ? `<span class="tag ok">${esc(L.async)}</span>` : ""}
         <span class="tag">${esc(c[lang])}</span>
@@ -346,7 +404,7 @@ function renderJobs() {
       </div></div>
       <div class="side"><span class="sal">${esc(sal)}</span>
         <a class="apply" href="${esc(url)}" target="_blank" rel="noopener">${esc(L.apply)} ↗</a>
-        <span class="src">${esc(L.via)}: <a href="${esc(j.sourceUrl)}" target="_blank" rel="noopener">${esc(j.source)}</a></span></div></div>`;
+        <span class="src">${esc(L.via)}: ${j.sourceUrl ? `<a href="${esc(j.sourceUrl)}" target="_blank" rel="noopener">${esc(j.source)}</a>` : esc(j.source)}</span></div></div>`;
   }).join("");
   $("more").hidden = list.length <= shown;
 }
@@ -380,12 +438,25 @@ function renderServices() {
 function renderAbout() {
   const L = T[lang];
   $("story-body").innerHTML = L.story.map(p => `<p>${esc(p)}</p>`).join("");
-  const card = (title, text, btn, url) => `<div class="card">
+  const card = (title, text, btn, url, topic) => `<div class="card">
     <h3>${esc(title)}</h3><p>${esc(text)}</p>
     ${url ? `<a class="book" href="${esc(url)}" target="_blank" rel="noopener">${esc(btn)}</a>`
+          : WEB3FORMS_KEY ? `<button class="book" type="button" data-topic="${topic}">${esc(btn)}</button>`
           : `<span class="book-note">${esc(L.formSoon)}</span>`}
     ${CONTACT_EMAIL ? `<span class="contact">${esc(L.emailLabel)} <b>${esc(CONTACT_EMAIL)}</b></span>` : ""}</div>`;
-  $("feedback").innerHTML = card(L.fbTitle, L.fbText, L.fbBtn, FEEDBACK_FORM_URL) + card(L.hiredTitle, L.hiredText, L.hiredBtn, HIRED_FORM_URL || FEEDBACK_FORM_URL);
+  $("feedback").innerHTML = card(L.fbTitle, L.fbText, L.fbBtn, FEEDBACK_FORM_URL, "feedback") + card(L.hiredTitle, L.hiredText, L.hiredBtn, HIRED_FORM_URL || FEEDBACK_FORM_URL, "hired");
+  const sel = $("ct-topic"), cur = sel.value;
+  sel.innerHTML = Object.entries(L.ctTopics).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("");
+  if (cur) sel.value = cur;
+  $("contact-form").hidden = !WEB3FORMS_KEY; $("ct-soon").hidden = !!WEB3FORMS_KEY;
+}
+
+function renderNews() {
+  const L = T[lang];
+  const html = `<div><h3>${esc(L.newsTitle)}</h3><p>${esc(L.newsText)}</p></div>` +
+    (NEWSLETTER_URL ? `<a class="book" href="${esc(NEWSLETTER_URL)}" target="_blank" rel="noopener">${esc(L.newsBtn)}</a>`
+                    : `<span class="book-note">${esc(L.newsSoon)}</span>`);
+  document.querySelectorAll("[data-news]").forEach(el => el.innerHTML = html);
 }
 
 function route() {
@@ -401,9 +472,37 @@ document.addEventListener("click", e => {
   const g = e.target.closest("[data-geo]");
   if (g) { geo = g.dataset.geo; shown = PAGE; document.querySelectorAll("[data-geo]").forEach(b => b.setAttribute("aria-pressed", b === g)); renderJobs(); return; }
   const c = e.target.closest("[data-cat]"); if (c) { cat = c.dataset.cat; shown = PAGE; renderCats(); renderJobs(); return; }
+  const cl = e.target.closest("[data-contact]");
+  if (cl && WEB3FORMS_KEY) {
+    e.preventDefault(); if (location.hash !== "#o-meni") { location.hash = "o-meni"; route(); }
+    $("ct-topic").value = cl.dataset.contact; $("kontakt").scrollIntoView({block: "start"}); $("ct-name").focus({preventScroll: true}); return;
+  }
+  const tb = e.target.closest("[data-topic]");
+  if (tb) { $("ct-topic").value = tb.dataset.topic; $("kontakt").scrollIntoView({behavior: "smooth", block: "start"}); $("ct-name").focus({preventScroll: true}); return; }
   const a = e.target.closest("[data-art]"); if (a) { openArticle(+a.dataset.art); return; }
 });
 ["q", "sort", "async-only"].forEach(id => $(id).addEventListener("input", () => { shown = PAGE; renderJobs(); }));
+$("contact-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const L = T[lang], st = $("ct-status"), btn = $("ct-send");
+  const name = $("ct-name").value.trim(), email = $("ct-email").value.trim(), msg = $("ct-msg").value.trim();
+  if (!name || !msg || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { st.className = "ct-status err"; st.textContent = L.ctInvalid; return; }
+  if ($("ct-bot").checked) return;
+  const topic = T.en.ctTopics[$("ct-topic").value] || "Message";
+  btn.disabled = true; st.className = "ct-status"; st.textContent = L.ctSending;
+  try {
+    const r = await fetch("https://api.web3forms.com/submit", {
+      method: "POST", headers: {"Content-Type": "application/json", "Accept": "application/json"},
+      body: JSON.stringify({access_key: WEB3FORMS_KEY, subject: `Globalni Poslovi: ${topic}`, from_name: "Globalni Poslovi",
+        name, email, replyto: email, topic, message: msg, language: lang})
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || d.success === false) throw new Error(d.message || r.status);
+    st.className = "ct-status ok"; st.textContent = L.ctOk; e.target.reset();
+  } catch (err) {
+    st.className = "ct-status err"; st.textContent = L.ctErr;
+  } finally { btn.disabled = false; }
+});
 $("more").addEventListener("click", () => { shown += PAGE; renderJobs(); });
 window.addEventListener("hashchange", route);
 
