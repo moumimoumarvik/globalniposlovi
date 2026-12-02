@@ -41,6 +41,14 @@ nav a[aria-current="page"]{background:var(--danube-soft);color:var(--danube)}
 .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .lang button{border:0;background:none;padding:5px 11px;cursor:pointer;font-weight:600;font-size:.8rem;letter-spacing:.06em;color:var(--muted)}
 .lang button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+@media (max-width:620px){
+  .bar{gap:8px 12px;padding-block:10px 6px}
+  .lang{margin-left:auto}
+  nav{order:3;flex-basis:100%;min-width:0;gap:0;flex-wrap:nowrap;overflow-x:auto}
+  nav a:first-child{padding-left:0}
+  nav a[aria-current="page"]:first-child{padding-left:12px}
+  nav a{padding:6px 12px;white-space:nowrap}
+}
 main{padding-block:28px 56px}
 h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;text-wrap:balance;margin:0}
 h1{font-size:clamp(1.8rem,4.6vw,2.7rem);line-height:1.08;font-weight:800}
@@ -73,7 +81,7 @@ h3{font-size:1.08rem;font-weight:700;line-height:1.3}
 .sal{font-weight:600;font-variant-numeric:tabular-nums;font-size:.9rem;white-space:nowrap}
 .src{font-size:.75rem;color:var(--muted)}
 .apply{display:inline-block;border-radius:8px;padding:6px 12px;font-size:.85rem;font-weight:600;background:var(--ink);color:var(--paper);text-decoration:none;white-space:nowrap}
-@media (max-width:560px){.job{grid-template-columns:1fr}.side{text-align:left;justify-items:start;grid-auto-flow:column;align-items:center;justify-content:start;gap:12px}}
+@media (max-width:560px){.job{grid-template-columns:1fr}.side{text-align:left;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}}
 .empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
 .more{margin:16px auto 0;display:block;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 18px;font-weight:600;cursor:pointer}
 .ad-slot{margin:20px 0;min-height:90px;border:1px dashed var(--line);border-radius:12px}
@@ -114,6 +122,7 @@ article.read h2{margin-top:6px}
 .book:disabled{opacity:.6;cursor:wait}
 .hired-line{margin:22px 0 0;font-size:.92rem;color:var(--muted)}
 .hired-line a{font-weight:600}
+.story{max-width:none}
 .story h1{margin:6px 0 14px}
 .story p{line-height:1.65}
 .contact{font-size:.85rem;color:var(--muted)}
@@ -294,7 +303,7 @@ const T = {
   hiredLine:"Got a job through Globalni Poslovi?",hiredLink:"Let me know →",
   storyKicker:"Why I'm doing this",storyTitle:"Job opportunities shouldn't depend on who you know",
   story:["I'm Maja Jeremić. I was born in Belgrade and moved to the United States at eleven. I earned a master's degree at USC and built a career in business development, partnerships and government affairs.",
-         "I recently spent a year in Belgrade and tried to find a job with a decent wage. Despite a my degree and experience, it was hard. I also saw how opportunities work when they're scarce: favors become a currency, and asking for help creates a debt. Many capable people are shut out simply because they don't know the right people.",
+         "I recently spent a year in Belgrade and tried to find a job with a decent wage. Despite my degree and experience, it was hard. I also saw how opportunities work when they're scarce: favors become a currency, and asking for help creates a debt. Many capable people are shut out simply because they don't know the right people.",
          "International companies that hire remotely bypass that system. Globalni Poslovi exists to make those opportunities visible and free, so access depends on skill and preparation rather than connections.",
          "I know how North American employers choose candidates, and as a trained Erickson coach I can help people who want individual support. Searching for jobs here will always stay free."],
   fbTitle:"Share your feedback",fbText:"What's useful, what's missing, what jobs would you like to see? Every comment helps make the platform better.",fbBtn:"Send feedback",
@@ -326,7 +335,7 @@ const ARTS = [
  {k:{sr:"CV",en:"Resume"},m:1,
   t:{sr:"Severnoamerički CV: jedna strana, rezultati, bez fotografije",en:"The North American resume: one page, results, no photo"},
   s:{sr:"Zašto vaš evropski CV možda gubi poene i kako da ga prilagodite za tri koraka.",en:"Why a European-style CV can lose points, and how to adapt it in three steps."},
-  b:{sr:["U Severnoj Americi CV je kratak marketinški dokument, ne potpuna biografija. Svrha CV-a je da budete pozvani na intervju gde cete imati priliku da ispričate više o vašim sposobnostima. Poslodavci ga često pregledaju za manje od minut.","<b>Bez ličnih podataka.</b> Ne navodite fotografiju, datum rođenja, bračni status ni JMBG. Ime, grad, email i LinkedIn su dovoljni.","<b>Rezultati umesto zaduženja.</b> Umesto „Odgovorna za komunikaciju sa klijentima“ napišite šta se promenilo: „Smanjila vreme odgovora klijentima sa 48 na 12 sati.“","<b>Jedna strana za manje od 10 godina iskustva.</b> Izbacite stare poslove koji nisu vezani za poziciju na koju se prijavljujete."],
+  b:{sr:["U Severnoj Americi CV je kratak marketinški dokument, ne potpuna biografija. Svrha CV-a je da budete pozvani na intervju gde ćete imati priliku da ispričate više o vašim sposobnostima. Poslodavci ga često pregledaju za manje od minut.","<b>Bez ličnih podataka.</b> Ne navodite fotografiju, datum rođenja, bračni status ni JMBG. Ime, grad, email i LinkedIn su dovoljni.","<b>Rezultati umesto zaduženja.</b> Umesto „Odgovorna za komunikaciju sa klijentima“ napišite šta se promenilo: „Smanjila vreme odgovora klijentima sa 48 na 12 sati.“","<b>Jedna strana za manje od 10 godina iskustva.</b> Izbacite stare poslove koji nisu vezani za poziciju na koju se prijavljujete."],
      en:["In North America a resume is a short marketing document, not a full biography. Employers often scan it in under a minute. The purpose of the resume is to get invited to an interview where you get the chance to tell the story.","<b>No personal details.</b> Leave out your photo, date of birth, marital status and national ID number. Name, city, email and LinkedIn are enough.","<b>Results instead of duties.</b> Instead of “Responsible for client communication,” write what changed: “Cut client response time from 48 to 12 hours by implementing....”","<b>One page under 10 years of experience.</b> Remove older roles that don't relate to the job you're applying for."]}},
  {k:{sr:"Asinhroni rad",en:"Async work"},m:1,
   t:{sr:"Kako se piše dobar asinhroni update",en:"How to write a good async update"},
