@@ -13,7 +13,9 @@ Source rules this script follows:
 - Remote OK: link back to the Remote OK listing and name Remote OK as source.
 """
 
+import csv
 import html
+import io
 import json
 import re
 import time
@@ -26,6 +28,10 @@ OUT_FILE = Path(__file__).resolve().parent.parent / "data" / "jobs.json"
 MAX_AGE_DAYS = 30          # drop listings older than this
 INCLUDE_UNCLEAR = False    # True = also show jobs with vague locations ("Remote")
 USER_AGENT = "globalniposlovi.com job aggregator (contact via site)"
+
+# Your own job picks: paste the "Publish to web" CSV link of your Google Sheet
+# between the quotes. Leave empty to turn this off.
+MY_JOBS_SHEET_CSV = ""
 
 JOBICY_URL = "https://jobicy.com/api/v2/remote-jobs"
 REMOTEOK_URL = "https://remoteok.com/api"
@@ -211,11 +217,91 @@ def remoteok_jobs():
     return out
 
 
+def fetch_text(url):
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        return resp.read().decode("utf-8-sig")
+
+
+def parse_day(value):
+    """Accept 2026-12-31 or 31.12.2026 (Serbian style). Returns a date or None."""
+    value = (value or "").strip().rstrip(".")
+    for fmt in ("%Y-%m-%d", "%d.%m.%Y", "%d. %m. %Y", "%d/%m/%Y"):
+        try:
+            return datetime.strptime(value, fmt).date()
+        except ValueError:
+            pass
+    return None
+
+
+CATEGORY_NAMES = {
+    "admin": ["admin", "admin support", "administracija"],
+    "support": ["support", "customer support", "korisnička podrška", "korisnicka podrska", "podrška", "podrska"],
+    "marketing": ["marketing", "marketing & sales", "marketing i prodaja", "sales", "prodaja"],
+    "design": ["design", "dizajn"],
+    "ops": ["ops", "operations", "operations & management", "operacije", "operacije i menadžment", "menadžment"],
+    "writing": ["writing", "writing & content", "pisanje", "pisanje i sadržaj", "sadržaj", "content"],
+    "software": ["software", "softver", "it", "programming", "programiranje"],
+    "other": ["other", "ostalo"],
+}
+
+
+def my_jobs(today=None, text=None):
+    """Jobs Maja adds herself, from a published Google Sheet (CSV)."""
+    if not MY_JOBS_SHEET_CSV and text is None:
+        return None
+    today = today or datetime.now(timezone.utc).date()
+    if text is None:
+        try:
+            text = fetch_text(MY_JOBS_SHEET_CSV)
+        except Exception as exc:
+            print(f"Your job sheet could not be read ({exc})")
+            return None
+    out = []
+    for n, row in enumerate(csv.DictReader(io.StringIO(text)), start=2):
+        row = {(k or "").strip().lower(): (v or "").strip() for k, v in row.items()}
+        title, link = row.get("title", ""), row.get("link", "")
+        if not title or not link:
+            continue
+        if not link.startswith("https://"):
+            print(f"Sheet row {n}: link must start with https:// - skipped")
+            continue
+        expires = parse_day(row.get("expires", ""))
+        if expires and expires < today:
+            continue
+        where = row.get("where", "").lower()
+        eligible = "europe" if any(w in where for w in ["europe", "evropa", "emea"]) else "anywhere"
+        cat_text = row.get("category", "").lower()
+        category = next((c for c, names in CATEGORY_NAMES.items() if cat_text in names), None) \
+            or categorize(cat_text, title)
+        out.append({
+            "id": f"mine-{n}-{re.sub(r'[^a-z0-9]+', '-', title.lower())[:40]}",
+            "title": title,
+            "company": row.get("company", ""),
+            "location": row.get("where", ""),
+            "type": row.get("type", ""),
+            "level": "",
+            "category": category,
+            "async": row.get("async", "").lower() in {"yes", "da", "y", "x", "true"},
+            "salaryMin": None, "salaryMax": None, "currency": None,
+            "salaryText": row.get("salary", ""),
+            "published": None,
+            "url": link,
+            "source": "Globalni Poslovi",
+            "sourceUrl": "",
+            "excerpt": plain_text(row.get("note", ""), 300),
+            "eligible": eligible,
+            "featured": True,
+        })
+    return out
+
+
 # ---------------------------------------------------------------- main
-def build(jobs, now=None):
+def build(jobs, now=None, featured=()):
     now = now or datetime.now(timezone.utc)
     cutoff = now - timedelta(days=MAX_AGE_DAYS)
-    seen, kept = set(), []
+    seen = {(j["title"].lower().strip(), j["company"].lower().strip()) for j in featured}
+    kept = []
     for job in jobs:
         if not job.get("url", "").startswith("https://"):
             continue
@@ -232,19 +318,26 @@ def build(jobs, now=None):
         job["published"] = job["published"].isoformat() if job["published"] else None
         kept.append(job)
     kept.sort(key=lambda j: j["published"] or "", reverse=True)
+    kept = list(featured) + kept   # your picks always come first
     return {"updated": now.isoformat(), "count": len(kept), "jobs": kept}
 
 
 def main():
+    mine = my_jobs()
+    if mine is None and MY_JOBS_SHEET_CSV and OUT_FILE.exists():
+        # Sheet unreachable today: keep yesterday's picks instead of dropping them
+        old = json.loads(OUT_FILE.read_text(encoding="utf-8")).get("jobs", [])
+        mine = [j for j in old if j.get("featured")]
+    mine = mine or []
     jobs = jobicy_jobs() + remoteok_jobs()
     if not jobs:
         # Both sources failed: keep yesterday's file rather than publish an empty board
         print("No jobs fetched; keeping existing jobs.json")
         return
-    result = build(jobs)
+    result = build(jobs, featured=mine)
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     OUT_FILE.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"Fetched {len(jobs)} jobs, kept {result['count']} open to Serbia")
+    print(f"Fetched {len(jobs)} jobs plus {len(mine)} of your own; showing {result['count']}")
 
 
 if __name__ == "__main__":
