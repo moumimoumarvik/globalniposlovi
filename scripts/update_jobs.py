@@ -1,0 +1,251 @@
+"""
+Daily job update for globalniposlovi.com
+
+Pulls remote jobs from Jobicy and Remote OK (both allow republishing with
+attribution), keeps only roles a person living in Serbia can take, sorts them
+into categories, flags async-friendly roles, and writes data/jobs.json.
+
+Uses only the Python standard library, so GitHub Actions needs no installs.
+
+Source rules this script follows:
+- Jobicy: credit Jobicy, keep the Jobicy job URL as the apply link, max 1
+  request per second, remove listings marked closed.
+- Remote OK: link back to the Remote OK listing and name Remote OK as source.
+"""
+
+import html
+import json
+import re
+import time
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+# ---------------------------------------------------------------- settings
+OUT_FILE = Path(__file__).resolve().parent.parent / "data" / "jobs.json"
+MAX_AGE_DAYS = 30          # drop listings older than this
+INCLUDE_UNCLEAR = False    # True = also show jobs with vague locations ("Remote")
+USER_AGENT = "globalniposlovi.com job aggregator (contact via site)"
+
+JOBICY_URL = "https://jobicy.com/api/v2/remote-jobs"
+REMOTEOK_URL = "https://remoteok.com/api"
+
+CATEGORY_RULES = [
+    # (category id, keywords matched against industry/tags/title, lowercase)
+    ("software",  ["engineer", "developer", "devops", "software", "programming", "backend",
+                   "frontend", "full stack", "fullstack", "qa ", "data scien", "machine learning", "sre"]),
+    ("design",    ["design", "ux", "ui ", "graphic", "illustrat", "creative"]),
+    ("marketing", ["marketing", "seo", "social media", "growth", "brand", "advertis", "sales", "business development"]),
+    ("writing",   ["writ", "content", "copy", "editor", "translat", "journalis"]),
+    ("support",   ["support", "customer", "success", "service", "help desk", "helpdesk"]),
+    ("admin",     ["admin", "assistant", "virtual assistant", "data entry", "receptionist", "secretar"]),
+    ("ops",       ["operations", "project", "product manag", "hr", "recruit", "people", "finance",
+                   "accounting", "coordinator", "logistics", "management"]),
+]
+
+ASYNC_KEYWORDS = ["async", "asynchronous", "flexible hours", "no core hours", "flexible schedule",
+                  "work whenever", "your own schedule", "set your own hours", "any time zone",
+                  "any timezone"]
+
+# Location wording that a person in Serbia can apply under
+ANYWHERE_WORDS = ["anywhere", "worldwide", "global", "world wide"]
+EUROPE_WORDS = ["europe", "emea", "serbia", "balkans", "eastern europe", "cet"]
+# "EU" alone usually means EU work authorization, which Serbia does not have
+EU_ONLY_PATTERN = re.compile(r"\b(eu|european union)\b(?!rope)", re.I)
+
+
+# ---------------------------------------------------------------- helpers
+def fetch_json(url):
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def plain_text(value, limit=220):
+    """Strip HTML and shorten. Listings are shown as text only, never as HTML."""
+    if not value:
+        return ""
+    text = re.sub(r"<[^>]+>", " ", str(value))
+    text = html.unescape(re.sub(r"\s+", " ", text)).strip()
+    return text if len(text) <= limit else text[:limit].rsplit(" ", 1)[0] + "…"
+
+
+def as_text(value):
+    if isinstance(value, list):
+        return ", ".join(str(v) for v in value if v)
+    return str(value or "")
+
+
+def eligibility(location):
+    """Return 'anywhere', 'europe', 'unclear' or None (not open to Serbia)."""
+    loc = (location or "").lower().strip()
+    if not loc or loc in {"remote", "remote job", "100% remote"}:
+        return "unclear"
+    if any(w in loc for w in ANYWHERE_WORDS):
+        return "anywhere"
+    if "serbia" in loc:
+        return "europe"
+    if EU_ONLY_PATTERN.search(loc) and any(w in loc for w in ["only", "permit", "authori", "citizen"]):
+        return None  # needs EU work rights, which Serbia does not have
+    if any(re.search(rf"\b{re.escape(w)}\b", loc) for w in EUROPE_WORDS):
+        # "Europe" or "EMEA" is fine; a bare "EU" is not
+        if EU_ONLY_PATTERN.search(loc) and "europe" not in loc and "emea" not in loc:
+            return None
+        return "europe"
+    return None
+
+
+def categorize(*texts):
+    blob = " " + " ".join(t.lower() for t in texts if t) + " "
+    for cat, words in CATEGORY_RULES:
+        if any(w in blob for w in words):
+            return cat
+    return "other"
+
+
+def is_async(*texts):
+    blob = " ".join(t.lower() for t in texts if t)
+    return any(w in blob for w in ASYNC_KEYWORDS)
+
+
+def parse_date(value):
+    if value is None or value == "":
+        return None
+    try:
+        if isinstance(value, (int, float)):
+            return datetime.fromtimestamp(value, tz=timezone.utc)
+        value = str(value).replace("Z", "+00:00")
+        dt = datetime.fromisoformat(value)
+        return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    except (ValueError, OSError):
+        return None
+
+
+def money(value):
+    try:
+        n = int(float(value))
+        return n if n > 0 else None
+    except (TypeError, ValueError):
+        return None
+
+
+# ---------------------------------------------------------------- sources
+def jobicy_jobs():
+    """Fetch Jobicy by industry to get past the 100-job cap, 1 request every 2 s."""
+    raw = []
+    try:
+        industries = fetch_json(JOBICY_URL + "?get=industries")
+        slugs = [i.get("industrySlug") or i.get("slug") for i in industries.get("industries", [])]
+        slugs = [s for s in slugs if s]
+    except Exception as exc:  # fall back to one general request
+        print(f"Jobicy industries list unavailable ({exc}); using one request")
+        slugs = []
+
+    urls = [f"{JOBICY_URL}?count=100&industry={s}" for s in slugs] or [f"{JOBICY_URL}?count=100"]
+    for url in urls:
+        try:
+            raw.extend(fetch_json(url).get("jobs", []))
+        except Exception as exc:
+            print(f"Jobicy request failed: {url} ({exc})")
+        time.sleep(2)
+
+    out = []
+    for j in raw:
+        if str(j.get("status", "")).lower() == "closed" or j.get("closed") is True:
+            continue
+        title, company = j.get("jobTitle", ""), j.get("companyName", "")
+        industry = as_text(j.get("jobIndustry"))
+        excerpt = plain_text(j.get("jobExcerpt") or j.get("jobDescription"))
+        out.append({
+            "id": f"jobicy-{j.get('id')}",
+            "title": html.unescape(title),
+            "company": html.unescape(company),
+            "location": as_text(j.get("jobGeo")),
+            "type": as_text(j.get("jobType")),
+            "level": as_text(j.get("jobLevel")),
+            "category": categorize(industry, title),
+            "async": is_async(title, excerpt, plain_text(j.get("jobDescription"), 5000)),
+            "salaryMin": money(j.get("annualSalaryMin")),
+            "salaryMax": money(j.get("annualSalaryMax")),
+            "currency": j.get("salaryCurrency") or None,
+            "published": parse_date(j.get("pubDate")),
+            "url": j.get("url"),
+            "source": "Jobicy",
+            "sourceUrl": "https://jobicy.com",
+            "excerpt": excerpt,
+        })
+    return out
+
+
+def remoteok_jobs():
+    try:
+        data = fetch_json(REMOTEOK_URL)
+    except Exception as exc:
+        print(f"Remote OK request failed ({exc})")
+        return []
+    out = []
+    for j in data:
+        if not isinstance(j, dict) or "position" not in j:
+            continue  # first item is Remote OK's legal notice
+        title, company = j.get("position", ""), j.get("company", "")
+        tags = as_text(j.get("tags"))
+        desc = plain_text(j.get("description"), 5000)
+        out.append({
+            "id": f"remoteok-{j.get('id')}",
+            "title": html.unescape(title),
+            "company": html.unescape(company),
+            "location": j.get("location") or "",
+            "type": "",
+            "level": "",
+            "category": categorize(tags, title),
+            "async": is_async(title, tags, desc),
+            "salaryMin": money(j.get("salary_min")),
+            "salaryMax": money(j.get("salary_max")),
+            "currency": "USD" if money(j.get("salary_min")) else None,
+            "published": parse_date(j.get("date")) or parse_date(j.get("epoch")),
+            "url": j.get("url") or f"https://remoteok.com/remote-jobs/{j.get('slug', '')}",
+            "source": "Remote OK",
+            "sourceUrl": "https://remoteok.com",
+            "excerpt": plain_text(desc),
+        })
+    return out
+
+
+# ---------------------------------------------------------------- main
+def build(jobs, now=None):
+    now = now or datetime.now(timezone.utc)
+    cutoff = now - timedelta(days=MAX_AGE_DAYS)
+    seen, kept = set(), []
+    for job in jobs:
+        if not job.get("url", "").startswith("https://"):
+            continue
+        elig = eligibility(job["location"])
+        if elig is None or (elig == "unclear" and not INCLUDE_UNCLEAR):
+            continue
+        if job["published"] and job["published"] < cutoff:
+            continue
+        key = (job["title"].lower().strip(), job["company"].lower().strip())
+        if key in seen:
+            continue
+        seen.add(key)
+        job["eligible"] = elig
+        job["published"] = job["published"].isoformat() if job["published"] else None
+        kept.append(job)
+    kept.sort(key=lambda j: j["published"] or "", reverse=True)
+    return {"updated": now.isoformat(), "count": len(kept), "jobs": kept}
+
+
+def main():
+    jobs = jobicy_jobs() + remoteok_jobs()
+    if not jobs:
+        # Both sources failed: keep yesterday's file rather than publish an empty board
+        print("No jobs fetched; keeping existing jobs.json")
+        return
+    result = build(jobs)
+    OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
+    OUT_FILE.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"Fetched {len(jobs)} jobs, kept {result['count']} open to Serbia")
+
+
+if __name__ == "__main__":
+    main()

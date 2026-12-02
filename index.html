@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Globalni Poslovi – remote poslovi koje možete raditi iz Srbije</title>
+<meta name="description" content="Besplatna pretraga remote i asinhronih poslova u međunarodnim kompanijama koji primaju kandidate iz Srbije. Saveti za CV i intervju, i lična karijerna podrška.">
+<link rel="canonical" href="https://globalniposlovi.com/">
+<meta property="og:title" content="Globalni Poslovi">
+<meta property="og:description" content="Remote poslovi koje možete raditi iz Srbije. Besplatno.">
+<meta property="og:url" content="https://globalniposlovi.com/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --paper:#f5f6f3; --surface:#ffffff; --ink:#16212b; --muted:#5b6672; --line:#dde2e0;
+  --danube:#1c6b86; --danube-soft:#e3f0f4; --ochre:#b57d12; --ochre-soft:#fbf1dc; --focus:#1c6b86;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --paper:#10171d; --surface:#18222a; --ink:#e7ecee; --muted:#9aa7b1; --line:#2a3741;
+  --danube:#6fbcd6; --danube-soft:#16323d; --ochre:#e7b552; --ochre-soft:#33280f; --focus:#6fbcd6; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55}
+a{color:var(--danube)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:960px;margin:0 auto;padding-left:16px;padding-right:16px}
+header{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:12px}
+.brand{font-family:var(--display);font-weight:800;font-size:1.3rem;letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
+.brand span{color:var(--danube)}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav a{padding:6px 12px;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:500}
+nav a[aria-current="page"]{background:var(--danube-soft);color:var(--danube)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:none;padding:5px 11px;cursor:pointer;font-weight:600;font-size:.8rem;letter-spacing:.06em;color:var(--muted)}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+main{padding-block:28px 56px}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(1.8rem,4.6vw,2.7rem);line-height:1.08;font-weight:800}
+h2{font-size:1.45rem;font-weight:700}
+h3{font-size:1.08rem;font-weight:700;line-height:1.3}
+.lede{color:var(--muted);max-width:62ch;margin:10px 0 0}
+.intro{display:grid;gap:6px;margin-bottom:22px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:.88rem;color:var(--muted)}
+.facts b{color:var(--ink);font-weight:600}
+.geo-tabs{display:flex;flex-wrap:wrap;gap:0;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.geo-tabs button{border:0;background:none;padding:10px 14px;margin-bottom:-1px;cursor:pointer;font-weight:600;color:var(--muted);border-bottom:2px solid transparent}
+.geo-tabs button[aria-pressed="true"]{color:var(--danube);border-bottom-color:var(--danube)}
+.filters{display:grid;grid-template-columns:1fr auto;gap:10px;margin-bottom:12px}
+.filters input,.filters select{width:100%;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;cursor:pointer;font-size:.85rem;color:var(--muted)}
+.chip[aria-pressed="true"]{border-color:var(--danube);background:var(--danube-soft);color:var(--danube);font-weight:600}
+.toggle{display:inline-flex;align-items:center;gap:8px;font-size:.88rem;color:var(--muted);margin-bottom:14px;cursor:pointer}
+.toggle input{accent-color:var(--danube);width:16px;height:16px}
+.count{font-size:.85rem;color:var(--muted);margin-bottom:8px;font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;gap:4px 14px}
+.jobs{display:grid;gap:10px}
+.job{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:start}
+.job>div{min-width:0}
+.job .co{color:var(--muted);font-size:.9rem}
+.job .ex{color:var(--muted);font-size:.85rem;margin:6px 0 0;overflow-wrap:anywhere}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{font-size:.75rem;padding:2px 8px;border-radius:6px;background:var(--paper);color:var(--muted);border:1px solid var(--line)}
+.tag.ok{background:var(--danube-soft);color:var(--danube);border-color:transparent;font-weight:600}
+.side{text-align:right;display:grid;gap:6px;justify-items:end}
+.sal{font-weight:600;font-variant-numeric:tabular-nums;font-size:.9rem;white-space:nowrap}
+.src{font-size:.75rem;color:var(--muted)}
+.apply{display:inline-block;border-radius:8px;padding:6px 12px;font-size:.85rem;font-weight:600;background:var(--ink);color:var(--paper);text-decoration:none;white-space:nowrap}
+@media (max-width:560px){.job{grid-template-columns:1fr}.side{text-align:left;justify-items:start;grid-auto-flow:column;align-items:center;justify-content:start;gap:12px}}
+.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+.more{margin:16px auto 0;display:block;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 18px;font-weight:600;cursor:pointer}
+.ad-slot{margin:20px 0;min-height:90px;border:1px dashed var(--line);border-radius:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card p{margin:0;color:var(--muted);font-size:.92rem}
+.kicker{font-size:.72rem;text-transform:uppercase;letter-spacing:.09em;color:var(--danube);font-weight:600}
+.card button.link{align-self:flex-start;margin-top:auto;background:none;border:0;padding:0;color:var(--danube);font-weight:600;cursor:pointer}
+.price{font-family:var(--display);font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums}
+.price small{font-family:var(--body);font-size:.8rem;color:var(--muted);font-weight:400}
+.book{margin-top:auto;align-self:flex-start;background:var(--ink);color:var(--paper);border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer;text-decoration:none}
+.book-note{font-size:.8rem;color:var(--ochre);min-height:1.2em}
+article.read{max-width:65ch}
+article.read p{font-size:1rem}
+article.read h2{margin-top:6px}
+.back{background:none;border:0;padding:0;color:var(--danube);font-weight:600;cursor:pointer;margin-bottom:16px}
+.about{margin-top:28px;padding:18px;border-radius:12px;background:var(--danube-soft);display:grid;gap:6px}
+.about p{margin:0;max-width:65ch}
+.hired-line{margin:22px 0 0;font-size:.92rem;color:var(--muted)}
+.hired-line a{font-weight:600}
+.story h1{margin:6px 0 14px}
+.story p{line-height:1.65}
+.contact{font-size:.85rem;color:var(--muted)}
+.contact b{color:var(--ink);user-select:all}
+footer{border-top:1px solid var(--line);padding-block:20px;color:var(--muted);font-size:.82rem}
+footer p{margin:0 0 6px;max-width:75ch}
+@media (prefers-reduced-motion:no-preference){.job,.card{transition:border-color .15s}.job:hover,.card:hover{border-color:color-mix(in srgb,var(--danube) 45%,var(--line))}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap bar">
+  <a class="brand" href="#poslovi">Globalni<span>Poslovi</span></a>
+  <nav aria-label="Main">
+    <a href="#poslovi" data-route="poslovi" data-i18n="navJobs">Poslovi</a>
+    <a href="#saveti" data-route="saveti" data-i18n="navArticles">Saveti</a>
+    <a href="#podrska" data-route="podrska" data-i18n="navCoaching">Podrška</a>
+    <a href="#o-meni" data-route="o-meni" data-i18n="navAbout">O meni</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language">
+    <button id="lang-sr" data-lang="sr" aria-pressed="true">SR</button>
+    <button id="lang-en" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <section id="view-poslovi">
+    <div class="intro">
+      <h1 data-i18n="heroTitle">Poslovi koje možete raditi iz Srbije</h1>
+      <p class="lede" data-i18n="heroLede"></p>
+      <div class="facts"><span data-i18n-html="fact1"></span><span data-i18n-html="fact2"></span><span data-i18n-html="fact3"></span></div>
+    </div>
+    <div class="geo-tabs" role="group" aria-label="Location">
+      <button data-geo="all" aria-pressed="true" data-i18n="geoAll"></button>
+      <button data-geo="anywhere" aria-pressed="false" data-i18n="geoAnywhere"></button>
+      <button data-geo="europe" aria-pressed="false" data-i18n="geoEurope"></button>
+    </div>
+    <div class="filters">
+      <input id="q" type="search" data-i18n-ph="searchPh" aria-label="Search">
+      <select id="sort" aria-label="Sort">
+        <option value="new" data-i18n="sortNew"></option>
+        <option value="pay" data-i18n="sortPay"></option>
+      </select>
+    </div>
+    <div class="chips" id="cats" role="group" aria-label="Categories"></div>
+    <label class="toggle"><input type="checkbox" id="async-only"> <span data-i18n="asyncOnly"></span></label>
+    <div class="count" aria-live="polite"><span id="count"></span><span id="updated"></span></div>
+    <div class="jobs" id="jobs"></div>
+    <button class="more" id="more" hidden data-i18n="more"></button>
+    <!-- Ad slot: paste an ad code here later and remove "hidden" -->
+    <div class="ad-slot" id="ad-slot" hidden></div>
+    <p class="hired-line"><span data-i18n="hiredLine"></span> <a href="#o-meni" data-i18n="hiredLink"></a></p>
+    <div class="about">
+      <h3 data-i18n="aboutTitle"></h3>
+      <p data-i18n="aboutText"></p>
+    </div>
+  </section>
+
+  <section id="view-saveti" hidden>
+    <div id="article-list">
+      <div class="intro">
+        <h1 data-i18n="artTitle"></h1>
+        <p class="lede" data-i18n="artLede"></p>
+      </div>
+      <div class="grid" id="articles"></div>
+    </div>
+    <article class="read" id="article-full" hidden></article>
+  </section>
+
+  <section id="view-podrska" hidden>
+    <div class="intro">
+      <h1 data-i18n="coachTitle"></h1>
+      <p class="lede" data-i18n="coachLede"></p>
+    </div>
+    <div class="grid" id="services"></div>
+  </section>
+  <section id="view-o-meni" hidden>
+    <article class="read story">
+      <span class="kicker" data-i18n="storyKicker"></span>
+      <h1 data-i18n="storyTitle"></h1>
+      <div id="story-body"></div>
+    </article>
+    <div class="grid" id="feedback"></div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <p data-i18n-html="foot1"></p>
+  <p data-i18n="foot2"></p>
+</div></footer>
+
+<script>
+/* ================= EDIT HERE =================
+   BOOKING_URL: paste your booking page link (TidyCal, Calendly, etc.).
+   PRICES: replace "" with a price, e.g. "€40". Empty shows "price coming soon". */
+const BOOKING_URL = "";
+const PRICES = { resume: "", interview: "", coaching: "" };
+/* FEEDBACK_FORM_URL: link to a free form (Google Forms or Tally) for comments.
+   HIRED_FORM_URL: link to a form for people who got a job (can be the same form).
+   CONTACT_EMAIL: shown as a fallback so people can always reach you. */
+const FEEDBACK_FORM_URL = "";
+const HIRED_FORM_URL = "";
+const CONTACT_EMAIL = "";
+/* ============================================= */
+
+const T = {
+ sr:{navJobs:"Poslovi",navArticles:"Saveti",navCoaching:"Podrška",navAbout:"O meni",
+  heroTitle:"Poslovi koje možete raditi iz Srbije",
+  heroLede:"Remote i asinhroni poslovi iz međunarodnih kompanija, filtrirani tako da vidite samo one koji primaju kandidate iz Srbije. Pretraga je besplatna, zauvek.",
+  fact1:"<b>Besplatno</b> za sve kandidate",fact2:"<b>Svakodnevno</b> ažuriranje",fact3:"Prijava na <b>originalnom</b> oglasu",
+  searchPh:"Pretraži naziv posla ili kompaniju",geoAll:"Svi poslovi za Srbiju",geoAnywhere:"Ceo svet",geoEurope:"Evropa / EMEA",
+  sortNew:"Najnovije",sortPay:"Najviša plata",all:"Sve",other:"Ostalo",asyncOnly:"Samo asinhroni poslovi",
+  count:n=>`${n} oglasa`,updated:d=>`Ažurirano ${d}`,more:"Prikaži još",
+  empty:"Nema oglasa za ove filtere. Probajte drugu kategoriju ili lokaciju.",
+  loading:"Učitavanje oglasa…",noData:"Oglasi će se pojaviti posle prvog dnevnog ažuriranja.",
+  okAnywhere:"Ceo svet",okEurope:"Evropa – proverite uslove",async:"Asinhrono",via:"Izvor",apply:"Prijavi se",
+  days:d=>d<=0?"danas":d===1?"pre 1 dan":`pre ${d} dana`,noSal:"Plata nije navedena",perYear:"/god.",
+  aboutTitle:"Kako platforma radi",aboutText:"Oglase prikupljamo iz javnih feedova koji dozvoljavaju ponovno objavljivanje, uz navođenje izvora. Ne objavljujemo tuđe oglase kao svoje. Na posao se uvek prijavljujete direktno na originalnom oglasu.",
+  artTitle:"Kako radi severnoamerička kompanija",artLede:"Praktični saveti o CV-u, intervjuima i komunikaciji, za kandidate koji se prvi put prijavljuju za posao u stranoj kompaniji.",
+  read:"Pročitaj",back:"← Svi saveti",min:"min čitanja",
+  coachTitle:"Lična podrška kada vam zatreba",coachLede:"Pretraga poslova je besplatna. Ako želite pomoć jedan na jedan, Maja Jeremić, sertifikovani Erickson coach sa karijerom u severnoameričkim kompanijama, radi sa vama na srpskom ili engleskom.",
+  hiredLine:"Dobili ste posao preko Globalnih Poslova?",hiredLink:"Javite mi →",
+  storyKicker:"Zašto ovo radim",storyTitle:"Talenat ne bi trebalo da zavisi od toga koga znate",
+  story:["Ja sam Maja Jeremić. Rođena sam u Beogradu, a sa jedanaest godina sam se preselila u Sjedinjene Države, gde sam završila master iz javne uprave na USC-u i izgradila karijeru u razvoju poslovanja i partnerstvima, često kao prva zaposlena u kompanijama koje su tek počinjale.",
+         "Pre nekoliko godina provela sam godinu dana u Beogradu i pokušala da nađem posao sa pristojnom platom. Uprkos američkoj diplomi i iskustvu, bilo je teško. Videla sam i kako prilike funkcionišu kada ih je malo: usluga postaje valuta, a molba za pomoć stvara dug. Mnogo sposobnih ljudi ostaje bez prilike samo zato što ne poznaju prave ljude.",
+         "Međunarodne kompanije koje zapošljavaju na daljinu zaobilaze taj sistem. Globalni Poslovi postoje da bi te prilike bile vidljive i besplatne, tako da pristup zavisi od znanja i pripreme, a ne od veza.",
+         "Znam kako severnoamerički poslodavci biraju kandidate, a kao sertifikovani Erickson coach mogu da pomognem onima koji žele ličnu podršku. Pretraga poslova će uvek ostati besplatna."],
+  fbTitle:"Pošaljite utisak",fbText:"Šta vam koristi, šta nedostaje, koji poslovi bi vam trebali? Svaki komentar pomaže da platforma bude bolja.",fbBtn:"Pošalji utisak",
+  hiredTitle:"Dobili ste posao?",hiredText:"Ako ste našli posao preko Globalnih Poslova, javite mi. Vaša priča može da ohrabri nekog drugog da se prijavi.",hiredBtn:"Podelite svoju priču",
+  formSoon:"Obrazac uskoro.",emailLabel:"Ili pišite na:",
+  book:"Zakaži termin",bookNote:"Zakazivanje uskoro.",priceTbd:"Cena uskoro",
+  foot1:'Oglasi: <a href="https://jobicy.com" target="_blank" rel="noopener">Jobicy</a> i <a href="https://remoteok.com" target="_blank" rel="noopener">Remote OK</a>. Svaki oglas vodi na originalni izvor.',foot2:"© 2026 Globalni Poslovi"},
+ en:{navJobs:"Jobs",navArticles:"Guides",navCoaching:"Support",navAbout:"About",
+  heroTitle:"Jobs you can do from Serbia",
+  heroLede:"Remote, asynchronous roles at international companies, filtered so you only see the ones that accept candidates in Serbia. Searching is free, always.",
+  fact1:"<b>Free</b> for every candidate",fact2:"Updated <b>daily</b>",fact3:"Apply on the <b>original</b> listing",
+  searchPh:"Search job title or company",geoAll:"All jobs for Serbia",geoAnywhere:"Work from anywhere",geoEurope:"Europe / EMEA",
+  sortNew:"Newest",sortPay:"Highest pay",all:"All",other:"Other",asyncOnly:"Async jobs only",
+  count:n=>`${n} ${n===1?"job":"jobs"}`,updated:d=>`Updated ${d}`,more:"Show more",
+  empty:"No jobs match these filters. Try another category or location.",
+  loading:"Loading jobs…",noData:"Jobs will appear after the first daily update.",
+  okAnywhere:"Work from anywhere",okEurope:"Europe – check requirements",async:"Async",via:"Source",apply:"Apply",
+  days:d=>d<=0?"today":d===1?"1 day ago":`${d} days ago`,noSal:"Salary not listed",perYear:"/yr",
+  aboutTitle:"How the platform works",aboutText:"Listings come from public feeds that allow republishing with credit to the source. We never present anyone else's listing as our own. You always apply directly on the original posting.",
+  artTitle:"How North American companies work",artLede:"Practical guidance on resumes, interviews and communication for candidates applying to a foreign company for the first time.",
+  read:"Read",back:"← All guides",min:"min read",
+  coachTitle:"One-on-one support when you need it",coachLede:"Job search is free. If you want individual help, Maja Jeremić, a trained Erickson coach with a career at North American organizations, works with you in Serbian or English.",
+  hiredLine:"Got a job through Globalni Poslovi?",hiredLink:"Let me know →",
+  storyKicker:"Why I'm doing this",storyTitle:"Talent shouldn't depend on who you know",
+  story:["I'm Maja Jeremić. I was born in Belgrade and moved to the United States at eleven. I earned a master's in public administration at USC and built a career in business development and partnerships, often as the first hire at organizations that were just getting started.",
+         "A few years ago I spent a year in Belgrade and tried to find a job with a decent wage. Despite a US degree and experience, it was hard. I also saw how opportunities work when they're scarce: favors become a currency, and asking for help creates a debt. Many capable people are shut out simply because they don't know the right people.",
+         "International companies that hire remotely bypass that system. Globalni Poslovi exists to make those opportunities visible and free, so access depends on skill and preparation rather than connections.",
+         "I know how North American employers choose candidates, and as a trained Erickson coach I can help people who want individual support. Searching for jobs here will always stay free."],
+  fbTitle:"Share your feedback",fbText:"What's useful, what's missing, what jobs would you like to see? Every comment helps make the platform better.",fbBtn:"Send feedback",
+  hiredTitle:"Got a job?",hiredText:"If you found a job through Globalni Poslovi, let me know. Your story can encourage someone else to apply.",hiredBtn:"Share your story",
+  formSoon:"Form coming soon.",emailLabel:"Or write to:",
+  book:"Book a session",bookNote:"Booking coming soon.",priceTbd:"Price coming soon",
+  foot1:'Listings: <a href="https://jobicy.com" target="_blank" rel="noopener">Jobicy</a> and <a href="https://remoteok.com" target="_blank" rel="noopener">Remote OK</a>. Every listing links to its original source.',foot2:"© 2026 Globalni Poslovi"}
+};
+
+const CATS = [
+ {id:"admin",sr:"Administracija",en:"Admin support"},
+ {id:"support",sr:"Korisnička podrška",en:"Customer support"},
+ {id:"marketing",sr:"Marketing i prodaja",en:"Marketing & sales"},
+ {id:"design",sr:"Dizajn",en:"Design"},
+ {id:"ops",sr:"Operacije i menadžment",en:"Operations & management"},
+ {id:"writing",sr:"Pisanje i sadržaj",en:"Writing & content"},
+ {id:"software",sr:"Softver",en:"Software"},
+ {id:"other",sr:"Ostalo",en:"Other"}
+];
+
+const ARTS = [
+ {k:{sr:"CV",en:"Resume"},m:4,
+  t:{sr:"Severnoamerički CV: jedna strana, rezultati, bez fotografije",en:"The North American resume: one page, results, no photo"},
+  s:{sr:"Zašto vaš evropski CV možda gubi poene i kako da ga prilagodite za tri koraka.",en:"Why a European-style CV can lose points, and how to adapt it in three steps."},
+  b:{sr:["U Severnoj Americi CV je kratak marketinški dokument, ne potpuna biografija. Poslodavci ga često pregledaju za manje od minut.","<b>Bez ličnih podataka.</b> Ne navodite fotografiju, datum rođenja, bračni status ni JMBG. Ime, grad, email i LinkedIn su dovoljni.","<b>Rezultati umesto zaduženja.</b> Umesto „Odgovorna za komunikaciju sa klijentima“ napišite šta se promenilo: „Smanjila vreme odgovora klijentima sa 48 na 12 sati.“","<b>Jedna strana za manje od 10 godina iskustva.</b> Izbacite stare poslove koji nisu vezani za poziciju na koju se prijavljujete."],
+     en:["In North America a resume is a short marketing document, not a full biography. Employers often scan it in under a minute.","<b>No personal details.</b> Leave out your photo, date of birth, marital status and national ID number. Name, city, email and LinkedIn are enough.","<b>Results instead of duties.</b> Instead of “Responsible for client communication,” write what changed: “Cut client response time from 48 to 12 hours.”","<b>One page under 10 years of experience.</b> Remove older roles that don't relate to the job you're applying for."]}},
+ {k:{sr:"Asinhroni rad",en:"Async work"},m:5,
+  t:{sr:"Kako se piše dobar asinhroni update",en:"How to write a good async update"},
+  s:{sr:"U timovima bez sastanaka, vaše pisane poruke su vaš ugled.",en:"On teams without meetings, your written messages are your reputation."},
+  b:{sr:["Asinhrone kompanije ocenjuju rad po onome što je napisano i isporučeno, ne po tome koliko ste dugo onlajn.","<b>Počnite zaključkom.</b> Prva rečenica kaže šta je urađeno ili šta vam treba. Kontekst ide posle.","<b>Navedite sledeći korak i rok.</b> „Završavam nacrt do četvrtka. Treba mi tvoje odobrenje do srede.“","<b>Pitajte jednom, kompletno.</b> Jedno pitanje sa svim detaljima štedi dan čekanja zbog razlike u vremenskim zonama."],
+     en:["Async companies judge work by what is written and delivered, not by how long you are online.","<b>Lead with the conclusion.</b> The first sentence says what's done or what you need. Context comes after.","<b>State the next step and the deadline.</b> “I'll finish the draft by Thursday. I need your sign-off by Wednesday.”","<b>Ask once, completely.</b> One question with every detail saves a day of waiting across time zones."]}},
+ {k:{sr:"Intervju",en:"Interview"},m:4,
+  t:{sr:"„Pričajte mi o sebi“: kako da odgovorite za dva minuta",en:"“Tell me about yourself”: answering in two minutes"},
+  s:{sr:"Najčešće pitanje na intervjuu i struktura koja radi.",en:"The most common interview question and a structure that works."},
+  b:{sr:["Ovo pitanje nije poziv da ispričate životnu priču. Anketar želi da čuje zašto ste dobar izbor za ovu poziciju.","<b>Sadašnjost:</b> šta radite sada i u čemu ste dobri.","<b>Prošlost:</b> jedan ili dva rezultata koja to dokazuju.","<b>Budućnost:</b> zašto vas zanima baš ova uloga u ovoj kompaniji. Vežbajte naglas dok ne traje oko dva minuta."],
+     en:["This question isn't an invitation to tell your life story. The interviewer wants to hear why you're a good fit for this role.","<b>Present:</b> what you do now and what you're good at.","<b>Past:</b> one or two results that prove it.","<b>Future:</b> why you want this specific role at this company. Practice out loud until it runs about two minutes."]}}
+];
+
+const SERVICES = [
+ {id:"resume",k:{sr:"CV",en:"Resume"},t:{sr:"Pregled CV-a",en:"Resume review"},d:{sr:"Pisani komentari i preporuke za CV prilagođen severnoameričkim poslodavcima, plus kratak razgovor.",en:"Written feedback and recommendations to adapt your resume for North American employers, plus a short call."},u:{sr:"jednom",en:"one-time"}},
+ {id:"interview",k:{sr:"Intervju",en:"Interview"},t:{sr:"Priprema za intervju",en:"Interview prep"},d:{sr:"Simulacija intervjua za konkretnu poziciju, sa povratnom informacijom o odgovorima i načinu komunikacije.",en:"A mock interview for a specific role, with feedback on your answers and how you come across."},u:{sr:"60 min",en:"60 min"}},
+ {id:"coaching",k:{sr:"Coaching",en:"Coaching"},t:{sr:"Karijerni coaching",en:"Career coaching"},d:{sr:"Rad na pravcu karijere, samopouzdanju i strategiji pretrage, po Erickson metodi.",en:"Work on career direction, confidence and search strategy, using the Erickson coaching method."},u:{sr:"60 min",en:"60 min"}}
+];
+
+const PAGE = 40;
+let lang = "sr", cat = "all", geo = "all", shown = PAGE, DATA = null;
+try { const s = localStorage.getItem("gp-lang"); if (s === "en" || s === "sr") lang = s; } catch (e) {}
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const loc = () => lang === "sr" ? "sr-Latn-RS" : "en-US";
+const fmt = n => new Intl.NumberFormat(loc()).format(n);
+const daysAgo = iso => iso ? Math.floor((Date.now() - new Date(iso)) / 864e5) : null;
+
+function applyLang() {
+  document.documentElement.lang = lang === "sr" ? "sr-Latn" : "en";
+  document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = T[lang][el.dataset.i18n]);
+  document.querySelectorAll("[data-i18n-html]").forEach(el => el.innerHTML = T[lang][el.dataset.i18nHtml]);
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => el.placeholder = T[lang][el.dataset.i18nPh]);
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  renderCats(); renderJobs(); renderArticles(); renderServices(); renderAbout();
+  const full = $("article-full"); if (!full.hidden) openArticle(+full.dataset.idx);
+}
+
+function renderCats() {
+  const all = [{id:"all", sr:T.sr.all, en:T.en.all}, ...CATS];
+  $("cats").innerHTML = all.map(c => `<button class="chip" data-cat="${c.id}" aria-pressed="${c.id === cat}">${esc(c[lang])}</button>`).join("");
+}
+
+function renderJobs() {
+  const L = T[lang];
+  if (DATA === null) { $("jobs").innerHTML = `<div class="empty">${esc(L.loading)}</div>`; return; }
+  if (DATA.updated) $("updated").textContent = L.updated(new Date(DATA.updated).toLocaleDateString(loc()));
+  if (!DATA.jobs.length) { $("count").textContent = ""; $("jobs").innerHTML = `<div class="empty">${esc(L.noData)}</div>`; $("more").hidden = true; return; }
+  const q = $("q").value.trim().toLowerCase(), sort = $("sort").value, asyncOnly = $("async-only").checked;
+  let list = DATA.jobs.filter(j =>
+    (cat === "all" || j.category === cat) &&
+    (geo === "all" || j.eligible === geo) &&
+    (!asyncOnly || j.async) &&
+    (!q || (j.title + " " + j.company).toLowerCase().includes(q)));
+  if (sort === "pay") list = [...list].sort((a, b) => (b.salaryMax || b.salaryMin || 0) - (a.salaryMax || a.salaryMin || 0));
+  $("count").textContent = L.count(list.length);
+  if (!list.length) { $("jobs").innerHTML = `<div class="empty">${esc(L.empty)}</div>`; $("more").hidden = true; return; }
+  $("jobs").innerHTML = list.slice(0, shown).map(j => {
+    const c = CATS.find(x => x.id === j.category) || CATS[CATS.length - 1];
+    const cur = j.currency ? j.currency + " " : "";
+    const sal = j.salaryMin ? `${cur}${fmt(j.salaryMin)}${j.salaryMax && j.salaryMax !== j.salaryMin ? "–" + fmt(j.salaryMax) : ""}${L.perYear}` : L.noSal;
+    const d = daysAgo(j.published);
+    const url = String(j.url || "").startsWith("https://") ? j.url : "#";
+    return `<div class="job"><div>
+      <h3>${esc(j.title)}</h3>
+      <div class="co">${esc(j.company)}${d !== null ? " · " + esc(L.days(d)) : ""}</div>
+      ${j.excerpt ? `<p class="ex">${esc(j.excerpt)}</p>` : ""}
+      <div class="tags">
+        <span class="tag ok">✓ ${esc(j.eligible === "anywhere" ? L.okAnywhere : L.okEurope)}</span>
+        ${j.async ? `<span class="tag ok">${esc(L.async)}</span>` : ""}
+        <span class="tag">${esc(c[lang])}</span>
+        ${j.type ? `<span class="tag">${esc(j.type)}</span>` : ""}${j.level ? `<span class="tag">${esc(j.level)}</span>` : ""}
+      </div></div>
+      <div class="side"><span class="sal">${esc(sal)}</span>
+        <a class="apply" href="${esc(url)}" target="_blank" rel="noopener">${esc(L.apply)} ↗</a>
+        <span class="src">${esc(L.via)}: <a href="${esc(j.sourceUrl)}" target="_blank" rel="noopener">${esc(j.source)}</a></span></div></div>`;
+  }).join("");
+  $("more").hidden = list.length <= shown;
+}
+
+function renderArticles() {
+  const L = T[lang];
+  $("articles").innerHTML = ARTS.map((a, i) => `<div class="card">
+    <span class="kicker">${esc(a.k[lang])} · ${a.m} ${esc(L.min)}</span>
+    <h3>${esc(a.t[lang])}</h3><p>${esc(a.s[lang])}</p>
+    <button class="link" data-art="${i}">${esc(L.read)} →</button></div>`).join("");
+}
+function openArticle(i) {
+  const a = ARTS[i], el = $("article-full");
+  el.dataset.idx = i;
+  el.innerHTML = `<button class="back" id="art-back">${esc(T[lang].back)}</button>
+    <span class="kicker">${esc(a.k[lang])} · ${a.m} ${esc(T[lang].min)}</span>
+    <h2>${esc(a.t[lang])}</h2>${a.b[lang].map(p => `<p>${p}</p>`).join("")}`;
+  $("article-list").hidden = true; el.hidden = false;
+  $("art-back").onclick = () => { el.hidden = true; $("article-list").hidden = false; };
+}
+
+function renderServices() {
+  const L = T[lang];
+  $("services").innerHTML = SERVICES.map(s => `<div class="card">
+    <span class="kicker">${esc(s.k[lang])}</span><h3>${esc(s.t[lang])}</h3><p>${esc(s.d[lang])}</p>
+    <div class="price">${esc(PRICES[s.id] || L.priceTbd)} ${PRICES[s.id] ? `<small>${esc(s.u[lang])}</small>` : ""}</div>
+    ${BOOKING_URL ? `<a class="book" href="${esc(BOOKING_URL)}" target="_blank" rel="noopener">${esc(L.book)}</a>`
+                  : `<span class="book-note">${esc(L.bookNote)}</span>`}</div>`).join("");
+}
+
+function renderAbout() {
+  const L = T[lang];
+  $("story-body").innerHTML = L.story.map(p => `<p>${esc(p)}</p>`).join("");
+  const card = (title, text, btn, url) => `<div class="card">
+    <h3>${esc(title)}</h3><p>${esc(text)}</p>
+    ${url ? `<a class="book" href="${esc(url)}" target="_blank" rel="noopener">${esc(btn)}</a>`
+          : `<span class="book-note">${esc(L.formSoon)}</span>`}
+    ${CONTACT_EMAIL ? `<span class="contact">${esc(L.emailLabel)} <b>${esc(CONTACT_EMAIL)}</b></span>` : ""}</div>`;
+  $("feedback").innerHTML = card(L.fbTitle, L.fbText, L.fbBtn, FEEDBACK_FORM_URL) + card(L.hiredTitle, L.hiredText, L.hiredBtn, HIRED_FORM_URL || FEEDBACK_FORM_URL);
+}
+
+function route() {
+  const views = ["poslovi", "saveti", "podrska", "o-meni"];
+  const r = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : "poslovi";
+  views.forEach(v => $("view-" + v).hidden = v !== r);
+  document.querySelectorAll("nav a").forEach(a => a.dataset.route === r ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+}
+
+document.addEventListener("click", e => {
+  const l = e.target.closest("[data-lang]");
+  if (l) { lang = l.dataset.lang; try { localStorage.setItem("gp-lang", lang); } catch (_) {} applyLang(); return; }
+  const g = e.target.closest("[data-geo]");
+  if (g) { geo = g.dataset.geo; shown = PAGE; document.querySelectorAll("[data-geo]").forEach(b => b.setAttribute("aria-pressed", b === g)); renderJobs(); return; }
+  const c = e.target.closest("[data-cat]"); if (c) { cat = c.dataset.cat; shown = PAGE; renderCats(); renderJobs(); return; }
+  const a = e.target.closest("[data-art]"); if (a) { openArticle(+a.dataset.art); return; }
+});
+["q", "sort", "async-only"].forEach(id => $(id).addEventListener("input", () => { shown = PAGE; renderJobs(); }));
+$("more").addEventListener("click", () => { shown += PAGE; renderJobs(); });
+window.addEventListener("hashchange", route);
+
+applyLang(); route();
+fetch("data/jobs.json", {cache: "no-cache"})
+  .then(r => r.ok ? r.json() : {jobs: []})
+  .then(d => { DATA = {updated: d.updated, jobs: Array.isArray(d.jobs) ? d.jobs : []}; renderJobs(); })
+  .catch(() => { DATA = {jobs: []}; renderJobs(); });
+</script>
+</body>
+</html>
