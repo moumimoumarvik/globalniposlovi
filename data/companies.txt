@@ -14,20 +14,15 @@ ashby       supabase        Supabase
 ashby       zapier          Zapier
 ashby       posthog         PostHog
 
-# Added Dec 2026: boards that mention Serbia, Belgrade or EMEA (to be confirmed by sources_report.json)
+# Added Dec 2026: boards with jobs open to Serbia, Belgrade (remote) or EMEA
 lever          xsolla                 Xsolla
 lever          getwingapp             Wing Assistant
-lever          aleph                  Aleph
 lever          planner5d              Planner 5D
-lever          bluecatnetworks        BlueCat
 lever          unlimit                Unlimit
-lever          azul                   Azul
 greenhouse     doitintl               DoiT
 greenhouse     dbeaver                DBeaver
 greenhouse     infuse                 INFUSE
 greenhouse     precisionmedicinegroup Precision Medicine Group
-greenhouse-eu  jetbrains              JetBrains
-greenhouse-eu  constructorknowledg    Constructor Knowledge
 ashby          onhires                OnHires
 ashby          everai                 EverAI
 ashby          ruby-labs              Ruby Labs
@@ -39,3 +34,5 @@ ashby          progress-partners      Progress Partners
 
 # Checked Dec 2026 and removed: these hire remotely only in specific countries (not Serbia)
 # or give no region: GitLab, Grafana Labs, Elastic, 1Password, DuckDuckGo, Wikimedia. Deel returned no jobs.
+# Also removed: Aleph, BlueCat, Azul (Serbia roles are office-based or hybrid);
+# JetBrains, Constructor Knowledge (European Greenhouse feed address not confirmed).
