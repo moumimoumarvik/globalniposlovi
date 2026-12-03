@@ -340,6 +340,7 @@ def company_job(system, board, name, title, location, url, published, job_type="
                       "ashby": f"https://jobs.ashbyhq.com/{board}",
                       "lever": f"https://jobs.lever.co/{board}"}[system],
         "excerpt": plain_text(text) if text else "",
+        "fromCompany": f"{system}/{board}",
     }
 
 
@@ -394,13 +395,23 @@ def build(jobs, now=None, featured=()):
     seen = {(j["title"].lower().strip(), j["company"].lower().strip()) for j in featured}
     kept, per_company = [], {}
     for job in jobs:
+        src = job.pop("fromCompany", None)
+        stats = REPORT.get(src) if src else None
+        if stats is not None:
+            locs = stats.setdefault("_locs", {})
+            locs[job["location"] or "(none)"] = locs.get(job["location"] or "(none)", 0) + 1
         if not job.get("url", "").startswith("https://"):
             continue
         elig = eligibility(job["location"])
         if elig is None or (elig == "unclear" and not INCLUDE_UNCLEAR):
+            if stats is not None:
+                stats["skipped_location"] = stats.get("skipped_location", 0) + 1
             continue
         if job["published"] and job["published"] < cutoff:
-            continue
+            if src:
+                job["published"] = None   # company pages list open roles; just don't show an old date
+            else:
+                continue
         key = (job["title"].lower().strip(), job["company"].lower().strip())
         if key in seen:
             continue
@@ -438,6 +449,9 @@ def main():
     for j in result["jobs"]:
         shown[j["source"]] = shown.get(j["source"], 0) + 1
     for k, v in REPORT.items():
+        locs = v.pop("_locs", None)
+        if locs:
+            v["top_locations"] = dict(sorted(locs.items(), key=lambda x: -x[1])[:15])
         v["shown"] = shown.get(v.get("company") or {"jobicy": "Jobicy", "remoteok": "Remote OK"}.get(k, k), 0)
     REPORT_FILE.write_text(json.dumps({"updated": result["updated"], "sources": REPORT},
                                       ensure_ascii=False, indent=1), encoding="utf-8")
