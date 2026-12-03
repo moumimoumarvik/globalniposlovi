@@ -1,0 +1,22 @@
+# Companies whose job openings Globalni Poslovi pulls in every day.
+# One company per line:   system   board-name   Company Name
+#   system      greenhouse, ashby or lever (the hiring system the company uses)
+#   board-name  the part of the company's job page address after the system's domain, e.g.
+#               job-boards.greenhouse.io/grafanalabs  ->  greenhouse grafanalabs
+#               jobs.ashbyhq.com/posthog              ->  ashby posthog
+#               jobs.lever.co/companyname             ->  lever companyname
+# Lines starting with # are ignored. Only jobs open to people in Serbia are shown.
+# data/sources_report.json shows, after each run, which companies worked and how many jobs each added.
+
+greenhouse  gitlab          GitLab
+greenhouse  grafanalabs     Grafana Labs
+greenhouse  canonicaljobs   Canonical
+greenhouse  remotecom       Remote
+greenhouse  elastic         Elastic
+greenhouse  wikimedia       Wikimedia Foundation
+ashby       posthog         PostHog
+ashby       supabase        Supabase
+ashby       zapier          Zapier
+ashby       deel            Deel
+ashby       1password       1Password
+ashby       duck-duck-go    DuckDuckGo
