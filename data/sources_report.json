@@ -1,52 +1,154 @@
 {
- "updated": "2026-12-03T04:28:58.625394+00:00",
+ "updated": "2026-12-03T04:35:07.397367+00:00",
  "sources": {
   "greenhouse/gitlab": {
    "company": "GitLab",
    "fetched": 242,
+   "skipped_location": 242,
+   "top_locations": {
+    "Remote, United States": 78,
+    "Remote, Canada; Remote, United States": 26,
+    "Bangalore, India": 19,
+    "Remote, United Kingdom": 14,
+    "Remote, Canada": 9,
+    "Remote, Australia": 6,
+    "Remote, Singapore": 6,
+    "Remote, Australia; Remote, Singapore": 5,
+    "Remote, Japan": 5,
+    "Remote, India": 5,
+    "Remote, Poland": 4,
+    "Remote": 4,
+    "Remote, South Korea": 4,
+    "Remote, France": 4,
+    "Remote, Brazil": 4
+   },
    "shown": 0
   },
   "greenhouse/grafanalabs": {
    "company": "Grafana Labs",
    "fetched": 144,
+   "skipped_location": 144,
+   "top_locations": {
+    "United States (Remote)": 46,
+    "Germany (Remote)": 16,
+    "Canada (Remote)": 16,
+    "United Kingdom (Remote)": 15,
+    "Spain (Remote)": 14,
+    "Sweden (Remote)": 14,
+    "Republic of Ireland (Remote)": 13,
+    "Netherlands (Remote)": 3,
+    "Japan (Remote)": 2,
+    "France (Remote)": 2,
+    "Australia (Remote)": 1,
+    "India (Remote)": 1,
+    "Switzerland (Remote)": 1
+   },
    "shown": 0
   },
-  "greenhouse/canonicaljobs": {
+  "greenhouse/canonical": {
    "company": "Canonical",
-   "error": "HTTP Error 404: Not Found",
-   "shown": 0
-  },
-  "greenhouse/remotecom": {
-   "company": "Remote",
-   "fetched": 0,
-   "shown": 0
+   "fetched": 318,
+   "skipped_location": 80,
+   "top_locations": {
+    "Home based - Worldwide": 93,
+    "Home based - EMEA": 89,
+    "Home Based - Americas": 31,
+    "Home Based - Americas; Home based - EMEA": 30,
+    "Home Based - APAC": 15,
+    "Office Based - Taipei, Taiwan": 12,
+    "Office Based - London, UK": 8,
+    "Home based - EMEA; Office Based - London, UK": 7,
+    "Home Based - Americas; Home Based - APAC; Home based - EMEA": 6,
+    "Office Based - Beijing, China": 5,
+    "Home Based - APAC; Home based - EMEA": 5,
+    "Home Based - Americas; Home based - EMEA; Office Based - London, UK": 5,
+    "Home Based - Americas; Home Based - APAC": 2,
+    "Office Based - Toronto, Canada": 2,
+    "Home Based - Americas; Home based - EMEA; Home based - Worldwide": 1
+   },
+   "shown": 29
   },
   "greenhouse/elastic": {
    "company": "Elastic",
    "fetched": 366,
+   "skipped_location": 366,
+   "top_locations": {
+    "United States": 72,
+    "United Kingdom": 28,
+    "Canada": 28,
+    "Spain": 26,
+    "Greece": 21,
+    "Ireland": 19,
+    "Poland": 18,
+    "Portugal": 18,
+    "Norway": 9,
+    "Bangalore, India": 8,
+    "Switzerland": 8,
+    "Barcelona, Spain": 7,
+    "Romania": 7,
+    "Germany": 6,
+    "California, United States": 6
+   },
    "shown": 0
   },
   "greenhouse/wikimedia": {
    "company": "Wikimedia Foundation",
    "fetched": 15,
+   "skipped_location": 15,
+   "top_locations": {
+    "Remote": 15
+   },
    "shown": 0
   },
   "ashby/posthog": {
    "company": "PostHog",
    "fetched": 9,
-   "shown": 0
+   "skipped_location": 8,
+   "top_locations": {
+    "Remote": 3,
+    "Remote (US)": 3,
+    "Remote (EMEA)": 1,
+    "Hybrid (UK)": 1,
+    "Remote / Remote": 1
+   },
+   "shown": 1
   },
   "ashby/supabase": {
    "company": "Supabase",
    "fetched": 82,
-   "shown": 14
+   "skipped_location": 30,
+   "top_locations": {
+    "Remote, Global": 47,
+    "Remote, AMER": 14,
+    "Remote, APAC": 7,
+    "Remote, EMEA": 4,
+    "Remote, San Francisco, CA, US": 2,
+    "Remote, EMEA / Europe": 1,
+    "Remote, Japan": 1,
+    "Remote, Bay Area, CA, US / Remote, San Francisco, CA, US / Remote, AMER": 1,
+    "San Francisco, CA, US": 1,
+    "Remote, New York, NY, US": 1,
+    "Remote, London UK": 1,
+    "Remote, Bay Area, CA, US": 1,
+    "Remote, USA": 1
+   },
+   "shown": 31
   },
   "ashby/zapier": {
    "company": "Zapier",
    "fetched": 9,
-   "shown": 1
+   "skipped_location": 6,
+   "top_locations": {
+    "NAMER": 3,
+    "NAMER / EMEA": 2,
+    "APAC": 1,
+    "HQ / NAMER": 1,
+    "NAMER / India / European Union / EMEA": 1,
+    "India": 1
+   },
+   "shown": 3
   },
-  "ashby/deel": {
+  "ashby/Deel": {
    "company": "Deel",
    "fetched": 0,
    "shown": 0
@@ -54,15 +156,41 @@
   "ashby/1password": {
    "company": "1Password",
    "fetched": 77,
+   "skipped_location": 77,
+   "top_locations": {
+    "Remote (United States | Canada)": 43,
+    "Tel Aviv, Israel": 7,
+    "United Kingdom": 6,
+    "Sydney, Australia": 6,
+    "Toronto, ON": 3,
+    "New York, NY": 3,
+    "Austin, TX": 2,
+    "Toronto, ON / Austin, TX": 2,
+    "United States / San Francisco, CA": 1,
+    "United States": 1,
+    "Germany": 1,
+    "San Francisco, CA": 1,
+    "London, UK": 1
+   },
    "shown": 0
   },
   "ashby/duck-duck-go": {
    "company": "DuckDuckGo",
    "fetched": 9,
+   "skipped_location": 9,
+   "top_locations": {
+    "United States (Remote)": 3,
+    "Remote": 1,
+    "USA (Remote) / Slovakia (Remote) / Spain (Remote) / Czechia (Remote) / Switzerland (Remote) / Estonia (Remote) / Mexico (Remote) / Israel (Remote) / Bulgaria (Remote) / Austria (Remote) / Iceland (Remote) / Croatia (Remote) / Hungary (Remote) / Ireland (Remote) / Canada (Remote) / South Africa (Remote) / Brazil (Remote) / Finland (Remote) / UK (Remote) / Cyprus (Remote) / Malta (Remote) / Latvia (Remote) / Argentina (Remote) / Poland (Remote) / Uruguay (Remote)": 1,
+    "Remote / Japan (Remote) / Slovakia (Remote) / Spain (Remote) / Czechia (Remote) / Switzerland (Remote) / Estonia (Remote) / Singapore (Remote) / Mexico (Remote) / USA (Remote) / Israel (Remote) / Kyrgyzstan (Remote) / Bulgaria (Remote) / Austria (Remote) / India (Remote) / Iceland (Remote) / Hungary (Remote) / Ireland (Remote) / Canada (Remote) / South Africa (Remote) / Brazil (Remote) / Finland (Remote) / UK (Remote) / Romania (Remote) / Cyprus (Remote) / Malta (Remote) / Latvia (Remote) / Argentina (Remote) / Poland (Remote) / Uruguay (Remote)": 1,
+    "USA (Remote) / Canada (Remote)": 1,
+    "Remote / Slovakia (Remote) / Spain (Remote) / Czechia (Remote) / Switzerland (Remote) / Portugal (Remote) / USA (Remote) / Austria (Remote) / Iceland (Remote) / Hungary (Remote) / Ireland (Remote) / UK (Remote) / Romania (Remote) / Poland (Remote)": 1,
+    "Remote / USA (Remote) / Canada (Remote)": 1
+   },
    "shown": 0
   },
   "jobicy": {
-   "fetched": 1201,
+   "fetched": 1192,
    "shown": 98
   },
   "remoteok": {
