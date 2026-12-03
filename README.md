@@ -52,14 +52,60 @@ From now on this runs by itself every day.
 All edits happen on GitHub: open a file, click the pencil icon, change it, click **Commit changes**. The site updates within a minute or two.
 
 - **Prices and booking link:** in `index.html`, find `EDIT HERE` near the top of the script. Fill in `BOOKING_URL` and the three `PRICES`.
-- **Feedback forms and email:** in the same `EDIT HERE` block, fill in `FEEDBACK_FORM_URL`, `HIRED_FORM_URL` (can be the same form) and `CONTACT_EMAIL`. A free Google Form or Tally form works; responses go to your email or a spreadsheet.
+- **Contact form:** see "Contact form" below. `CONTACT_EMAIL` optionally shows your email address on the About page too.
 - **About page text:** in `index.html`, search for `story:` (one in Serbian, one in English) and edit the paragraphs.
 - **New guide:** in `index.html`, copy one entry in the `ARTS` list and change the text (Serbian and English).
 - **Ads later:** in `index.html`, find `Ad slot`, paste the ad code into that box, and remove the word `hidden`.
 
+## Adding jobs you hear about
+
+Your own picks live in a Google Sheet and appear at the top of the board with a "★ Preporuka Globalnih Poslova" badge.
+
+**One-time setup**
+1. In Google Sheets, open a blank sheet and choose **File → Import → Upload**, then pick `my-jobs-template.csv`. Choose **Replace current sheet**.
+2. Choose **File → Share → Publish to web**. Under "Link", pick the sheet and **Comma-separated values (.csv)**, then click **Publish** and copy the link.
+3. On GitHub, open `scripts/update_jobs.py`, click the pencil, and paste the link between the quotes in `MY_JOBS_SHEET_CSV = ""`. Commit.
+
+**Adding a job:** add a row to the sheet. The board picks it up at the next daily update, or right away if you open GitHub's **Actions** tab and click **Update jobs → Run workflow**.
+
+| Column | What to put |
+|---|---|
+| Title, Company | Job title and employer |
+| Link | Where people apply. Must start with `https://` |
+| Where | `Ceo svet` (open worldwide) or `Evropa` |
+| Category | Administracija, Korisnička podrška, Marketing, Dizajn, Operacije, Pisanje, Softver or Ostalo. Blank = guessed from the title |
+| Type | Full-time, Part-time, Contract… (optional) |
+| Salary | Any text, e.g. `€1.200/mesec` (optional) |
+| Async | `da` if the job is asynchronous (optional) |
+| Expires | `31.12.2026`. The job disappears after this date. Blank = stays until you delete the row |
+| Note | One or two sentences shown under the title (optional) |
+
+Keep the first row (the column names) exactly as it is. Only publish jobs you know are open to people living in Serbia.
+
+## Newsletter
+
+1. Create a free account at **kit.com** (free for up to 10,000 subscribers).
+2. In Kit, create a **landing page** for signups and publish it. Copy its link.
+3. On GitHub, in `index.html`, find `EDIT HERE` and paste the link into `NEWSLETTER_URL`. Commit.
+
+The signup box appears on the jobs page and the About page.
+
+## Contact form
+
+The About page ("O meni") has a "Javite se" form. Messages arrive in your email through Web3Forms (free for 250 messages a month, no account needed).
+
+1. Go to **web3forms.com**, enter the email where you want to receive messages, and click to create an access key. Web3Forms emails you the key.
+2. On GitHub, in `index.html`, find `EDIT HERE` and paste the key into `WEB3FORMS_KEY`. Commit.
+3. Send yourself a test message from the live site.
+
+Each email's subject shows the topic the person chose (for example "Globalni Poslovi: I got a job"), and replying goes straight to the sender. Until a key is added, the form shows "Kontakt forma uskoro."
+
+The "Pošaljite utisak" and "Dobili ste posao?" buttons open this form with the right topic chosen, so you don't need separate Google Forms. If you'd rather use your own forms, `FEEDBACK_FORM_URL` and `HIRED_FORM_URL` still override this.
+
 ## How jobs are chosen
 
-- **Sources:** Jobicy and Remote OK, the two free feeds whose terms allow republishing. Every listing names its source and links to the original posting for applying.
+- **Sources:** Jobicy and Remote OK (free feeds whose terms allow republishing), plus the career pages of the companies listed in `data/companies.txt`. Every listing names its source and links to the original posting for applying.
+- **Adding or removing companies:** edit `data/companies.txt` on GitHub (instructions are at the top of that file). After the next update, `data/sources_report.json` shows which companies worked, how many jobs each had, and how many were shown. A company with an "error" line has a wrong board name or no longer uses that hiring system; fix or delete its line. Each company shows at most 40 jobs.
 - **Serbia filter:** kept if the location says Anywhere/Worldwide, or Europe/EMEA/Serbia/CET. Removed if it says EU-only or needs EU work rights, since Serbia isn't in the EU. Jobs with vague locations ("Remote") are left out; to include them, set `INCLUDE_UNCLEAR = True` in the script.
 - **Async tag:** added when the listing mentions async work, flexible hours, or no core hours. Visitors can turn on "Async jobs only".
 - **Freshness:** listings older than 30 days, and Jobicy listings marked closed, are removed.
