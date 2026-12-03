@@ -8,14 +8,10 @@
 # Lines starting with # are ignored. Only jobs open to people in Serbia are shown.
 # data/sources_report.json shows, after each run, which companies worked and how many jobs each added.
 
-greenhouse  gitlab          GitLab
-greenhouse  grafanalabs     Grafana Labs
 greenhouse  canonical       Canonical
-greenhouse  elastic         Elastic
-greenhouse  wikimedia       Wikimedia Foundation
-ashby       posthog         PostHog
 ashby       supabase        Supabase
 ashby       zapier          Zapier
-ashby       Deel            Deel
-ashby       1password       1Password
-ashby       duck-duck-go    DuckDuckGo
+ashby       posthog         PostHog
+
+# Checked Dec 2026 and removed: these hire remotely only in specific countries (not Serbia)
+# or give no region: GitLab, Grafana Labs, Elastic, 1Password, DuckDuckGo, Wikimedia. Deel returned no jobs.
