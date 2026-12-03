@@ -261,7 +261,7 @@ const T = {
   count:n=>`${n} oglasa`,updated:d=>`Ažurirano ${d}`,more:"Prikaži još",
   empty:"Nema oglasa za ove filtere. Probajte drugu kategoriju ili lokaciju.",
   loading:"Učitavanje oglasa…",noData:"Oglasi će se pojaviti posle prvog dnevnog ažuriranja.",
-  okAnywhere:"Ceo svet",okEurope:"Evropa – proverite uslove",async:"Asinhrono",via:"Izvor",apply:"Prijavi se",
+  okAnywhere:"Ceo svet",okEurope:"Evropa – proverite uslove",okSerbia:"Otvoreno za Srbiju",async:"Asinhrono",via:"Izvor",apply:"Prijavi se",
   days:d=>d<=0?"danas":d===1?"pre 1 dan":`pre ${d} dana`,noSal:"Plata nije navedena",perYear:"/god.",
   aboutTitle:"Kako platforma radi",aboutText:"Oglase prikupljamo iz javnih feedova koji dozvoljavaju ponovno objavljivanje, uz navođenje izvora. Ne objavljujemo tuđe oglase kao svoje. Na posao se uvek prijavljujete direktno na originalnom oglasu.",
   artTitle:"Kako radi severnoamerička kompanija",artLede:"Praktični saveti o CV-u, intervjuima i komunikaciji, za kandidate koji se prvi put prijavljuju za posao u stranoj kompaniji.",
@@ -294,7 +294,7 @@ const T = {
   count:n=>`${n} ${n===1?"job":"jobs"}`,updated:d=>`Updated ${d}`,more:"Show more",
   empty:"No jobs match these filters. Try another category or location.",
   loading:"Loading jobs…",noData:"Jobs will appear after the first daily update.",
-  okAnywhere:"Work from anywhere",okEurope:"Europe – check requirements",async:"Async",via:"Source",apply:"Apply",
+  okAnywhere:"Work from anywhere",okEurope:"Europe – check requirements",okSerbia:"Open to Serbia",async:"Async",via:"Source",apply:"Apply",
   days:d=>d<=0?"today":d===1?"1 day ago":`${d} days ago`,noSal:"Salary not listed",perYear:"/yr",
   aboutTitle:"How the platform works",aboutText:"Listings come from public feeds that allow republishing with credit to the source. We never present anyone else's listing as our own. You always apply directly on the original posting.",
   artTitle:"How North American companies work",artLede:"Practical guidance on resumes, interviews and communication for candidates applying to a foreign company for the first time.",
@@ -388,7 +388,7 @@ function renderJobs() {
   const q = $("q").value.trim().toLowerCase(), sort = $("sort").value, asyncOnly = $("async-only").checked;
   let list = DATA.jobs.filter(j =>
     (cat === "all" || j.category === cat) &&
-    (geo === "all" || j.eligible === geo) &&
+    (geo === "all" || j.eligible === geo || (geo === "europe" && j.eligible === "serbia")) &&
     (!asyncOnly || j.async) &&
     (!q || (j.title + " " + j.company).toLowerCase().includes(q)));
   if (sort === "pay") list = [...list].sort((a, b) => (b.salaryMax || b.salaryMin || 0) - (a.salaryMax || a.salaryMin || 0));
@@ -406,7 +406,7 @@ function renderJobs() {
       ${j.excerpt ? `<p class="ex">${esc(j.excerpt)}</p>` : ""}
       <div class="tags">
         ${j.featured ? `<span class="tag pick">${esc(L.pick)}</span>` : ""}
-        <span class="tag ok">✓ ${esc(j.eligible === "anywhere" ? L.okAnywhere : L.okEurope)}</span>
+        <span class="tag ok">✓ ${esc(j.eligible === "anywhere" ? L.okAnywhere : j.eligible === "serbia" ? L.okSerbia : L.okEurope)}</span>
         ${j.async ? `<span class="tag ok">${esc(L.async)}</span>` : ""}
         <span class="tag">${esc(c[lang])}</span>
         ${j.type ? `<span class="tag">${esc(j.type)}</span>` : ""}${j.level ? `<span class="tag">${esc(j.level)}</span>` : ""}
