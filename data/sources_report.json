@@ -1,0 +1,73 @@
+{
+ "updated": "2026-12-03T04:28:58.625394+00:00",
+ "sources": {
+  "greenhouse/gitlab": {
+   "company": "GitLab",
+   "fetched": 242,
+   "shown": 0
+  },
+  "greenhouse/grafanalabs": {
+   "company": "Grafana Labs",
+   "fetched": 144,
+   "shown": 0
+  },
+  "greenhouse/canonicaljobs": {
+   "company": "Canonical",
+   "error": "HTTP Error 404: Not Found",
+   "shown": 0
+  },
+  "greenhouse/remotecom": {
+   "company": "Remote",
+   "fetched": 0,
+   "shown": 0
+  },
+  "greenhouse/elastic": {
+   "company": "Elastic",
+   "fetched": 366,
+   "shown": 0
+  },
+  "greenhouse/wikimedia": {
+   "company": "Wikimedia Foundation",
+   "fetched": 15,
+   "shown": 0
+  },
+  "ashby/posthog": {
+   "company": "PostHog",
+   "fetched": 9,
+   "shown": 0
+  },
+  "ashby/supabase": {
+   "company": "Supabase",
+   "fetched": 82,
+   "shown": 14
+  },
+  "ashby/zapier": {
+   "company": "Zapier",
+   "fetched": 9,
+   "shown": 1
+  },
+  "ashby/deel": {
+   "company": "Deel",
+   "fetched": 0,
+   "shown": 0
+  },
+  "ashby/1password": {
+   "company": "1Password",
+   "fetched": 77,
+   "shown": 0
+  },
+  "ashby/duck-duck-go": {
+   "company": "DuckDuckGo",
+   "fetched": 9,
+   "shown": 0
+  },
+  "jobicy": {
+   "fetched": 1201,
+   "shown": 98
+  },
+  "remoteok": {
+   "fetched": 100,
+   "shown": 9
+  }
+ }
+}
