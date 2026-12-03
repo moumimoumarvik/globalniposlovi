@@ -93,8 +93,8 @@ def eligibility(location):
         return "unclear"
     if any(w in loc for w in ANYWHERE_WORDS):
         return "anywhere"
-    if "serbia" in loc:
-        return "europe"
+    if any(w in loc for w in ("serbia", "srbija", "belgrade", "beograd", "novi sad")):
+        return "serbia"
     if EU_ONLY_PATTERN.search(loc) and any(w in loc for w in ["only", "permit", "authori", "citizen"]):
         return None  # needs EU work rights, which Serbia does not have
     if any(re.search(rf"\b{re.escape(w)}\b", loc) for w in EUROPE_WORDS):
@@ -317,12 +317,26 @@ def read_companies():
             continue
         system, board = parts[0].lower(), parts[1]
         name = parts[2].strip() if len(parts) > 2 else board
-        if system in {"greenhouse", "ashby", "lever"}:
+        if system in {"greenhouse", "greenhouse-eu", "ashby", "lever"}:
             out.append((system, board, name))
     return out
 
 
-def company_job(system, board, name, title, location, url, published, job_type="", text="", key=""):
+OFFICE_WORDS = ("office based", "office-based", "on-site", "onsite", "on site", "hybrid", "in-office", "in office")
+
+
+def office_only(location, workplace=""):
+    """True when a company job is clearly not remote (on-site or hybrid)."""
+    w = (workplace or "").lower().replace("-", "").replace(" ", "")
+    if w in {"onsite", "hybrid"}:
+        return True
+    loc = (location or "").lower()
+    if any(word in loc for word in OFFICE_WORDS):
+        return not any(r in loc for r in ("remote", "home based", "home-based", "anywhere", "worldwide"))
+    return False
+
+
+def company_job(system, board, name, title, location, url, published, job_type="", text="", key="", workplace=""):
     return {
         "id": f"{system}-{board}-{key}",
         "title": html.unescape(title or "").strip(),
@@ -337,17 +351,20 @@ def company_job(system, board, name, title, location, url, published, job_type="
         "url": url,
         "source": name,
         "sourceUrl": {"greenhouse": f"https://job-boards.greenhouse.io/{board}",
+                      "greenhouse-eu": f"https://job-boards.eu.greenhouse.io/{board}",
                       "ashby": f"https://jobs.ashbyhq.com/{board}",
                       "lever": f"https://jobs.lever.co/{board}"}[system],
         "excerpt": plain_text(text) if text else "",
         "fromCompany": f"{system}/{board}",
+        "officeOnly": office_only(location, workplace),
     }
 
 
 def fetch_company(system, board, name):
     jobs = []
-    if system == "greenhouse":
-        data = fetch_json(f"https://boards-api.greenhouse.io/v1/boards/{board}/jobs")
+    if system in ("greenhouse", "greenhouse-eu"):
+        host = "boards-api.eu.greenhouse.io" if system == "greenhouse-eu" else "boards-api.greenhouse.io"
+        data = fetch_json(f"https://{host}/v1/boards/{board}/jobs")
         for j in data.get("jobs", []):
             jobs.append(company_job(system, board, name, j.get("title"),
                                     (j.get("location") or {}).get("name", ""), j.get("absolute_url"),
@@ -362,15 +379,17 @@ def fetch_company(system, board, name):
             loc = " / ".join(l for l in locs if l)
             jobs.append(company_job(system, board, name, j.get("title"), loc, j.get("jobUrl") or j.get("applyUrl"),
                                     parse_date(j.get("publishedAt")), j.get("employmentType", ""),
-                                    j.get("descriptionPlain", ""), key=j.get("id")))
+                                    j.get("descriptionPlain", ""), key=j.get("id"),
+                                    workplace=j.get("workplaceType") or ""))
     elif system == "lever":
         data = fetch_json(f"https://api.lever.co/v0/postings/{board}?mode=json")
         for j in data if isinstance(data, list) else []:
             cats = j.get("categories") or {}
-            loc = cats.get("location") or ", ".join(cats.get("allLocations") or [])
+            loc = " / ".join(cats.get("allLocations") or []) or cats.get("location") or ""
             jobs.append(company_job(system, board, name, j.get("text"), loc, j.get("hostedUrl") or j.get("applyUrl"),
                                     parse_date((j.get("createdAt") or 0) / 1000 or None), cats.get("commitment", ""),
-                                    j.get("descriptionPlain", ""), key=j.get("id")))
+                                    j.get("descriptionPlain", ""), key=j.get("id"),
+                                    workplace=j.get("workplaceType") or ""))
     return jobs
 
 
@@ -401,6 +420,10 @@ def build(jobs, now=None, featured=()):
             locs = stats.setdefault("_locs", {})
             locs[job["location"] or "(none)"] = locs.get(job["location"] or "(none)", 0) + 1
         if not job.get("url", "").startswith("https://"):
+            continue
+        if job.pop("officeOnly", False):
+            if stats is not None:
+                stats["skipped_office"] = stats.get("skipped_office", 0) + 1
             continue
         elig = eligibility(job["location"])
         if elig is None or (elig == "unclear" and not INCLUDE_UNCLEAR):
