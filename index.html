@@ -283,7 +283,7 @@ const T = {
   ctSending:"Šaljem…",ctOk:"Hvala! Poruka je poslata. Odgovoriću vam na email.",ctErr:"Poruka nije poslata. Proverite internet vezu i pokušajte ponovo.",
   ctInvalid:"Popunite ime, ispravan email i poruku.",ctPrivacy:"Vaš email koristim samo da vam odgovorim.",ctSoon:"Kontakt forma uskoro.",
   formSoon:"Obrazac uskoro.",emailLabel:"Ili pišite na:",
-  book:"Zakaži termin",bookNote:"Zakazivanje uskoro.",priceTbd:"Cena uskoro",
+  book:"Zakaži termin",contactMe:"Javite se",svcAsk:"Zanima me: ",bookNote:"Zakazivanje uskoro.",priceTbd:"Cena uskoro",
   foot1:'Oglasi: <a href="https://jobicy.com" target="_blank" rel="noopener">Jobicy</a> i <a href="https://remoteok.com" target="_blank" rel="noopener">Remote OK</a>. Svaki oglas vodi na originalni izvor.',foot2:"© 2026 Globalni Poslovi",footContact:"Kontakt"},
  en:{navJobs:"Jobs",navArticles:"Guides",navCoaching:"Support",navAbout:"About",
   heroTitle:"Jobs you can do from Serbia",
@@ -316,7 +316,7 @@ const T = {
   ctSending:"Sending…",ctOk:"Thank you! Your message was sent. I'll reply by email.",ctErr:"Your message wasn't sent. Check your connection and try again.",
   ctInvalid:"Please fill in your name, a valid email and a message.",ctPrivacy:"I use your email only to reply to you.",ctSoon:"Contact form coming soon.",
   formSoon:"Form coming soon.",emailLabel:"Or write to:",
-  book:"Book a session",bookNote:"Booking coming soon.",priceTbd:"Price coming soon",
+  book:"Book a session",contactMe:"Contact me",svcAsk:"I'm interested in: ",bookNote:"Booking coming soon.",priceTbd:"Price coming soon",
   foot1:'Listings: <a href="https://jobicy.com" target="_blank" rel="noopener">Jobicy</a> and <a href="https://remoteok.com" target="_blank" rel="noopener">Remote OK</a>. Every listing links to its original source.',foot2:"© 2026 Globalni Poslovi",footContact:"Contact"}
 };
 
@@ -439,9 +439,10 @@ function renderServices() {
   const L = T[lang];
   $("services").innerHTML = SERVICES.map(s => `<div class="card">
     <span class="kicker">${esc(s.k[lang])}</span><h3>${esc(s.t[lang])}</h3><p>${esc(s.d[lang])}</p>
-    <div class="price">${esc(PRICES[s.id] || L.priceTbd)} ${PRICES[s.id] ? `<small>${esc(s.u[lang])}</small>` : ""}</div>
+    ${PRICES[s.id] ? `<div class="price">${esc(PRICES[s.id])} <small>${esc(s.u[lang])}</small></div>` : ""}
     ${BOOKING_URL ? `<a class="book" href="${esc(BOOKING_URL)}" target="_blank" rel="noopener">${esc(L.book)}</a>`
-                  : `<span class="book-note">${esc(L.bookNote)}</span>`}</div>`).join("");
+      : WEB3FORMS_KEY ? `<a class="book" href="#o-meni" data-contact="coaching" data-service="${s.id}">${esc(L.contactMe)}</a>`
+      : `<span class="book-note">${esc(L.bookNote)}</span>`}</div>`).join("");
 }
 
 function renderAbout() {
@@ -484,7 +485,10 @@ document.addEventListener("click", e => {
   const cl = e.target.closest("[data-contact]");
   if (cl && WEB3FORMS_KEY) {
     e.preventDefault(); if (location.hash !== "#o-meni") { location.hash = "o-meni"; route(); }
-    $("ct-topic").value = cl.dataset.contact; $("kontakt").scrollIntoView({block: "start"}); $("ct-name").focus({preventScroll: true}); return;
+    $("ct-topic").value = cl.dataset.contact;
+    const svc = SERVICES.find(x => x.id === cl.dataset.service);
+    if (svc && !$("ct-msg").value.trim()) $("ct-msg").value = T[lang].svcAsk + svc.t[lang] + "\n\n";
+    $("kontakt").scrollIntoView({block: "start"}); $("ct-name").focus({preventScroll: true}); return;
   }
   const tb = e.target.closest("[data-topic]");
   if (tb) { $("ct-topic").value = tb.dataset.topic; $("kontakt").scrollIntoView({behavior: "smooth", block: "start"}); $("ct-name").focus({preventScroll: true}); return; }
