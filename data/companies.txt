@@ -10,13 +10,12 @@
 
 greenhouse  gitlab          GitLab
 greenhouse  grafanalabs     Grafana Labs
-greenhouse  canonicaljobs   Canonical
-greenhouse  remotecom       Remote
+greenhouse  canonical       Canonical
 greenhouse  elastic         Elastic
 greenhouse  wikimedia       Wikimedia Foundation
 ashby       posthog         PostHog
 ashby       supabase        Supabase
 ashby       zapier          Zapier
-ashby       deel            Deel
+ashby       Deel            Deel
 ashby       1password       1Password
 ashby       duck-duck-go    DuckDuckGo
