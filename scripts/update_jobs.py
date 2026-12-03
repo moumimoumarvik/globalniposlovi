@@ -24,7 +24,11 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 # ---------------------------------------------------------------- settings
-OUT_FILE = Path(__file__).resolve().parent.parent / "data" / "jobs.json"
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+OUT_FILE = DATA_DIR / "jobs.json"
+COMPANIES_FILE = DATA_DIR / "companies.txt"
+REPORT_FILE = DATA_DIR / "sources_report.json"
+MAX_PER_COMPANY = 40       # keeps one big employer from crowding out the rest
 MAX_AGE_DAYS = 30          # drop listings older than this
 INCLUDE_UNCLEAR = False    # True = also show jobs with vague locations ("Remote")
 USER_AGENT = "globalniposlovi.com job aggregator (contact via site)"
@@ -296,12 +300,99 @@ def my_jobs(today=None, text=None):
     return out
 
 
+# ---------------------------------------------------------------- company career pages
+REPORT = {}
+
+
+def read_companies():
+    out = []
+    if not COMPANIES_FILE.exists():
+        return out
+    for line in COMPANIES_FILE.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        parts = line.split(None, 2)
+        if len(parts) < 2:
+            continue
+        system, board = parts[0].lower(), parts[1]
+        name = parts[2].strip() if len(parts) > 2 else board
+        if system in {"greenhouse", "ashby", "lever"}:
+            out.append((system, board, name))
+    return out
+
+
+def company_job(system, board, name, title, location, url, published, job_type="", text="", key=""):
+    return {
+        "id": f"{system}-{board}-{key}",
+        "title": html.unescape(title or "").strip(),
+        "company": name,
+        "location": location or "",
+        "type": job_type or "",
+        "level": "",
+        "category": categorize(title or ""),
+        "async": is_async(title or "", text or ""),
+        "salaryMin": None, "salaryMax": None, "currency": None,
+        "published": published,
+        "url": url,
+        "source": name,
+        "sourceUrl": {"greenhouse": f"https://job-boards.greenhouse.io/{board}",
+                      "ashby": f"https://jobs.ashbyhq.com/{board}",
+                      "lever": f"https://jobs.lever.co/{board}"}[system],
+        "excerpt": plain_text(text) if text else "",
+    }
+
+
+def fetch_company(system, board, name):
+    jobs = []
+    if system == "greenhouse":
+        data = fetch_json(f"https://boards-api.greenhouse.io/v1/boards/{board}/jobs")
+        for j in data.get("jobs", []):
+            jobs.append(company_job(system, board, name, j.get("title"),
+                                    (j.get("location") or {}).get("name", ""), j.get("absolute_url"),
+                                    parse_date(j.get("first_published") or j.get("updated_at")), key=j.get("id")))
+    elif system == "ashby":
+        data = fetch_json(f"https://api.ashbyhq.com/posting-api/job-board/{board}")
+        for j in data.get("jobs", []):
+            if j.get("isListed") is False:
+                continue
+            locs = [j.get("location") or ""] + [
+                (x.get("location") if isinstance(x, dict) else str(x)) or "" for x in (j.get("secondaryLocations") or [])]
+            loc = " / ".join(l for l in locs if l)
+            jobs.append(company_job(system, board, name, j.get("title"), loc, j.get("jobUrl") or j.get("applyUrl"),
+                                    parse_date(j.get("publishedAt")), j.get("employmentType", ""),
+                                    j.get("descriptionPlain", ""), key=j.get("id")))
+    elif system == "lever":
+        data = fetch_json(f"https://api.lever.co/v0/postings/{board}?mode=json")
+        for j in data if isinstance(data, list) else []:
+            cats = j.get("categories") or {}
+            loc = cats.get("location") or ", ".join(cats.get("allLocations") or [])
+            jobs.append(company_job(system, board, name, j.get("text"), loc, j.get("hostedUrl") or j.get("applyUrl"),
+                                    parse_date((j.get("createdAt") or 0) / 1000 or None), cats.get("commitment", ""),
+                                    j.get("descriptionPlain", ""), key=j.get("id")))
+    return jobs
+
+
+def company_jobs():
+    out = []
+    for system, board, name in read_companies():
+        try:
+            jobs = fetch_company(system, board, name)
+            REPORT[f"{system}/{board}"] = {"company": name, "fetched": len(jobs)}
+            out.extend(jobs)
+        except Exception as exc:
+            REPORT[f"{system}/{board}"] = {"company": name, "error": str(exc)[:200]}
+            print(f"{name} ({system}/{board}) could not be read: {exc}")
+        time.sleep(1)
+    return out
+
+
 # ---------------------------------------------------------------- main
 def build(jobs, now=None, featured=()):
     now = now or datetime.now(timezone.utc)
     cutoff = now - timedelta(days=MAX_AGE_DAYS)
     seen = {(j["title"].lower().strip(), j["company"].lower().strip()) for j in featured}
-    kept = []
+    kept, per_company = [], {}
     for job in jobs:
         if not job.get("url", "").startswith("https://"):
             continue
@@ -312,6 +403,9 @@ def build(jobs, now=None, featured=()):
             continue
         key = (job["title"].lower().strip(), job["company"].lower().strip())
         if key in seen:
+            continue
+        per_company[job["company"]] = per_company.get(job["company"], 0) + 1
+        if per_company[job["company"]] > MAX_PER_COMPANY:
             continue
         seen.add(key)
         job["eligible"] = elig
@@ -329,7 +423,10 @@ def main():
         old = json.loads(OUT_FILE.read_text(encoding="utf-8")).get("jobs", [])
         mine = [j for j in old if j.get("featured")]
     mine = mine or []
-    jobs = jobicy_jobs() + remoteok_jobs()
+    jobicy, remoteok, companies = jobicy_jobs(), remoteok_jobs(), company_jobs()
+    REPORT["jobicy"] = {"fetched": len(jobicy)}
+    REPORT["remoteok"] = {"fetched": len(remoteok)}
+    jobs = jobicy + remoteok + companies
     if not jobs:
         # Both sources failed: keep yesterday's file rather than publish an empty board
         print("No jobs fetched; keeping existing jobs.json")
@@ -337,6 +434,13 @@ def main():
     result = build(jobs, featured=mine)
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     OUT_FILE.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
+    shown = {}
+    for j in result["jobs"]:
+        shown[j["source"]] = shown.get(j["source"], 0) + 1
+    for k, v in REPORT.items():
+        v["shown"] = shown.get(v.get("company") or {"jobicy": "Jobicy", "remoteok": "Remote OK"}.get(k, k), 0)
+    REPORT_FILE.write_text(json.dumps({"updated": result["updated"], "sources": REPORT},
+                                      ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"Fetched {len(jobs)} jobs plus {len(mine)} of your own; showing {result['count']}")
 
 
