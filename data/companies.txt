@@ -8,6 +8,9 @@
 #               jobs.lever.co/companyname             ->  lever companyname
 #               apply.workable.com/companyname        ->  workable companyname
 # Lines starting with # are ignored. Only jobs open to people in Serbia are shown.
+# Add [srpski] at the end of a line to take only that company's Serbian-language jobs (title names
+# Serbian, Bosnian, Croatian or Montenegrin). Use it for translation and AI-training companies that
+# post the same role in dozens of languages.
 # data/sources_report.json shows, after each run, which companies worked and how many jobs each added.
 
 greenhouse  canonical       Canonical
@@ -33,17 +36,21 @@ ashby          SearchApi              SearchApi
 ashby          sensor-tower           Sensor Tower
 ashby          progress-partners      Progress Partners
 
-# Added Dec 2026 for non-engineering roles (support, call center, agencies); to be confirmed by sources_report.json
+# Added Dec 2026 for non-engineering roles (support, call center, agencies)
 workable       supportyourapp         SupportYourApp
 workable       telemedi               Telemedi
 workable       jobhire                Jobhire
 workable       wisevu                 Wisevu
 workable       sedona-digital         Sedona Digital
-workable       logifuture             Logifuture
-ashby          ashby                  Ashby
-ashby          pleo                   Pleo
+
+# Added Dec 2026: Serbian-language roles only (translation, localization, AI training)
+lever          weloglobal             Welo Global [srpski]
+greenhouse     agency                 Invisible [srpski]
+greenhouse     xai                    xAI [srpski]
+lever          crypto                 Crypto.com [srpski]
 
 # Checked Dec 2026 and removed: these hire remotely only in specific countries (not Serbia)
 # or give no region: GitLab, Grafana Labs, Elastic, 1Password, DuckDuckGo, Wikimedia. Deel returned no jobs.
 # Also removed: Aleph, BlueCat, Azul (Serbia roles are office-based or hybrid);
-# JetBrains, Constructor Knowledge (European Greenhouse feed address not confirmed).
+# JetBrains, Constructor Knowledge (European Greenhouse feed address not confirmed);
+# Logifuture, Pleo (office jobs only); Ashby (remote only in US, Canada, EU, UK).
