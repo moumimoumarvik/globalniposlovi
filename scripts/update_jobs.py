@@ -361,7 +361,9 @@ def read_companies():
 
 # Jobs that need Serbian (or the closely related Bosnian, Croatian, Montenegrin)
 SERBIAN_LANG = re.compile(r"serbian|srpsk|croatian|bosnian|montenegrin|\bbcs\b|serbo-?croat|ex-?yu", re.I)
-BALKAN_PLACES = ("bosnia", "herzegovina", "montenegro", "croatia", "north macedonia", "balkan", "slovenia")
+# Non-EU neighbours, where a Serbian-language role may also be open to people in Serbia.
+# Croatia and Slovenia are left out: roles there usually require living in the EU.
+BALKAN_PLACES = ("bosnia", "herzegovina", "montenegro", "north macedonia", "balkan")
 
 
 OFFICE_WORDS = ("office based", "office-based", "on-site", "onsite", "on site", "hybrid", "in-office", "in office")
