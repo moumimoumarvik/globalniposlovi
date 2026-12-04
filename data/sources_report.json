@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T18:35:49.396697+00:00",
+ "updated": "2026-12-04T18:46:08.518316+00:00",
  "sources": {
   "greenhouse/canonical": {
    "company": "Canonical",
@@ -310,7 +310,7 @@
   "ashby/lilt-production": {
    "company": "LILT",
    "fetched": 461,
-   "skipped_location": 457,
+   "skipped_location": 453,
    "top_locations": {
     "India (Remote)": 146,
     "Remote": 15,
@@ -328,7 +328,7 @@
     "Spain (Remote)": 7,
     "Ukraine (Remote) / Israel / USA (Remote) / Germany (Remote)": 6
    },
-   "shown": 4
+   "shown": 7
   },
   "ashby/colonist": {
    "company": "Colonist",
@@ -534,8 +534,8 @@
    "shown": 0
   },
   "jobicy": {
-   "fetched": 1229,
-   "shown": 136
+   "fetched": 1243,
+   "shown": 144
   },
   "remoteok": {
    "fetched": 100,
