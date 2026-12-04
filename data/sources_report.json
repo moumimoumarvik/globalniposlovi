@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T18:52:52.362894+00:00",
+ "updated": "2026-12-04T18:59:24.390290+00:00",
  "sources": {
   "greenhouse/canonical": {
    "company": "Canonical",
@@ -163,11 +163,11 @@
    "skipped_location": 41,
    "top_locations": {
     "Remote US East": 6,
-    "Remote Sweden": 4,
     "Remote Netherlands ": 4,
     "Remote UK": 4,
-    "Remote Spain": 3,
+    "Remote Sweden": 4,
     "Remote Ireland": 3,
+    "Remote Spain": 3,
     "On-Site Israel. Attribute Office: Carlibach St 29, Tel Aviv": 2,
     "Remote US West": 2,
     "Remote LATAM": 2,
@@ -176,7 +176,7 @@
     "Remote Estonia ": 2,
     "Remote Anywhere in the World": 2,
     "Remote US Central": 2,
-    "Remote Japan": 1
+    "Remote Singapore": 1
    },
    "shown": 1
   },
@@ -224,12 +224,12 @@
     "Remote, United Kingdom": 6,
     "Frederick, MD, USA": 5,
     "Bangalore, Karnataka, India": 5,
+    "Remote, Hungary": 5,
     "Remote, Serbia": 5,
     "Remote, Poland": 5,
-    "Remote, Hungary": 5,
-    "Remote, Spain": 4,
     "Remote, Romania": 4,
     "Remote, Slovakia": 4,
+    "Remote, Spain": 4,
     "New York, NY, USA": 3,
     "Remote, Mexico": 3,
     "Remote, India": 3,
@@ -310,7 +310,7 @@
   "ashby/lilt-production": {
    "company": "LILT",
    "fetched": 461,
-   "skipped_location": 453,
+   "skipped_location": 454,
    "top_locations": {
     "India (Remote)": 146,
     "Remote": 15,
@@ -328,7 +328,7 @@
     "Spain (Remote)": 7,
     "Ukraine (Remote) / Israel / USA (Remote) / Germany (Remote)": 6
    },
-   "shown": 7
+   "shown": 6
   },
   "ashby/colonist": {
    "company": "Colonist",
@@ -480,6 +480,7 @@
    "company": "Welo Global",
    "fetched": 472,
    "serbian_language_jobs": 12,
+   "skipped_location": 2,
    "skipped_office": 3,
    "top_locations": {
     "Zagreb, Croatia": 1,
@@ -495,7 +496,7 @@
     "Serbia": 1,
     "Croatia": 1
    },
-   "shown": 5
+   "shown": 4
   },
   "greenhouse/agency": {
    "company": "Invisible",
@@ -507,11 +508,6 @@
    },
    "shown": 5
   },
-  "greenhouse/xai": {
-   "company": "xAI",
-   "error": "HTTP Error 404: Not Found",
-   "shown": 0
-  },
   "lever/crypto": {
    "company": "Crypto.com",
    "fetched": 102,
@@ -519,8 +515,8 @@
    "shown": 0
   },
   "jobicy": {
-   "fetched": 1243,
-   "shown": 144
+   "fetched": 1235,
+   "shown": 143
   },
   "remoteok": {
    "fetched": 100,
