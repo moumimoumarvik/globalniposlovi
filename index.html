@@ -103,6 +103,7 @@ article.read h2{margin-top:6px}
 .back{background:none;border:0;padding:0;color:var(--danube);font-weight:600;cursor:pointer;margin-bottom:16px}
 .about{margin-top:28px;padding:18px;border-radius:12px;background:var(--danube-soft);display:grid;gap:6px}
 .about p{margin:0;max-width:65ch}
+.tag.sr{background:var(--ink);color:var(--paper);border-color:transparent;font-weight:600}
 .tag.pick{background:var(--ochre-soft);color:var(--ochre);border-color:transparent;font-weight:600}
 .job.featured{border-color:color-mix(in srgb,var(--ochre) 45%,var(--line))}
 .news{margin-top:28px;padding:20px;border-radius:12px;background:var(--surface);border:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
@@ -172,6 +173,7 @@ footer p{margin:0 0 6px;max-width:75ch}
     </div>
     <div class="chips" id="cats" role="group" aria-label="Categories"></div>
     <div class="toggles">
+      <label class="toggle"><input type="checkbox" id="serbian-only"> <span data-i18n="serbianOnly"></span></label>
       <label class="toggle"><input type="checkbox" id="nontech-only"> <span data-i18n="nontechOnly"></span></label>
       <label class="toggle"><input type="checkbox" id="async-only"> <span data-i18n="asyncOnly"></span></label>
     </div>
@@ -263,7 +265,7 @@ const T = {
   heroLede:"Remote i asinhroni poslovi iz međunarodnih kompanija, filtrirani tako da vidite samo one koji primaju kandidate iz Srbije. Pretraga je besplatna, zauvek.",
   fact1:"<b>Besplatno</b> za sve kandidate",fact2:"<b>Svakodnevno</b> ažuriranje",fact3:"Prijava na <b>originalnom</b> oglasu",
   searchPh:"Pretraži naziv posla ili kompaniju",geoAll:"Svi poslovi za Srbiju",geoAnywhere:"Ceo svet",geoEurope:"Evropa / EMEA",
-  sortNew:"Najnovije",sortPay:"Najviša plata",all:"Sve",other:"Ostalo",asyncOnly:"Samo asinhroni poslovi",nontechOnly:"Bez programiranja",
+  sortNew:"Najnovije",sortPay:"Najviša plata",all:"Sve",other:"Ostalo",asyncOnly:"Samo asinhroni poslovi",nontechOnly:"Bez programiranja",serbianOnly:"Na srpskom jeziku",srTag:"Na srpskom",
   count:n=>`${n} oglasa`,updated:d=>`Ažurirano ${d}`,more:"Prikaži još",
   empty:"Nema oglasa za ove filtere. Probajte drugu kategoriju ili lokaciju.",
   loading:"Učitavanje oglasa…",noData:"Oglasi će se pojaviti posle prvog dnevnog ažuriranja.",
@@ -296,7 +298,7 @@ const T = {
   heroLede:"Remote, asynchronous roles at international companies, filtered so you only see the ones that accept candidates in Serbia. Searching is free, always.",
   fact1:"<b>Free</b> for every candidate",fact2:"Updated <b>daily</b>",fact3:"Apply on the <b>original</b> listing",
   searchPh:"Search job title or company",geoAll:"All jobs for Serbia",geoAnywhere:"Work from anywhere",geoEurope:"Europe / EMEA",
-  sortNew:"Newest",sortPay:"Highest pay",all:"All",other:"Other",asyncOnly:"Async jobs only",nontechOnly:"Non-tech jobs only",
+  sortNew:"Newest",sortPay:"Highest pay",all:"All",other:"Other",asyncOnly:"Async jobs only",nontechOnly:"Non-tech jobs only",serbianOnly:"Serbian-language jobs",srTag:"Serbian-language",
   count:n=>`${n} ${n===1?"job":"jobs"}`,updated:d=>`Updated ${d}`,more:"Show more",
   empty:"No jobs match these filters. Try another category or location.",
   loading:"Loading jobs…",noData:"Jobs will appear after the first daily update.",
@@ -402,12 +404,13 @@ function renderJobs() {
   if (DATA === null) { $("jobs").innerHTML = `<div class="empty">${esc(L.loading)}</div>`; return; }
   if (DATA.updated) $("updated").textContent = L.updated(new Date(DATA.updated).toLocaleDateString(loc()));
   if (!DATA.jobs.length) { $("count").textContent = ""; $("jobs").innerHTML = `<div class="empty">${esc(L.noData)}</div>`; $("more").hidden = true; return; }
-  const q = $("q").value.trim().toLowerCase(), sort = $("sort").value, asyncOnly = $("async-only").checked, nontech = $("nontech-only").checked;
+  const q = $("q").value.trim().toLowerCase(), sort = $("sort").value, asyncOnly = $("async-only").checked, nontech = $("nontech-only").checked, srOnly = $("serbian-only").checked;
   let list = DATA.jobs.filter(j =>
     (cat === "all" || j.category === cat) &&
     (geo === "all" || j.eligible === geo || (geo === "europe" && j.eligible === "serbia")) &&
     (!asyncOnly || j.async) &&
     (!nontech || j.category !== "software") &&
+    (!srOnly || j.serbian) &&
     (!q || (j.title + " " + j.company).toLowerCase().includes(q)));
   if (sort === "pay") list = [...list].sort((a, b) => (b.salaryMax || b.salaryMin || 0) - (a.salaryMax || a.salaryMin || 0));
   $("count").textContent = L.count(list.length);
@@ -424,6 +427,7 @@ function renderJobs() {
       ${j.excerpt ? `<p class="ex">${esc(j.excerpt)}</p>` : ""}
       <div class="tags">
         ${j.featured ? `<span class="tag pick">${esc(L.pick)}</span>` : ""}
+        ${j.serbian ? `<span class="tag sr">${esc(L.srTag)}</span>` : ""}
         <span class="tag ok">✓ ${esc(j.eligible === "anywhere" ? L.okAnywhere : j.eligible === "serbia" ? L.okSerbia : L.okEurope)}</span>
         ${j.async ? `<span class="tag ok">${esc(L.async)}</span>` : ""}
         <span class="tag">${esc(c[lang])}</span>
@@ -512,7 +516,7 @@ document.addEventListener("click", e => {
   if (tb) { $("ct-topic").value = tb.dataset.topic; $("kontakt").scrollIntoView({behavior: "smooth", block: "start"}); $("ct-name").focus({preventScroll: true}); return; }
   const a = e.target.closest("[data-art]"); if (a) { openArticle(+a.dataset.art); return; }
 });
-["q", "sort", "async-only", "nontech-only"].forEach(id => $(id).addEventListener("input", () => { shown = PAGE; renderJobs(); }));
+["q", "sort", "async-only", "nontech-only", "serbian-only"].forEach(id => $(id).addEventListener("input", () => { shown = PAGE; renderJobs(); }));
 $("contact-form").addEventListener("submit", async e => {
   e.preventDefault();
   const L = T[lang], st = $("ct-status"), btn = $("ct-send");
