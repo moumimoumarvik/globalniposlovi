@@ -41,17 +41,42 @@ JOBICY_URL = "https://jobicy.com/api/v2/remote-jobs"
 REMOTEOK_URL = "https://remoteok.com/api"
 
 CATEGORY_RULES = [
-    # (category id, keywords matched against industry/tags/title, lowercase)
-    ("software",  ["engineer", "developer", "devops", "software", "programming", "backend",
-                   "frontend", "full stack", "fullstack", "qa ", "data scien", "machine learning", "sre"]),
-    ("design",    ["design", "ux", "ui ", "graphic", "illustrat", "creative"]),
-    ("marketing", ["marketing", "seo", "social media", "growth", "brand", "advertis", "sales", "business development"]),
-    ("writing",   ["writ", "content", "copy", "editor", "translat", "journalis"]),
-    ("support",   ["support", "customer", "success", "service", "help desk", "helpdesk"]),
-    ("admin",     ["admin", "assistant", "virtual assistant", "data entry", "receptionist", "secretar"]),
-    ("ops",       ["operations", "project", "product manag", "hr", "recruit", "people", "finance",
-                   "accounting", "coordinator", "logistics", "management"]),
+    # (category id, patterns matched against the job title first, then its industry/tags).
+    # Order matters: the first match wins, so specific phrases come before general words.
+    ("support",   [r"support engineer", r"technical support", r"customer (support|service|success|care|experience)",
+                   r"client (support|success|service)", r"help ?desk", r"call ?cent(er|re)", r"chat (agent|operator|support)",
+                   r"\bsupport\b", r"\bcsm\b", r"community (manager|moderator)", r"moderat(or|ion)"]),
+    ("sales",     [r"sales engineer", r"solutions? (engineer|consultant|architect)", r"\bsales\b", r"account (executive|manager)",
+                   r"business development", r"\b(bdr|sdr|ae)\b", r"partnerships?", r"revenue", r"commercial (manager|lead|director)",
+                   r"\bkey account", r"alliance", r"channel (manager|partner|lead|sales)", r"channels"]),
+    ("software",  [r"engineer", r"developer", r"devops", r"\bsre\b", r"software", r"programm", r"back-?end", r"front-?end",
+                   r"full[- ]?stack", r"\bqa\b", r"quality assurance", r"\btest(er|ing)\b", r"machine learning", r"\bml\b",
+                   r"data scien", r"architect", r"pentest", r"security (analyst|researcher)", r"database administrator",
+                   r"\bdba\b", r"tech lead", r"\bcto\b", r"\bit (support|specialist|admin)"]),
+    ("marketing", [r"marketing", r"marketer", r"\bseo\b", r"\bsem\b", r"social media", r"growth", r"\bbrand", r"advertis",
+                   r"media buy", r"user acquisition", r"\bua\b", r"\bcro\b", r"\bppc\b", r"paid (social|search|media)",
+                   r"affiliate", r"public relations", r"\bpr\b", r"communications", r"influencer", r"evangelist", r"\bcrm\b"]),
+    ("design",    [r"design", r"\bux\b", r"\bui\b", r"graphic", r"illustrat", r"artist", r"animator", r"creative",
+                   r"video (editor|producer)", r"motion"]),
+    ("writing",   [r"ai train", r"annotat", r"\b(serbian|croatian|bosnian|montenegrin)\b", r"writer", r"writing", r"copy", r"editor", r"translat", r"linguist", r"locali[sz]", r"proofread",
+                   r"transcri", r"journalis", r"content (creator|specialist|manager|lead|producer)"]),
+    ("hr",        [r"recruit", r"talent", r"\bhr\b", r"human resources", r"people (partner|operations|ops|lead|manager)",
+                   r"sourcer", r"hiring", r"\bpeople\b"]),
+    ("finance",   [r"financ", r"accountant", r"accounting", r"bookkeep", r"payroll", r"controller", r"\btax", r"legal",
+                   r"counsel", r"lawyer", r"attorney", r"paralegal", r"compliance", r"\bmlro\b", r"\baml\b", r"\bkyc\b",
+                   r"\brisk\b", r"audit", r"treasury", r"billing", r"procurement", r"accounts (payable|receivable)", r"\bap\b", r"\bcfo\b", r"fp&a", r"licensing"]),
+    ("product",   [r"product (manager|owner|lead|director|operations)", r"head of product", r"\bproduct\b", r"analyst",
+                   r"analytics", r"\bdata\b(?! cent)", r"research", r"insights", r"\bbi\b", r"business intelligence"]),
+    ("admin",     [r"assistant", r"administrat", r"\badmin\b", r"data entry", r"receptionist", r"secretar", r"office manager",
+                   r"clerk"]),
+    ("education", [r"teacher", r"tutor", r"instructor", r"trainer", r"teaching", r"educat", r"curriculum", r"coach"]),
+    ("health",    [r"biostat", r"clinical", r"nurse", r"medical", r"physician", r"doctor", r"pharma", r"therap", r"health", r"patient"]),
+    ("ops",       [r"operations", r"\bops\b", r"project (manager|coordinator|lead)", r"program manager", r"coordinator",
+                   r"logistics", r"supply chain", r"data cent(er|re)", r"vice president", r"\bvp\b", r"scrum", r"delivery manager", r"chief", r"director", r"head of",
+                   r"manager", r"specialist", r"lead\b"]),
 ]
+GENERIC_POSTING = re.compile(r"don.?t see|general application|open application|spontaneous application|talent pool", re.I)
+CATEGORY_PATTERNS = [(cat, [re.compile(p) for p in pats]) for cat, pats in CATEGORY_RULES]
 
 ASYNC_KEYWORDS = ["async", "asynchronous", "flexible hours", "no core hours", "flexible schedule",
                   "work whenever", "your own schedule", "set your own hours", "any time zone",
@@ -105,11 +130,13 @@ def eligibility(location):
     return None
 
 
-def categorize(*texts):
-    blob = " " + " ".join(t.lower() for t in texts if t) + " "
-    for cat, words in CATEGORY_RULES:
-        if any(w in blob for w in words):
-            return cat
+def categorize(title, *fallback):
+    """Category from the job title; industry/tags are used only when the title gives no clue."""
+    for text in (title, " ".join(t for t in fallback if t)):
+        text = " " + (text or "").lower() + " "
+        for cat, pats in CATEGORY_PATTERNS:
+            if any(p.search(text) for p in pats):
+                return cat
     return "other"
 
 
@@ -173,7 +200,7 @@ def jobicy_jobs():
             "location": as_text(j.get("jobGeo")),
             "type": as_text(j.get("jobType")),
             "level": as_text(j.get("jobLevel")),
-            "category": categorize(industry, title),
+            "category": categorize(title, industry),
             "async": is_async(title, excerpt, plain_text(j.get("jobDescription"), 5000)),
             "salaryMin": money(j.get("annualSalaryMin")),
             "salaryMax": money(j.get("annualSalaryMax")),
@@ -207,7 +234,7 @@ def remoteok_jobs():
             "location": j.get("location") or "",
             "type": "",
             "level": "",
-            "category": categorize(tags, title),
+            "category": categorize(title, tags),
             "async": is_async(title, tags, desc),
             "salaryMin": money(j.get("salary_min")),
             "salaryMax": money(j.get("salary_max")),
@@ -241,11 +268,18 @@ def parse_day(value):
 CATEGORY_NAMES = {
     "admin": ["admin", "admin support", "administracija"],
     "support": ["support", "customer support", "korisnička podrška", "korisnicka podrska", "podrška", "podrska"],
-    "marketing": ["marketing", "marketing & sales", "marketing i prodaja", "sales", "prodaja"],
+    "marketing": ["marketing", "marketing & sales", "marketing i prodaja"],
     "design": ["design", "dizajn"],
     "ops": ["ops", "operations", "operations & management", "operacije", "operacije i menadžment", "menadžment"],
-    "writing": ["writing", "writing & content", "pisanje", "pisanje i sadržaj", "sadržaj", "content"],
+    "writing": ["writing", "writing & content", "pisanje", "pisanje i sadržaj", "sadržaj", "content",
+                "pisanje i prevođenje", "prevođenje", "translation"],
     "software": ["software", "softver", "it", "programming", "programiranje"],
+    "sales": ["sales", "prodaja"],
+    "hr": ["hr", "hr i regrutacija", "regrutacija", "recruiting"],
+    "finance": ["finance", "finansije", "finansije i pravo", "pravo", "legal"],
+    "product": ["product", "proizvod", "proizvod i analitika", "analitika"],
+    "education": ["education", "obrazovanje"],
+    "health": ["health", "zdravstvo"],
     "other": ["other", "ostalo"],
 }
 
@@ -277,7 +311,7 @@ def my_jobs(today=None, text=None):
         eligible = "europe" if any(w in where for w in ["europe", "evropa", "emea"]) else "anywhere"
         cat_text = row.get("category", "").lower()
         category = next((c for c, names in CATEGORY_NAMES.items() if cat_text in names), None) \
-            or categorize(cat_text, title)
+            or categorize(title, cat_text)
         out.append({
             "id": f"mine-{n}-{re.sub(r'[^a-z0-9]+', '-', title.lower())[:40]}",
             "title": title,
@@ -317,7 +351,7 @@ def read_companies():
             continue
         system, board = parts[0].lower(), parts[1]
         name = parts[2].strip() if len(parts) > 2 else board
-        if system in {"greenhouse", "greenhouse-eu", "ashby", "lever"}:
+        if system in {"greenhouse", "greenhouse-eu", "ashby", "lever", "workable"}:
             out.append((system, board, name))
     return out
 
@@ -336,13 +370,17 @@ def office_only(location, workplace=""):
     return False
 
 
+JOB_TYPES = {"fulltime": "Full-time", "parttime": "Part-time", "contract": "Contract", "contractor": "Contract",
+             "intern": "Internship", "internship": "Internship", "temporary": "Temporary", "freelance": "Freelance"}
+
+
 def company_job(system, board, name, title, location, url, published, job_type="", text="", key="", workplace=""):
     return {
         "id": f"{system}-{board}-{key}",
         "title": html.unescape(title or "").strip(),
         "company": name,
         "location": location or "",
-        "type": job_type or "",
+        "type": JOB_TYPES.get((job_type or "").replace("-", "").replace("_", "").replace(" ", "").lower(), job_type or ""),
         "level": "",
         "category": categorize(title or ""),
         "async": is_async(title or "", text or ""),
@@ -353,7 +391,8 @@ def company_job(system, board, name, title, location, url, published, job_type="
         "sourceUrl": {"greenhouse": f"https://job-boards.greenhouse.io/{board}",
                       "greenhouse-eu": f"https://job-boards.eu.greenhouse.io/{board}",
                       "ashby": f"https://jobs.ashbyhq.com/{board}",
-                      "lever": f"https://jobs.lever.co/{board}"}[system],
+                      "lever": f"https://jobs.lever.co/{board}",
+                      "workable": f"https://apply.workable.com/{board}/"}[system],
         "excerpt": plain_text(text) if text else "",
         "fromCompany": f"{system}/{board}",
         "officeOnly": office_only(location, workplace),
@@ -390,6 +429,19 @@ def fetch_company(system, board, name):
                                     parse_date((j.get("createdAt") or 0) / 1000 or None), cats.get("commitment", ""),
                                     j.get("descriptionPlain", ""), key=j.get("id"),
                                     workplace=j.get("workplaceType") or ""))
+    elif system == "workable":
+        data = fetch_json(f"https://apply.workable.com/api/v1/widget/accounts/{board}")
+        for j in data.get("jobs", []):
+            places = j.get("locations") or [{"city": j.get("city"), "country": j.get("country")}]
+            loc = " / ".join(", ".join(x for x in (p.get("city"), p.get("country")) if x) for p in places if isinstance(p, dict))
+            remote = bool(j.get("telecommuting")) or "remote" in (j.get("title") or "").lower()
+            if remote:
+                loc = (loc + " (Remote)").strip()
+            jobs.append(company_job(system, board, name, j.get("title"), loc,
+                                    j.get("url") or j.get("shortlink") or j.get("application_url"),
+                                    parse_date(j.get("published_on") or j.get("created_at")), j.get("employment_type", ""),
+                                    key=j.get("shortcode") or j.get("code") or j.get("title"),
+                                    workplace="" if remote else "onsite"))
     return jobs
 
 
@@ -420,6 +472,8 @@ def build(jobs, now=None, featured=()):
             locs = stats.setdefault("_locs", {})
             locs[job["location"] or "(none)"] = locs.get(job["location"] or "(none)", 0) + 1
         if not job.get("url", "").startswith("https://"):
+            continue
+        if GENERIC_POSTING.search(job["title"]):
             continue
         if job.pop("officeOnly", False):
             if stats is not None:
