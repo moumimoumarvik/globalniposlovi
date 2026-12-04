@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T18:46:08.518316+00:00",
+ "updated": "2026-12-04T18:52:52.362894+00:00",
  "sources": {
   "greenhouse/canonical": {
    "company": "Canonical",
@@ -163,11 +163,11 @@
    "skipped_location": 41,
    "top_locations": {
     "Remote US East": 6,
+    "Remote Sweden": 4,
     "Remote Netherlands ": 4,
     "Remote UK": 4,
-    "Remote Sweden": 4,
-    "Remote Ireland": 3,
     "Remote Spain": 3,
+    "Remote Ireland": 3,
     "On-Site Israel. Attribute Office: Carlibach St 29, Tel Aviv": 2,
     "Remote US West": 2,
     "Remote LATAM": 2,
@@ -176,7 +176,7 @@
     "Remote Estonia ": 2,
     "Remote Anywhere in the World": 2,
     "Remote US Central": 2,
-    "Remote Singapore": 1
+    "Remote Japan": 1
    },
    "shown": 1
   },
@@ -224,12 +224,12 @@
     "Remote, United Kingdom": 6,
     "Frederick, MD, USA": 5,
     "Bangalore, Karnataka, India": 5,
-    "Remote, Hungary": 5,
     "Remote, Serbia": 5,
     "Remote, Poland": 5,
+    "Remote, Hungary": 5,
+    "Remote, Spain": 4,
     "Remote, Romania": 4,
     "Remote, Slovakia": 4,
-    "Remote, Spain": 4,
     "New York, NY, USA": 3,
     "Remote, Mexico": 3,
     "Remote, India": 3,
@@ -476,61 +476,46 @@
    },
    "shown": 11
   },
-  "workable/logifuture": {
-   "company": "Logifuture",
-   "fetched": 6,
-   "skipped_office": 6,
+  "lever/weloglobal": {
+   "company": "Welo Global",
+   "fetched": 472,
+   "serbian_language_jobs": 12,
+   "skipped_office": 3,
    "top_locations": {
-    "Bucharest, Romania": 4,
-    "Dubai, United Arab Emirates": 1,
-    "Ta' Xbiex, Malta": 1
+    "Zagreb, Croatia": 1,
+    "Sarajevo / Remote, Worldwide / Remote - Europe / Remote": 1,
+    "Croatia / Remote - Europe / Remote, Worldwide": 1,
+    "Serbia / Remote, Worldwide / Remote - Europe": 1,
+    "California / Sunnyvale, CA / San Francisco Bay Area, CA / Seattle, WA / Redmond, Washington / Burlingame, CA / New York City Metropolitan Area / Austin, TX / Washington, D.C. / Los Angeles, CA / Chicago, IL / Boston, MA": 1,
+    "Austin, TX": 1,
+    "Cupertino, CA": 1,
+    "Croatia / Serbia / Germany / Austria / Zurich, Switzerland / Remote - Europe / Remote / Remote, Worldwide / Zagreb, Croatia": 1,
+    "Croatia / Austria / Germany / Zurich, Switzerland / Budapest, Hungary / Romania / Remote - Europe / Remote / Remote, Worldwide": 1,
+    "Serbia / Remote - Europe": 1,
+    "Serbia": 1,
+    "Croatia": 1
    },
+   "shown": 5
+  },
+  "greenhouse/agency": {
+   "company": "Invisible",
+   "fetched": 827,
+   "serbian_language_jobs": 5,
+   "top_locations": {
+    "Bosnia and Herzegovina": 4,
+    "World Wide - Remote": 1
+   },
+   "shown": 5
+  },
+  "greenhouse/xai": {
+   "company": "xAI",
+   "error": "HTTP Error 404: Not Found",
    "shown": 0
   },
-  "ashby/ashby": {
-   "company": "Ashby",
-   "fetched": 72,
-   "skipped_location": 72,
-   "top_locations": {
-    "Remote - US / Remote - Canada": 17,
-    "Remote - US": 7,
-    "United Kingdom / Manchester / Oxford / London / Cambridge": 4,
-    "Remote - European Union / United Kingdom": 4,
-    "Remote - European Union / Spain / Italy / Germany / Switzerland / Denmark / Norway / Croatia / Ireland / Stockholm / Romania / Austria / Barcelona / Netherlands / Portugal / France / Berlin / Sweden / Hungary / Estonia": 2,
-    "United Kingdom / Cardiff / Birmingham / Bristol / Manchester / Leeds / Oxford / London / Cambridge / Glasgow / Edinburgh / Belfast": 2,
-    "Remote - European Union": 2,
-    "Remote - US / Austin / Boulder / Los Angeles / Portland / Atlanta / Salt Lake City / Boston / Seattle / New York / San Francisco / Denver / Ann Arbor / Chicago / Raleigh": 2,
-    "Remote - Canada / Montreal / Vancouver / Toronto": 2,
-    "Remote - Canada / Waterloo / Montreal / Calgary / Vancouver / Toronto / Edmonton": 2,
-    "Remote - European Union / Spain / Italy / Switzerland / Croatia / Ireland / Stockholm / Romania / Barcelona / Portugal / Berlin / Sweden / Estonia": 2,
-    "Portugal / Spain / Italy / Switzerland / Croatia / Ireland / Stockholm / Romania / Barcelona / Berlin / Sweden / Estonia": 2,
-    "Remote - European Union / United Kingdom / Belgium / Germany / Hamburg / Ireland / Spain / Netherlands / Portugal / France": 2,
-    "Australia / Singapore / South Korea / Philippines / Japan": 2,
-    "France / United Kingdom / Belgium / Germany / Switzerland / Ireland / Austria / Spain / Stuttgart / Berlin": 1
-   },
-   "shown": 0
-  },
-  "ashby/pleo": {
-   "company": "Pleo",
-   "fetched": 19,
-   "skipped_office": 15,
-   "skipped_location": 4,
-   "top_locations": {
-    "Lisbon / London / Madrid": 3,
-    "Lisbon / Madrid": 3,
-    "Lisbon": 2,
-    "London": 1,
-    "Berlin / Lisbon / Madrid": 1,
-    "Amsterdam / Lisbon / London / Madrid": 1,
-    "Lisbon / London": 1,
-    "Madrid / Berlin / Lisbon / Copenhagen": 1,
-    "United Kingdom / Denmark / Germany / Portugal / Sweden / Spain": 1,
-    "London / Lisbon / Copenhagen / Madrid": 1,
-    "Berlin / Lisbon": 1,
-    "Amsterdam / Berlin / Lisbon / Madrid": 1,
-    "Copenhagen / Lisbon / Madrid": 1,
-    "Madrid / Lisbon": 1
-   },
+  "lever/crypto": {
+   "company": "Crypto.com",
+   "fetched": 102,
+   "serbian_language_jobs": 0,
    "shown": 0
   },
   "jobicy": {
