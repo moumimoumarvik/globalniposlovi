@@ -330,6 +330,7 @@ def my_jobs(today=None, text=None):
             "excerpt": plain_text(row.get("note", ""), 300),
             "eligible": eligible,
             "featured": True,
+            "serbian": bool(SERBIAN_LANG.search(title + " " + row.get("note", ""))),
         })
     return out
 
@@ -351,9 +352,16 @@ def read_companies():
             continue
         system, board = parts[0].lower(), parts[1]
         name = parts[2].strip() if len(parts) > 2 else board
+        serbian_only = "[srpski]" in name.lower()
+        name = re.sub(r"\s*\[srpski\]\s*", " ", name, flags=re.I).strip() or board
         if system in {"greenhouse", "greenhouse-eu", "ashby", "lever", "workable"}:
-            out.append((system, board, name))
+            out.append((system, board, name, serbian_only))
     return out
+
+
+# Jobs that need Serbian (or the closely related Bosnian, Croatian, Montenegrin)
+SERBIAN_LANG = re.compile(r"serbian|srpsk|croatian|bosnian|montenegrin|\bbcs\b|serbo-?croat|ex-?yu", re.I)
+BALKAN_PLACES = ("bosnia", "herzegovina", "montenegro", "croatia", "north macedonia", "balkan", "slovenia")
 
 
 OFFICE_WORDS = ("office based", "office-based", "on-site", "onsite", "on site", "hybrid", "in-office", "in office")
@@ -447,10 +455,13 @@ def fetch_company(system, board, name):
 
 def company_jobs():
     out = []
-    for system, board, name in read_companies():
+    for system, board, name, serbian_only in read_companies():
         try:
             jobs = fetch_company(system, board, name)
             REPORT[f"{system}/{board}"] = {"company": name, "fetched": len(jobs)}
+            if serbian_only:
+                jobs = [j for j in jobs if SERBIAN_LANG.search(j["title"])]
+                REPORT[f"{system}/{board}"]["serbian_language_jobs"] = len(jobs)
             out.extend(jobs)
         except Exception as exc:
             REPORT[f"{system}/{board}"] = {"company": name, "error": str(exc)[:200]}
@@ -480,6 +491,13 @@ def build(jobs, now=None, featured=()):
                 stats["skipped_office"] = stats.get("skipped_office", 0) + 1
             continue
         elig = eligibility(job["location"])
+        job["serbian"] = bool(SERBIAN_LANG.search(job["title"]))
+        if job["serbian"] and elig in (None, "unclear"):
+            # Serbian-language roles listed under a neighbouring country or a vague "Remote":
+            # show them, labelled "check requirements"
+            loc = (job["location"] or "").lower()
+            if elig == "unclear" or any(p in loc for p in BALKAN_PLACES):
+                elig = "europe"
         if elig is None or (elig == "unclear" and not INCLUDE_UNCLEAR):
             if stats is not None:
                 stats["skipped_location"] = stats.get("skipped_location", 0) + 1
