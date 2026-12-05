@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T18:59:24.390290+00:00",
+ "updated": "2026-12-05T13:21:04.598948+00:00",
  "sources": {
   "greenhouse/canonical": {
    "company": "Canonical",
@@ -23,7 +23,7 @@
     "Office Based - Toronto, Canada": 2,
     "Home Based - Americas; Home based - EMEA; Home based - Worldwide": 1
    },
-   "shown": 21
+   "shown": 0
   },
   "ashby/supabase": {
    "company": "Supabase",
@@ -163,11 +163,11 @@
    "skipped_location": 41,
    "top_locations": {
     "Remote US East": 6,
+    "Remote Sweden": 4,
     "Remote Netherlands ": 4,
     "Remote UK": 4,
-    "Remote Sweden": 4,
-    "Remote Ireland": 3,
     "Remote Spain": 3,
+    "Remote Ireland": 3,
     "On-Site Israel. Attribute Office: Carlibach St 29, Tel Aviv": 2,
     "Remote US West": 2,
     "Remote LATAM": 2,
@@ -176,7 +176,7 @@
     "Remote Estonia ": 2,
     "Remote Anywhere in the World": 2,
     "Remote US Central": 2,
-    "Remote Singapore": 1
+    "Remote Japan": 1
    },
    "shown": 1
   },
@@ -216,22 +216,22 @@
   },
   "greenhouse/precisionmedicinegroup": {
    "company": "Precision Medicine Group",
-   "fetched": 140,
-   "skipped_location": 132,
+   "fetched": 141,
+   "skipped_location": 133,
    "top_locations": {
     "Remote, United States": 49,
     "Houston, TX, USA": 7,
     "Remote, United Kingdom": 6,
     "Frederick, MD, USA": 5,
     "Bangalore, Karnataka, India": 5,
+    "Remote, Poland": 5,
     "Remote, Hungary": 5,
     "Remote, Serbia": 5,
-    "Remote, Poland": 5,
+    "Remote, Spain": 4,
     "Remote, Romania": 4,
     "Remote, Slovakia": 4,
-    "Remote, Spain": 4,
+    "Remote, Mexico": 4,
     "New York, NY, USA": 3,
-    "Remote, Mexico": 3,
     "Remote, India": 3,
     "Remote, Australia": 2
    },
@@ -309,11 +309,11 @@
   },
   "ashby/lilt-production": {
    "company": "LILT",
-   "fetched": 461,
-   "skipped_location": 454,
+   "fetched": 463,
+   "skipped_location": 456,
    "top_locations": {
     "India (Remote)": 146,
-    "Remote": 15,
+    "Remote": 16,
     "Japan (Remote)": 14,
     "France (Remote)": 13,
     "USA (Remote)": 13,
@@ -387,21 +387,21 @@
   },
   "workable/supportyourapp": {
    "company": "SupportYourApp",
-   "fetched": 417,
-   "skipped_location": 399,
+   "fetched": 441,
+   "skipped_location": 423,
    "skipped_office": 3,
    "top_locations": {
+    "Taiwan (Remote)": 11,
     "Bogotá, Colombia (Remote)": 7,
     "São Paulo, Brazil (Remote)": 7,
     "Belgrade, Serbia (Remote)": 7,
+    "Philippines (Remote)": 7,
     "Tiranë, Albania (Remote)": 6,
     "Ukraine (Remote)": 6,
     "Tunis, Tunisia (Remote)": 6,
     "Casablanca, Morocco (Remote)": 6,
     "Bangkok, Thailand (Remote)": 6,
     "Bucharest, Romania (Remote)": 6,
-    "Taiwan (Remote)": 6,
-    "Philippines (Remote)": 6,
     "Lima, Peru (Remote)": 5,
     "Buenos Aires, Argentina (Remote)": 5,
     "Yerevan, Armenia (Remote)": 5,
@@ -496,7 +496,7 @@
     "Serbia": 1,
     "Croatia": 1
    },
-   "shown": 4
+   "shown": 3
   },
   "greenhouse/agency": {
    "company": "Invisible",
@@ -510,17 +510,17 @@
   },
   "lever/crypto": {
    "company": "Crypto.com",
-   "fetched": 102,
+   "fetched": 103,
    "serbian_language_jobs": 0,
    "shown": 0
   },
   "jobicy": {
-   "fetched": 1235,
-   "shown": 143
+   "fetched": 1227,
+   "shown": 164
   },
   "remoteok": {
-   "fetched": 100,
-   "shown": 14
+   "fetched": 99,
+   "shown": 10
   }
  }
 }
