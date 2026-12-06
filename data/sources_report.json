@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T13:21:04.598948+00:00",
+ "updated": "2026-12-06T13:31:07.787910+00:00",
  "sources": {
   "greenhouse/canonical": {
    "company": "Canonical",
@@ -43,7 +43,7 @@
     "Remote, London UK": 1,
     "Remote, USA": 1
    },
-   "shown": 36
+   "shown": 35
   },
   "ashby/zapier": {
    "company": "Zapier",
@@ -163,11 +163,11 @@
    "skipped_location": 41,
    "top_locations": {
     "Remote US East": 6,
-    "Remote Sweden": 4,
     "Remote Netherlands ": 4,
     "Remote UK": 4,
-    "Remote Spain": 3,
+    "Remote Sweden": 4,
     "Remote Ireland": 3,
+    "Remote Spain": 3,
     "On-Site Israel. Attribute Office: Carlibach St 29, Tel Aviv": 2,
     "Remote US West": 2,
     "Remote LATAM": 2,
@@ -176,7 +176,7 @@
     "Remote Estonia ": 2,
     "Remote Anywhere in the World": 2,
     "Remote US Central": 2,
-    "Remote Japan": 1
+    "Remote Singapore": 1
    },
    "shown": 1
   },
@@ -227,9 +227,9 @@
     "Remote, Poland": 5,
     "Remote, Hungary": 5,
     "Remote, Serbia": 5,
+    "Remote, Slovakia": 4,
     "Remote, Spain": 4,
     "Remote, Romania": 4,
-    "Remote, Slovakia": 4,
     "Remote, Mexico": 4,
     "New York, NY, USA": 3,
     "Remote, India": 3,
@@ -263,24 +263,24 @@
   },
   "ashby/everai": {
    "company": "EverAI",
-   "fetched": 78,
-   "skipped_location": 70,
+   "fetched": 57,
+   "skipped_location": 50,
    "top_locations": {
-    "Europe": 6,
-    "Spain": 5,
-    "Poland": 5,
-    "Romania": 5,
-    "Greece": 4,
-    "Ukraine": 4,
+    "Europe": 5,
+    "Spain": 4,
+    "Poland": 4,
+    "Romania": 4,
+    "Greece": 3,
+    "Ukraine": 3,
     "Turkey": 3,
     "Bulgaria": 3,
-    "Portugal": 3,
-    "France": 3,
-    "Italy": 3,
     "Malta": 2,
-    "Germany": 2,
-    "Hungary": 2,
-    "Austria": 2
+    "Portugal": 2,
+    "France": 2,
+    "Italy": 2,
+    "Worldwide": 1,
+    "Germany": 1,
+    "Hungary": 1
    },
    "shown": 7
   },
@@ -342,16 +342,16 @@
   },
   "ashby/SearchApi": {
    "company": "SearchApi",
-   "fetched": 12,
+   "fetched": 16,
    "top_locations": {
-    "Remote - Lithuania / Remote - North Macedonia / Remote - Canada / Remote - Israel / Remote / Remote - Croatia / Remote - Argentina / Remote - Italy / Remote - Sweden / Remote - Luxembourg / Remote - Portugal / Remote - Latvia / Remote - Hong Kong / Remote - Romania / Remote - Egypt / Remote - Denmark / Remote - Colombia / Remote - Costa Rica / Remote - Germany / Remote - Australia / Remote - Norway / Remote - Cyprus / Remote - Philippines / Remote - New Zealand / Remote - Poland / Remote - Hungary / Remote - Moldova / Remote - Estonia / Remote - Chile / Remote - Brazil / Remote - Malaysia / Remote - Kazakhstan / Remote - Slovakia / Remote - Vietnam / Remote - Netherlands / Remote - Japan / Remote - France / Remote - United Kingdom / Remote - Turkey / Remote - Bulgaria / Remote - Uruguay / Remote - Iceland / Remote - South Korea / Remote - South Africa / Remote - Czech Republic / Remote - Greece / Remote - Taiwan / Remote - Finland / Remote - Slovenia / Remote - Albania / Remote - Austria / Remote - Belgium / Remote - Malta / Remote - Mexico / Remote - Georgia / Remote - Ireland / Remote - Serbia / Remote - Spain / Remote - Singapore": 12
+    "Remote - Lithuania / Remote - North Macedonia / Remote - Canada / Remote - Israel / Remote / Remote - Croatia / Remote - Argentina / Remote - Italy / Remote - Sweden / Remote - Luxembourg / Remote - Portugal / Remote - Latvia / Remote - Hong Kong / Remote - Romania / Remote - Egypt / Remote - Denmark / Remote - Colombia / Remote - Costa Rica / Remote - Germany / Remote - Australia / Remote - Norway / Remote - Cyprus / Remote - Philippines / Remote - New Zealand / Remote - Poland / Remote - Hungary / Remote - Moldova / Remote - Estonia / Remote - Chile / Remote - Brazil / Remote - Malaysia / Remote - Kazakhstan / Remote - Slovakia / Remote - Vietnam / Remote - Netherlands / Remote - Japan / Remote - France / Remote - United Kingdom / Remote - Turkey / Remote - Bulgaria / Remote - Uruguay / Remote - Iceland / Remote - South Korea / Remote - South Africa / Remote - Czech Republic / Remote - Greece / Remote - Taiwan / Remote - Finland / Remote - Slovenia / Remote - Albania / Remote - Austria / Remote - Belgium / Remote - Malta / Remote - Mexico / Remote - Georgia / Remote - Ireland / Remote - Serbia / Remote - Spain / Remote - Singapore": 16
    },
-   "shown": 12
+   "shown": 16
   },
   "ashby/sensor-tower": {
    "company": "Sensor Tower",
-   "fetched": 72,
-   "skipped_office": 33,
+   "fetched": 73,
+   "skipped_office": 34,
    "skipped_location": 37,
    "top_locations": {
     "London, UK": 9,
@@ -361,7 +361,7 @@
     "Lisbon, Portugal": 6,
     "Tokyo, Japan": 4,
     "Vancouver, Canada": 4,
-    "Beijing, China": 3,
+    "Beijing, China": 4,
     "Toronto, Canada": 3,
     "Shenzhen, China": 2,
     "Culver City, CA, US": 2,
@@ -392,10 +392,11 @@
    "skipped_office": 3,
    "top_locations": {
     "Taiwan (Remote)": 11,
-    "Bogotá, Colombia (Remote)": 7,
+    "Bogotá, Colombia (Remote)": 8,
     "São Paulo, Brazil (Remote)": 7,
     "Belgrade, Serbia (Remote)": 7,
     "Philippines (Remote)": 7,
+    "Buenos Aires, Argentina (Remote)": 6,
     "Tiranë, Albania (Remote)": 6,
     "Ukraine (Remote)": 6,
     "Tunis, Tunisia (Remote)": 6,
@@ -403,7 +404,6 @@
     "Bangkok, Thailand (Remote)": 6,
     "Bucharest, Romania (Remote)": 6,
     "Lima, Peru (Remote)": 5,
-    "Buenos Aires, Argentina (Remote)": 5,
     "Yerevan, Armenia (Remote)": 5,
     "Santiago, Chile (Remote)": 5
    },
@@ -496,7 +496,7 @@
     "Serbia": 1,
     "Croatia": 1
    },
-   "shown": 3
+   "shown": 0
   },
   "greenhouse/agency": {
    "company": "Invisible",
@@ -515,8 +515,8 @@
    "shown": 0
   },
   "jobicy": {
-   "fetched": 1227,
-   "shown": 164
+   "fetched": 1261,
+   "shown": 156
   },
   "remoteok": {
    "fetched": 99,
