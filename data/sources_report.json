@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-06T13:31:07.787910+00:00",
+ "updated": "2026-12-07T15:20:57.298234+00:00",
  "sources": {
   "greenhouse/canonical": {
    "company": "Canonical",
-   "fetched": 318,
-   "skipped_office": 29,
+   "fetched": 319,
+   "skipped_office": 30,
    "skipped_location": 51,
    "top_locations": {
     "Home based - Worldwide": 93,
-    "Home based - EMEA": 89,
+    "Home based - EMEA": 90,
     "Home Based - Americas": 31,
     "Home Based - Americas; Home based - EMEA": 30,
     "Home Based - APAC": 15,
     "Office Based - Taipei, Taiwan": 12,
-    "Office Based - London, UK": 8,
-    "Home based - EMEA; Office Based - London, UK": 7,
+    "Office Based - London, UK": 9,
+    "Home based - EMEA; Office Based - London, UK": 6,
     "Home Based - Americas; Home Based - APAC; Home based - EMEA": 6,
     "Office Based - Beijing, China": 5,
     "Home Based - APAC; Home based - EMEA": 5,
@@ -27,10 +27,10 @@
   },
   "ashby/supabase": {
    "company": "Supabase",
-   "fetched": 83,
+   "fetched": 82,
    "skipped_location": 30,
    "top_locations": {
-    "Remote, Global": 48,
+    "Remote, Global": 47,
     "Remote, AMER": 14,
     "Remote, APAC": 8,
     "Remote, EMEA": 4,
@@ -43,7 +43,7 @@
     "Remote, London UK": 1,
     "Remote, USA": 1
    },
-   "shown": 35
+   "shown": 28
   },
   "ashby/zapier": {
    "company": "Zapier",
@@ -73,9 +73,9 @@
   },
   "lever/xsolla": {
    "company": "Xsolla",
-   "fetched": 185,
+   "fetched": 182,
    "skipped_office": 91,
-   "skipped_location": 70,
+   "skipped_location": 68,
    "top_locations": {
     "Baku": 29,
     "Montreal": 15,
@@ -93,18 +93,18 @@
     "Russia": 4,
     "Beijing": 3
    },
-   "shown": 23
+   "shown": 22
   },
   "lever/getwingapp": {
    "company": "Wing Assistant",
-   "fetched": 390,
-   "skipped_location": 358,
+   "fetched": 391,
+   "skipped_location": 359,
    "skipped_office": 29,
    "top_locations": {
     "Manila, Philippines": 53,
-    "Philippines": 48,
+    "Philippines": 50,
     "Mexico City, Mexico": 31,
-    "Makati": 25,
+    "Makati": 24,
     "Bogota": 15,
     "Columbus, Ohio": 15,
     "Metro Manila": 14,
@@ -121,26 +121,25 @@
   },
   "lever/planner5d": {
    "company": "Planner 5D",
-   "fetched": 6,
-   "skipped_office": 3,
+   "fetched": 4,
+   "skipped_office": 2,
    "top_locations": {
-    "Warsaw / Barcelona": 2,
     "Belgrade / Tbilisi / Madrid / Riga / Valencia / Yerevan / Poland": 1,
     "Warsaw / Amsterdam / Barcelona": 1,
     "Belgrade / Tbilisi / Madrid / Valencia / Poland / Lisbon / Riga / Tallinn / Yerevan": 1,
-    "Belgrade / Tbilisi / Madrid / Lisbon / Poland / Valencia / Yerevan": 1
+    "Warsaw / Barcelona": 1
    },
-   "shown": 3
+   "shown": 2
   },
   "lever/unlimit": {
    "company": "Unlimit",
-   "fetched": 46,
-   "skipped_office": 40,
+   "fetched": 47,
+   "skipped_office": 41,
    "skipped_location": 5,
    "top_locations": {
+    "Limassol": 6,
     "Belgrade": 6,
-    "Limassol": 5,
-    "Hong Kong Office": 4,
+    "Hong Kong Office": 5,
     "San Francisco": 3,
     "Sao Paolo": 2,
     "Singapore": 2,
@@ -193,33 +192,33 @@
   },
   "greenhouse/infuse": {
    "company": "INFUSE",
-   "fetched": 281,
-   "skipped_location": 270,
+   "fetched": 255,
+   "skipped_location": 245,
    "top_locations": {
     "Ukraine": 18,
     "United States": 16,
-    "Poland": 13,
-    "Georgia": 12,
-    "Hungary": 9,
-    "Latvia": 9,
-    "Lithuania": 9,
-    "Moldova": 9,
-    "Kazakhstan": 8,
-    "Albania": 7,
-    "Bosnia and Herzegovina": 7,
-    "Bulgaria": 7,
-    "Croatia": 7,
-    "Greece": 7,
-    "Montenegro": 7
+    "Poland": 12,
+    "Georgia": 11,
+    "Hungary": 8,
+    "Latvia": 8,
+    "Lithuania": 8,
+    "Moldova": 8,
+    "Kazakhstan": 7,
+    "North Macedonia": 6,
+    "Montenegro": 6,
+    "Greece": 6,
+    "Croatia": 6,
+    "Bulgaria": 6,
+    "Bosnia and Herzegovina": 6
    },
-   "shown": 11
+   "shown": 10
   },
   "greenhouse/precisionmedicinegroup": {
    "company": "Precision Medicine Group",
-   "fetched": 141,
-   "skipped_location": 133,
+   "fetched": 140,
+   "skipped_location": 132,
    "top_locations": {
-    "Remote, United States": 49,
+    "Remote, United States": 48,
     "Houston, TX, USA": 7,
     "Remote, United Kingdom": 6,
     "Frederick, MD, USA": 5,
@@ -227,9 +226,9 @@
     "Remote, Poland": 5,
     "Remote, Hungary": 5,
     "Remote, Serbia": 5,
-    "Remote, Slovakia": 4,
     "Remote, Spain": 4,
     "Remote, Romania": 4,
+    "Remote, Slovakia": 4,
     "Remote, Mexico": 4,
     "New York, NY, USA": 3,
     "Remote, India": 3,
@@ -239,27 +238,27 @@
   },
   "ashby/onhires": {
    "company": "OnHires",
-   "fetched": 39,
+   "fetched": 37,
    "skipped_location": 22,
-   "skipped_office": 3,
+   "skipped_office": 2,
    "top_locations": {
     "USA": 7,
     "United States": 5,
     "Limassol": 5,
-    "Europe (remote) / Ukraine": 2,
+    "Europe (remote) / Ukraine": 3,
     "Remote - Estonia / Serbia / Poland / Spain / Georgia / Montenegro / Armenia / Latvia / Limassol / Portugal ": 1,
     "Cyprus": 1,
     "Europe (remote)": 1,
     "Europe / Canada / Germany / USA": 1,
-    "Latin America / Europe": 1,
     "Europe / Poland / Spain / India (Remote) / Remote — Romania / Kenya / Estonia / Portugal  / South Africa": 1,
     "Europe / Poland / Spain / India (Remote) / Remote — Romania / Remote Europe / Kenya / Estonia / Portugal  / South Africa": 1,
     "Uzhhorod": 1,
     "Remote - Estonia / Serbia / Spain / Georgia / Bulgaria / Armenia / Latvia / Limassol / Portugal ": 1,
-    "Kyiv / Ukraine": 1,
-    "Europe / Poland / Remote - Slovakia / Remote — Romania / Lithuania / Latvia / Ukraine / Estonia / Limassol / Slovenia": 1
+    "Europe / Poland / Remote - Slovakia / Remote — Romania / Lithuania / Latvia / Ukraine / Estonia / Limassol / Slovenia": 1,
+    "Europe / Europe": 1,
+    "Europe / Serbia / Poland / Georgia / Remote - Slovakia / Remote — Romania / Lithuania / Latvia / Ukraine / Estonia / Limassol / Slovenia": 1
    },
-   "shown": 14
+   "shown": 13
   },
   "ashby/everai": {
    "company": "EverAI",
@@ -286,7 +285,7 @@
   },
   "ashby/ruby-labs": {
    "company": "Ruby Labs",
-   "fetched": 39,
+   "fetched": 37,
    "skipped_location": 13,
    "top_locations": {
     "European Union": 6,
@@ -294,7 +293,6 @@
     "Ukraine / Albania / North Macedonia / Turkey / European Union / Serbia / Georgia": 3,
     "Ukraine / North Macedonia / Turkey / European Union / Serbia / Georgia": 2,
     "Ukraine / Moldova / Latvia / Albania / North Macedonia / Slovakia / Malta / Croatia / Czech Republic / Slovenia / Romania / Spain / Bulgaria / Kazakhstan / Poland / Hungary / Montenegro / Estonia / European Union / Cyprus / Lithuania / Greece / Serbia / Bosnia / Georgia": 2,
-    "Ukraine / North Macedonia / Turkey / European Union / Serbia / Bosnia / Georgia": 2,
     "Ukraine / Latvia / Croatia / Czech Republic / Slovenia / Romania / Bulgaria / Kazakhstan / Poland / Hungary / Estonia / Cyprus / Lithuania / Greece / Serbia / Georgia": 1,
     "European Union / Ukraine": 1,
     "Serbia / Latvia / Czech Republic / Spain / Poland / Montenegro / European Union / Ukraine / Cyprus / Georgia": 1,
@@ -303,9 +301,10 @@
     "Ukraine / Moldova / Latvia / Slovakia / Czech Republic / Slovenia / Romania / Turkey / Kazakhstan / Brazil / Poland / Hungary / Montenegro / Estonia / European Union / Cyprus / Lithuania / Serbia / Georgia": 1,
     "European Union / Moldova / Albania / Malta / Croatia / Czech Republic / Slovenia / Spain / Hungary / Montenegro / Estonia / Cyprus / Greece / Bosnia / Georgia": 1,
     "European Union / Moldova / Latvia / Slovakia / Croatia / Czech Republic / Slovenia / Romania / Spain / Bulgaria / Poland / Hungary / Montenegro / Estonia / Ukraine / Lithuania / Greece / Bosnia / Georgia": 1,
-    "Poland / North Macedonia / Kazakhstan / Montenegro / European Union / Ukraine / Serbia / Georgia": 1
+    "Poland / North Macedonia / Kazakhstan / Montenegro / European Union / Ukraine / Serbia / Georgia": 1,
+    "Ukraine / Moldova / Albania / North Macedonia / Turkey / Kazakhstan / Montenegro / European Union / Serbia / Georgia": 1
    },
-   "shown": 23
+   "shown": 21
   },
   "ashby/lilt-production": {
    "company": "LILT",
@@ -350,9 +349,9 @@
   },
   "ashby/sensor-tower": {
    "company": "Sensor Tower",
-   "fetched": 73,
+   "fetched": 74,
    "skipped_office": 34,
-   "skipped_location": 37,
+   "skipped_location": 38,
    "top_locations": {
     "London, UK": 9,
     "New York City, NY, US": 8,
@@ -387,35 +386,35 @@
   },
   "workable/supportyourapp": {
    "company": "SupportYourApp",
-   "fetched": 441,
-   "skipped_location": 423,
+   "fetched": 407,
+   "skipped_location": 392,
    "skipped_office": 3,
    "top_locations": {
-    "Taiwan (Remote)": 11,
-    "Bogotá, Colombia (Remote)": 8,
+    "Taiwan (Remote)": 12,
+    "Tunis, Tunisia (Remote)": 8,
     "São Paulo, Brazil (Remote)": 7,
-    "Belgrade, Serbia (Remote)": 7,
-    "Philippines (Remote)": 7,
-    "Buenos Aires, Argentina (Remote)": 6,
-    "Tiranë, Albania (Remote)": 6,
+    "Bangkok, Thailand (Remote)": 7,
+    "Bogotá, Colombia (Remote)": 7,
+    "Malaysia (Remote)": 6,
+    "Belgrade, Serbia (Remote)": 6,
     "Ukraine (Remote)": 6,
-    "Tunis, Tunisia (Remote)": 6,
     "Casablanca, Morocco (Remote)": 6,
-    "Bangkok, Thailand (Remote)": 6,
     "Bucharest, Romania (Remote)": 6,
+    "Philippines (Remote)": 6,
+    "Buenos Aires, Argentina (Remote)": 5,
+    "Rabat, Morocco (Remote)": 5,
     "Lima, Peru (Remote)": 5,
-    "Yerevan, Armenia (Remote)": 5,
-    "Santiago, Chile (Remote)": 5
+    "Yerevan, Armenia (Remote)": 5
    },
-   "shown": 7
+   "shown": 6
   },
   "workable/telemedi": {
    "company": "Telemedi",
-   "fetched": 86,
-   "skipped_office": 51,
+   "fetched": 83,
+   "skipped_office": 48,
    "skipped_location": 34,
    "top_locations": {
-    "Warsaw, Poland": 23,
+    "Warsaw, Poland": 20,
     "Warsaw, Poland (Remote)": 16,
     "Poland (Remote)": 12,
     "Warszawa, Poland": 8,
@@ -478,7 +477,7 @@
   },
   "lever/weloglobal": {
    "company": "Welo Global",
-   "fetched": 472,
+   "fetched": 474,
    "serbian_language_jobs": 12,
    "skipped_location": 2,
    "skipped_office": 3,
@@ -496,7 +495,7 @@
     "Serbia": 1,
     "Croatia": 1
    },
-   "shown": 0
+   "shown": 1
   },
   "greenhouse/agency": {
    "company": "Invisible",
@@ -510,17 +509,17 @@
   },
   "lever/crypto": {
    "company": "Crypto.com",
-   "fetched": 103,
+   "fetched": 101,
    "serbian_language_jobs": 0,
    "shown": 0
   },
   "jobicy": {
-   "fetched": 1261,
-   "shown": 156
+   "fetched": 1256,
+   "shown": 163
   },
   "remoteok": {
    "fetched": 99,
-   "shown": 10
+   "shown": 11
   }
  }
 }
