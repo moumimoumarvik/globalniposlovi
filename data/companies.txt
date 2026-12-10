@@ -48,7 +48,6 @@ lever          weloglobal             Welo Global [srpski]
 greenhouse     agency                 Invisible [srpski]
 lever          crypto                 Crypto.com [srpski]
 workable       acclaro                Acclaro [srpski]
-greenhouse     alignerr               Alignerr [srpski]
 greenhouse     prolific               Prolific [srpski]
 
 # Checked Dec 2026 and removed: these hire remotely only in specific countries (not Serbia)
@@ -56,4 +55,4 @@ greenhouse     prolific               Prolific [srpski]
 # Also removed: Aleph, BlueCat, Azul (Serbia roles are office-based or hybrid);
 # JetBrains, Constructor Knowledge (European Greenhouse feed address not confirmed);
 # Logifuture, Pleo (office jobs only); Ashby (remote only in US, Canada, EU, UK);
-# xAI (job feed address not found).
+# xAI, Alignerr (job feed address not found).
