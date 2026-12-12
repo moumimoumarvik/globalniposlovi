@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T20:53:41.702911+00:00",
+ "updated": "2026-12-12T19:40:39.206449+00:00",
  "sources": {
   "greenhouse/canonical": {
    "company": "Canonical",
@@ -23,7 +23,7 @@
     "Office Based - Toronto, Canada": 2,
     "Home Based - Americas; Home based - EMEA; Home based - Worldwide": 1
    },
-   "shown": 0
+   "shown": 17
   },
   "ashby/supabase": {
    "company": "Supabase",
@@ -43,7 +43,7 @@
     "Remote, London UK": 1,
     "Remote, USA": 1
    },
-   "shown": 32
+   "shown": 34
   },
   "ashby/zapier": {
    "company": "Zapier",
@@ -162,9 +162,9 @@
    "skipped_location": 38,
    "top_locations": {
     "Remote US East": 5,
+    "Remote UK": 4,
     "Remote Netherlands ": 4,
     "Remote Sweden": 4,
-    "Remote UK": 4,
     "Remote Spain": 3,
     "Remote Ireland": 3,
     "On-Site Israel. Attribute Office: Carlibach St 29, Tel Aviv": 2,
@@ -173,9 +173,9 @@
     "Remote Indonesia": 2,
     "Remote Estonia ": 2,
     "Remote Anywhere in the World": 2,
-    "Remote APAC": 1,
     "Remote Japan": 1,
-    "Remote Australia": 1
+    "Remote APAC": 1,
+    "Remote Singapore": 1
    },
    "shown": 1
   },
@@ -192,33 +192,33 @@
   },
   "greenhouse/infuse": {
    "company": "INFUSE",
-   "fetched": 268,
-   "skipped_location": 257,
+   "fetched": 295,
+   "skipped_location": 283,
    "top_locations": {
-    "Ukraine": 16,
+    "Ukraine": 17,
     "United States": 16,
-    "Poland": 14,
-    "Hungary": 9,
-    "Latvia": 9,
-    "Georgia": 9,
-    "Moldova": 8,
-    "Lithuania": 8,
-    "Bosnia and Herzegovina": 7,
-    "Albania": 7,
-    "Bulgaria": 7,
-    "Croatia": 7,
-    "Greece": 7,
-    "Montenegro": 7,
-    "North Macedonia": 7
+    "Poland": 15,
+    "Hungary": 10,
+    "Georgia": 10,
+    "Latvia": 10,
+    "Lithuania": 9,
+    "Moldova": 9,
+    "Bulgaria": 8,
+    "Slovenia": 8,
+    "Slovakia": 8,
+    "Serbia": 8,
+    "North Macedonia": 8,
+    "Montenegro": 8,
+    "Greece": 8
    },
-   "shown": 11
+   "shown": 12
   },
   "greenhouse/precisionmedicinegroup": {
    "company": "Precision Medicine Group",
-   "fetched": 140,
-   "skipped_location": 131,
+   "fetched": 141,
+   "skipped_location": 132,
    "top_locations": {
-    "Remote, United States": 42,
+    "Remote, United States": 43,
     "Remote, United Kingdom": 7,
     "Bangalore, Karnataka, India": 6,
     "Remote, Poland": 6,
@@ -226,15 +226,15 @@
     "Remote, Serbia": 6,
     "Houston, TX, USA": 6,
     "Frederick, MD, USA": 5,
-    "Remote, Romania": 5,
     "Remote, Slovakia": 5,
     "Remote, Spain": 5,
+    "Remote, Romania": 5,
     "New York, NY, USA": 3,
     "Remote, Mexico": 3,
     "Remote, India": 3,
     "Remote, Australia": 2
    },
-   "shown": 7
+   "shown": 8
   },
   "ashby/onhires": {
    "company": "OnHires",
@@ -527,12 +527,12 @@
    "shown": 0
   },
   "jobicy": {
-   "fetched": 1303,
-   "shown": 142
+   "fetched": 1289,
+   "shown": 114
   },
   "remoteok": {
    "fetched": 100,
-   "shown": 5
+   "shown": 6
   }
  }
 }
