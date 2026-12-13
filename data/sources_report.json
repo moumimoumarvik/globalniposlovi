@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T19:40:39.206449+00:00",
+ "updated": "2026-12-13T19:05:47.215199+00:00",
  "sources": {
   "greenhouse/canonical": {
    "company": "Canonical",
@@ -23,7 +23,7 @@
     "Office Based - Toronto, Canada": 2,
     "Home Based - Americas; Home based - EMEA; Home based - Worldwide": 1
    },
-   "shown": 17
+   "shown": 7
   },
   "ashby/supabase": {
    "company": "Supabase",
@@ -43,7 +43,7 @@
     "Remote, London UK": 1,
     "Remote, USA": 1
    },
-   "shown": 34
+   "shown": 30
   },
   "ashby/zapier": {
    "company": "Zapier",
@@ -349,25 +349,25 @@
   },
   "ashby/sensor-tower": {
    "company": "Sensor Tower",
-   "fetched": 75,
-   "skipped_office": 34,
-   "skipped_location": 39,
+   "fetched": 72,
+   "skipped_office": 32,
+   "skipped_location": 38,
    "top_locations": {
     "London, UK": 9,
-    "New York City, NY, US": 8,
+    "New York City, NY, US": 7,
     "Warsaw, Poland": 6,
     "Krakow, Poland": 6,
     "Lisbon, Portugal": 6,
     "Tokyo, Japan": 4,
-    "Vancouver, Canada": 4,
     "Beijing, China": 4,
+    "Vancouver, Canada": 3,
     "Toronto, Canada": 3,
     "Shenzhen, China": 2,
     "Culver City, CA, US": 2,
-    "Seattle, WA, US": 2,
     "Yerevan, Armenia": 2,
     "Hong Kong": 2,
-    "Tbilisi, Georgia": 2
+    "Tbilisi, Georgia": 2,
+    "Belgrade, Serbia": 2
    },
    "shown": 2
   },
@@ -386,27 +386,27 @@
   },
   "workable/supportyourapp": {
    "company": "SupportYourApp",
-   "fetched": 472,
-   "skipped_location": 458,
+   "fetched": 461,
+   "skipped_location": 446,
    "skipped_office": 3,
    "top_locations": {
-    "Bogotá, Colombia (Remote)": 10,
     "São Paulo, Brazil (Remote)": 8,
-    "Buenos Aires, Argentina (Remote)": 8,
     "Taiwan (Remote)": 8,
+    "Bogotá, Colombia (Remote)": 8,
+    "Buenos Aires, Argentina (Remote)": 7,
     "Bangkok, Thailand (Remote)": 7,
+    "Belgrade, Serbia (Remote)": 7,
     "Bucharest, Romania (Remote)": 7,
     "Italy (Remote)": 7,
     "Malaysia (Remote)": 6,
-    "Lima, Peru (Remote)": 6,
-    "Belgrade, Serbia (Remote)": 6,
-    "Santiago, Chile (Remote)": 6,
+    "Tbilisi, Georgia (Remote)": 6,
     "Tunis, Tunisia (Remote)": 6,
     "Argentina (Remote)": 6,
     "Ukraine (Remote)": 6,
-    "Skopje, North Macedonia (Remote)": 5
+    "Lima, Peru (Remote)": 5,
+    "Sarajevo, Bosnia and Herzegovina (Remote)": 5
    },
-   "shown": 5
+   "shown": 6
   },
   "workable/telemedi": {
    "company": "Telemedi",
@@ -496,7 +496,7 @@
     "Serbia": 1,
     "Croatia": 1
    },
-   "shown": 5
+   "shown": 6
   },
   "greenhouse/agency": {
    "company": "Invisible",
@@ -527,12 +527,12 @@
    "shown": 0
   },
   "jobicy": {
-   "fetched": 1289,
-   "shown": 114
+   "fetched": 1273,
+   "shown": 119
   },
   "remoteok": {
    "fetched": 100,
-   "shown": 6
+   "shown": 4
   }
  }
 }
