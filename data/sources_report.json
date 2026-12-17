@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T15:25:22.687267+00:00",
+ "updated": "2026-12-17T10:59:00.244680+00:00",
  "sources": {
   "greenhouse/canonical": {
    "company": "Canonical",
@@ -23,7 +23,7 @@
     "Office Based - Toronto, Canada": 2,
     "Home Based - Americas; Home based - EMEA; Home based - Worldwide": 1
    },
-   "shown": 34
+   "shown": 31
   },
   "ashby/supabase": {
    "company": "Supabase",
@@ -43,26 +43,26 @@
     "Remote, London UK": 1,
     "Remote, USA": 1
    },
-   "shown": 27
+   "shown": 29
   },
   "ashby/zapier": {
    "company": "Zapier",
-   "fetched": 4,
-   "skipped_location": 4,
+   "fetched": 3,
+   "skipped_location": 3,
    "top_locations": {
-    "NAMER": 2,
     "APAC": 1,
+    "NAMER": 1,
     "India": 1
    },
    "shown": 0
   },
   "ashby/posthog": {
    "company": "PostHog",
-   "fetched": 11,
-   "skipped_location": 9,
+   "fetched": 10,
+   "skipped_location": 8,
    "skipped_office": 1,
    "top_locations": {
-    "Remote": 4,
+    "Remote": 3,
     "Remote (US)": 3,
     "Remote / Remote": 2,
     "Remote (EMEA)": 1,
@@ -157,12 +157,12 @@
   "greenhouse/doitintl": {
    "company": "DoiT",
    "fetched": 41,
-   "skipped_office": 1,
    "skipped_location": 37,
+   "skipped_office": 1,
    "top_locations": {
+    "Remote Sweden": 4,
     "Remote Netherlands ": 4,
     "Remote UK": 4,
-    "Remote Sweden": 4,
     "Remote US East": 4,
     "Remote Ireland": 3,
     "Remote Spain": 3,
@@ -173,7 +173,7 @@
     "Remote Anywhere in the World": 2,
     "On-Site Israel. Attribute Office: Carlibach St 29, Tel Aviv": 1,
     "Remote Australia": 1,
-    "Remote Japan": 1,
+    "Remote Singapore": 1,
     "Remote APAC": 1
    },
    "shown": 1
@@ -214,24 +214,24 @@
   },
   "greenhouse/precisionmedicinegroup": {
    "company": "Precision Medicine Group",
-   "fetched": 139,
-   "skipped_location": 131,
+   "fetched": 140,
+   "skipped_location": 132,
    "top_locations": {
     "Remote, United States": 45,
     "Remote, United Kingdom": 8,
+    "Frederick, MD, USA": 6,
     "Bangalore, Karnataka, India": 6,
     "Houston, TX, USA": 6,
-    "Frederick, MD, USA": 5,
-    "Remote, Serbia": 5,
     "Remote, Spain": 5,
     "Remote, Poland": 5,
     "Remote, Hungary": 5,
+    "Remote, Serbia": 5,
     "Remote, Romania": 4,
     "Remote, Slovakia": 4,
     "New York, NY, USA": 3,
     "Remote, Mexico": 3,
     "Remote, India": 3,
-    "Remote, Australia": 2
+    "Remote, France": 2
    },
    "shown": 7
   },
@@ -284,8 +284,8 @@
   },
   "ashby/ruby-labs": {
    "company": "Ruby Labs",
-   "fetched": 32,
-   "skipped_location": 12,
+   "fetched": 30,
+   "skipped_location": 11,
    "top_locations": {
     "European Union": 5,
     "European Union / Moldova / Latvia / Albania / North Macedonia / Slovakia / Malta / Croatia / Czech Republic / Slovenia / Romania / Spain / Bulgaria / Kazakhstan / Poland / Hungary / Montenegro / Estonia / Ukraine / Cyprus / Lithuania / Greece / Serbia / Bosnia / Georgia": 3,
@@ -303,7 +303,7 @@
     "European Union / Latvia / Slovakia / Croatia / Czech Republic / Slovenia / Romania / Bulgaria / Kazakhstan / Poland / Hungary / Montenegro / Estonia / Lithuania / Bosnia / Georgia": 1,
     "Ukraine / Moldova / North Macedonia / Turkey / Kazakhstan / European Union / Serbia / Bosnia / Georgia": 1
    },
-   "shown": 19
+   "shown": 18
   },
   "ashby/lilt-production": {
    "company": "LILT",
@@ -348,27 +348,27 @@
   },
   "ashby/sensor-tower": {
    "company": "Sensor Tower",
-   "fetched": 71,
-   "skipped_office": 37,
-   "skipped_location": 32,
+   "fetched": 70,
+   "skipped_office": 39,
+   "skipped_location": 30,
    "top_locations": {
-    "New York City, NY, US": 10,
+    "New York City, NY, US": 11,
     "London, UK": 8,
+    "Vancouver, Canada": 5,
     "Tokyo, Japan": 4,
-    "Vancouver, Canada": 4,
     "Beijing, China": 4,
     "Warsaw, Poland": 4,
     "Krakow, Poland": 4,
-    "Lisbon, Portugal": 4,
     "Culver City, CA, US": 3,
     "Toronto, Canada": 3,
+    "Lisbon, Portugal": 3,
     "Shenzhen, China": 2,
-    "Yerevan, Armenia": 2,
     "Hong Kong": 2,
-    "Tbilisi, Georgia": 2,
-    "Belgrade, Serbia": 2
+    "Salt Lake City, UT, US": 2,
+    "San Francisco, CA, US": 1,
+    "Seattle, WA, US": 1
    },
-   "shown": 2
+   "shown": 1
   },
   "ashby/progress-partners": {
    "company": "Progress Partners",
@@ -387,27 +387,27 @@
   },
   "workable/supportyourapp": {
    "company": "SupportYourApp",
-   "fetched": 426,
-   "skipped_location": 411,
+   "fetched": 432,
+   "skipped_location": 418,
    "skipped_office": 3,
    "top_locations": {
-    "Buenos Aires, Argentina (Remote)": 9,
-    "Bogotá, Colombia (Remote)": 8,
-    "Belgrade, Serbia (Remote)": 7,
-    "Lima, Peru (Remote)": 7,
+    "Buenos Aires, Argentina (Remote)": 10,
+    "Bogotá, Colombia (Remote)": 10,
+    "Lima, Peru (Remote)": 8,
+    "São Paulo, Brazil (Remote)": 7,
     "Santiago, Chile (Remote)": 7,
     "Argentina (Remote)": 7,
-    "Bucharest, Romania (Remote)": 7,
     "Italy (Remote)": 7,
-    "São Paulo, Brazil (Remote)": 6,
+    "Belgrade, Serbia (Remote)": 6,
+    "Bucharest, Romania (Remote)": 6,
     "Bangkok, Thailand (Remote)": 5,
-    "Skopje, North Macedonia (Remote)": 5,
     "Tiranë, Albania (Remote)": 5,
-    "Tbilisi, Georgia (Remote)": 5,
+    "Mexico (Remote)": 5,
     "Tunis, Tunisia (Remote)": 5,
-    "Casablanca, Morocco (Remote)": 5
+    "Casablanca, Morocco (Remote)": 5,
+    "Kraków, Poland (Remote)": 5
    },
-   "shown": 6
+   "shown": 5
   },
   "workable/telemedi": {
    "company": "Telemedi",
@@ -479,8 +479,8 @@
   },
   "lever/weloglobal": {
    "company": "Welo Global",
-   "fetched": 447,
-   "serbian_language_jobs": 12,
+   "fetched": 443,
+   "serbian_language_jobs": 11,
    "skipped_location": 2,
    "skipped_office": 3,
    "top_locations": {
@@ -494,10 +494,9 @@
     "Croatia / Serbia / Germany / Austria / Zurich, Switzerland / Remote - Europe / Remote / Remote, Worldwide / Zagreb, Croatia": 1,
     "Croatia / Austria / Germany / Zurich, Switzerland / Budapest, Hungary / Romania / Remote - Europe / Remote / Remote, Worldwide": 1,
     "Serbia / Remote - Europe": 1,
-    "Serbia": 1,
     "Croatia": 1
    },
-   "shown": 7
+   "shown": 6
   },
   "greenhouse/agency": {
    "company": "Invisible",
@@ -511,13 +510,13 @@
   },
   "lever/crypto": {
    "company": "Crypto.com",
-   "fetched": 101,
+   "fetched": 103,
    "serbian_language_jobs": 0,
    "shown": 0
   },
   "workable/acclaro": {
    "company": "Acclaro",
-   "fetched": 22,
+   "fetched": 20,
    "serbian_language_jobs": 0,
    "shown": 0
   },
@@ -528,12 +527,12 @@
    "shown": 0
   },
   "jobicy": {
-   "fetched": 1237,
-   "shown": 87
+   "fetched": 1205,
+   "shown": 85
   },
   "remoteok": {
    "fetched": 100,
-   "shown": 5
+   "shown": 4
   }
  }
 }
