@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T10:33:41.390205+00:00",
+ "updated": "2026-12-19T10:03:02.293914+00:00",
  "sources": {
   "greenhouse/canonical": {
    "company": "Canonical",
@@ -23,15 +23,15 @@
     "Office Based - Toronto, Canada": 2,
     "Home Based - Americas; Home based - EMEA; Home based - Worldwide": 1
    },
-   "shown": 33
+   "shown": 28
   },
   "ashby/supabase": {
    "company": "Supabase",
-   "fetched": 81,
-   "skipped_location": 32,
+   "fetched": 83,
+   "skipped_location": 34,
    "top_locations": {
     "Remote, Global": 43,
-    "Remote, AMER": 14,
+    "Remote, AMER": 16,
     "Remote, APAC": 10,
     "Remote, EMEA": 5,
     "Remote, San Francisco, CA, US": 2,
@@ -43,7 +43,7 @@
     "Remote, London UK": 1,
     "Remote, USA": 1
    },
-   "shown": 29
+   "shown": 32
   },
   "ashby/zapier": {
    "company": "Zapier",
@@ -57,11 +57,11 @@
   },
   "ashby/posthog": {
    "company": "PostHog",
-   "fetched": 7,
-   "skipped_location": 6,
+   "fetched": 6,
+   "skipped_location": 5,
    "skipped_office": 1,
    "top_locations": {
-    "Remote": 3,
+    "Remote": 2,
     "Remote (US)": 2,
     "Hybrid (UK)": 1,
     "Remote / Remote": 1
@@ -94,25 +94,25 @@
   },
   "lever/getwingapp": {
    "company": "Wing Assistant",
-   "fetched": 410,
-   "skipped_location": 378,
+   "fetched": 425,
+   "skipped_location": 393,
    "skipped_office": 29,
    "top_locations": {
     "Manila, Philippines": 53,
-    "Philippines": 48,
+    "Philippines": 49,
     "Mexico City, Mexico": 31,
     "Makati": 24,
+    "New Delhi, India": 16,
     "Bogota": 15,
-    "New Delhi, India": 15,
     "Columbus, Ohio": 15,
     "Metro Manila": 14,
+    "Hong Kong": 11,
     "United States": 10,
     "Argentina": 10,
-    "Hong Kong": 10,
     "Baguio City, Philippines": 7,
     "United Kingdom": 7,
-    "Buenos Aires": 7,
-    "South Africa": 5
+    "Singapore": 7,
+    "Buenos Aires": 7
    },
    "shown": 3
   },
@@ -155,12 +155,12 @@
   "greenhouse/doitintl": {
    "company": "DoiT",
    "fetched": 41,
-   "skipped_office": 1,
    "skipped_location": 37,
+   "skipped_office": 1,
    "top_locations": {
+    "Remote Sweden": 4,
     "Remote Netherlands ": 4,
     "Remote UK": 4,
-    "Remote Sweden": 4,
     "Remote US East": 4,
     "Remote Ireland": 3,
     "Remote Spain": 3,
@@ -171,7 +171,7 @@
     "Remote Anywhere in the World": 2,
     "On-Site Israel. Attribute Office: Carlibach St 29, Tel Aviv": 1,
     "Remote Australia": 1,
-    "Remote Japan": 1,
+    "Remote Singapore": 1,
     "Remote APAC": 1
    },
    "shown": 1
@@ -189,49 +189,49 @@
   },
   "greenhouse/infuse": {
    "company": "INFUSE",
-   "fetched": 315,
-   "skipped_location": 303,
+   "fetched": 318,
+   "skipped_location": 306,
    "top_locations": {
-    "Ukraine": 17,
+    "Ukraine": 18,
     "United States": 16,
     "Poland": 15,
     "Hungary": 10,
+    "Lithuania": 10,
     "Latvia": 10,
     "Georgia": 10,
     "Moldova": 9,
-    "Lithuania": 9,
+    "Estonia": 8,
     "Portugal": 8,
     "Slovenia": 8,
     "Slovakia": 8,
     "Serbia": 8,
     "North Macedonia": 8,
-    "Montenegro": 8,
-    "Greece": 8
+    "Montenegro": 8
    },
    "shown": 12
   },
   "greenhouse/precisionmedicinegroup": {
    "company": "Precision Medicine Group",
-   "fetched": 135,
-   "skipped_location": 127,
+   "fetched": 137,
+   "skipped_location": 129,
    "top_locations": {
-    "Remote, United States": 45,
+    "Remote, United States": 46,
     "Remote, United Kingdom": 7,
-    "Frederick, MD, USA": 6,
     "Houston, TX, USA": 6,
+    "Frederick, MD, USA": 5,
     "Remote, Poland": 5,
     "Bangalore, Karnataka, India": 5,
     "Remote, Spain": 4,
     "Remote, Hungary": 4,
     "Remote, Serbia": 4,
+    "Remote, Mexico": 4,
     "Remote, Slovakia": 3,
     "Remote, Romania": 3,
     "New York, NY, USA": 3,
-    "Remote, Mexico": 3,
     "Remote, India": 3,
-    "Remote, France": 2
+    "Winston-Salem, NC, USA": 3
    },
-   "shown": 7
+   "shown": 6
   },
   "ashby/onhires": {
    "company": "OnHires",
@@ -259,26 +259,26 @@
   },
   "ashby/everai": {
    "company": "EverAI",
-   "fetched": 57,
-   "skipped_location": 50,
+   "fetched": 66,
+   "skipped_location": 58,
    "top_locations": {
     "Europe": 5,
+    "Romania": 5,
     "Spain": 4,
+    "Greece": 4,
+    "Ukraine": 4,
     "Poland": 4,
-    "Romania": 4,
-    "Greece": 3,
-    "Ukraine": 3,
-    "Turkey": 3,
+    "Turkey": 4,
     "Bulgaria": 3,
+    "Portugal": 3,
     "Malta": 2,
-    "Portugal": 2,
     "France": 2,
     "Italy": 2,
-    "Worldwide": 1,
-    "Germany": 1,
-    "Hungary": 1
+    "Armenia": 2,
+    "Georgia": 2,
+    "Serbia": 2
    },
-   "shown": 6
+   "shown": 7
   },
   "ashby/ruby-labs": {
    "company": "Ruby Labs",
@@ -305,11 +305,11 @@
   },
   "ashby/lilt-production": {
    "company": "LILT",
-   "fetched": 463,
-   "skipped_location": 455,
+   "fetched": 462,
+   "skipped_location": 454,
    "top_locations": {
     "India (Remote)": 146,
-    "Remote": 17,
+    "Remote": 16,
     "Japan (Remote)": 14,
     "France (Remote)": 13,
     "Korea (Remote)": 12,
@@ -347,8 +347,8 @@
   "ashby/sensor-tower": {
    "company": "Sensor Tower",
    "fetched": 70,
-   "skipped_office": 39,
-   "skipped_location": 30,
+   "skipped_office": 40,
+   "skipped_location": 29,
    "top_locations": {
     "New York City, NY, US": 11,
     "London, UK": 8,
@@ -384,20 +384,20 @@
   },
   "workable/supportyourapp": {
    "company": "SupportYourApp",
-   "fetched": 402,
-   "skipped_location": 388,
+   "fetched": 413,
+   "skipped_location": 399,
    "skipped_office": 3,
    "top_locations": {
-    "Buenos Aires, Argentina (Remote)": 9,
+    "Buenos Aires, Argentina (Remote)": 10,
     "Lima, Peru (Remote)": 8,
     "Bogotá, Colombia (Remote)": 8,
     "Santiago, Chile (Remote)": 7,
     "Argentina (Remote)": 7,
     "Italy (Remote)": 7,
+    "São Paulo, Brazil (Remote)": 6,
     "Kyiv, Ukraine (Remote)": 6,
     "Lviv, Ukraine (Remote)": 6,
     "Bucharest, Romania (Remote)": 6,
-    "São Paulo, Brazil (Remote)": 5,
     "Belgrade, Serbia (Remote)": 5,
     "Mexico City, Mexico (Remote)": 5,
     "Tunis, Tunisia (Remote)": 5,
@@ -524,12 +524,12 @@
    "shown": 0
   },
   "jobicy": {
-   "fetched": 1200,
-   "shown": 83
+   "fetched": 1217,
+   "shown": 84
   },
   "remoteok": {
-   "fetched": 100,
-   "shown": 6
+   "fetched": 99,
+   "shown": 7
   }
  }
 }
