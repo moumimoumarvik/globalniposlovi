@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T10:03:02.293914+00:00",
+ "updated": "2026-12-20T10:09:06.855305+00:00",
  "sources": {
   "greenhouse/canonical": {
    "company": "Canonical",
@@ -23,7 +23,7 @@
     "Office Based - Toronto, Canada": 2,
     "Home Based - Americas; Home based - EMEA; Home based - Worldwide": 1
    },
-   "shown": 28
+   "shown": 31
   },
   "ashby/supabase": {
    "company": "Supabase",
@@ -43,7 +43,7 @@
     "Remote, London UK": 1,
     "Remote, USA": 1
    },
-   "shown": 32
+   "shown": 34
   },
   "ashby/zapier": {
    "company": "Zapier",
@@ -384,22 +384,22 @@
   },
   "workable/supportyourapp": {
    "company": "SupportYourApp",
-   "fetched": 413,
-   "skipped_location": 399,
+   "fetched": 419,
+   "skipped_location": 405,
    "skipped_office": 3,
    "top_locations": {
-    "Buenos Aires, Argentina (Remote)": 10,
+    "Buenos Aires, Argentina (Remote)": 11,
+    "Bogotá, Colombia (Remote)": 9,
     "Lima, Peru (Remote)": 8,
-    "Bogotá, Colombia (Remote)": 8,
-    "Santiago, Chile (Remote)": 7,
+    "Santiago, Chile (Remote)": 8,
     "Argentina (Remote)": 7,
     "Italy (Remote)": 7,
     "São Paulo, Brazil (Remote)": 6,
     "Kyiv, Ukraine (Remote)": 6,
     "Lviv, Ukraine (Remote)": 6,
+    "Mexico City, Mexico (Remote)": 6,
     "Bucharest, Romania (Remote)": 6,
     "Belgrade, Serbia (Remote)": 5,
-    "Mexico City, Mexico (Remote)": 5,
     "Tunis, Tunisia (Remote)": 5,
     "Casablanca, Morocco (Remote)": 5,
     "Kraków, Poland (Remote)": 5
@@ -507,7 +507,7 @@
   },
   "lever/crypto": {
    "company": "Crypto.com",
-   "fetched": 102,
+   "fetched": 105,
    "serbian_language_jobs": 0,
    "shown": 0
   },
@@ -524,12 +524,12 @@
    "shown": 0
   },
   "jobicy": {
-   "fetched": 1217,
-   "shown": 84
+   "fetched": 1187,
+   "shown": 70
   },
   "remoteok": {
    "fetched": 99,
-   "shown": 7
+   "shown": 9
   }
  }
 }
