@@ -53,7 +53,7 @@ CATEGORY_RULES = [
     ("sales",     [r"sales engineer", r"solutions? (engineer|consultant|architect)", r"\bsales\b", r"account (executive|manager)",
                    r"business development", r"\b(bdr|sdr|ae)\b", r"partnerships?", r"revenue", r"commercial (manager|lead|director)",
                    r"\bkey account", r"alliance", r"channel (manager|partner|lead|sales)", r"channels"]),
-    ("engineering", [r"mechanical", r"\bhvac\b", r"\bmep\b", r"\bcad\b", r"autocad", r"solidworks", r"revit",
+    ("engineering", [r"mechanical", r"\bhvac\b", r"\bmep\b", r"\bcad\b", r"autocad", r"solidworks", r"(?<!\| )revit",
                    r"\bbim\b", r"\bvdc\b", r"draft(er|ing|sman)", r"civil engineer", r"structural (engineer|design)",
                    r"electrical (engineer|design)", r"controls (engineer|design)", r"building automation", r"plumbing",
                    r"piping", r"fire protection", r"ventilation", r"\bict design", r"mechatronic", r"hardware engineer",
@@ -153,9 +153,9 @@ def eligibility(location):
 # Companies marked [nekretnine] in companies.txt get it for every job; others when the title says so.
 REAL_ESTATE = re.compile(
     r"real[ -]?estate|\bproperty\b|\bproperties\b|proptech|prop-tech|\bleasing\b|\btenant|landlord|"
-    r"\bmortgage|\brealtor|\bbrokerage\b|vacation rental|short[- ]term rental|holiday rental|"
+    r"\bmortgage|\brealtor|vacation rental|short[- ]term rental|holiday rental|"
     r"construction|contech|\bbuilding\b|\bestimator\b|cost estimat|quantity survey|pre-?construction|"
-    r"\bsite manager\b|facilit(y|ies) manag|\bbim\b|\bvdc\b|\bmep\b|\bhvac\b|revit|plumbing|fire protection|"
+    r"\bsite manager\b|facilit(y|ies) manag|\bbim\b|\bvdc\b|\bmep\b|\bhvac\b|(?<!\| )revit|plumbing|fire protection|"
     r"architectural|interior design|urban plan|\bsurveyor\b|\bappraiser\b|\bvaluation analyst|"
     r"\bnekretnin|građevin|gradjevin", re.I)
 NOT_REAL_ESTATE = re.compile(r"intellectual property|team building|building (ai|llm|products?|software|apps?|tools|agents)|"
