@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T08:42:17.958715+00:00",
+ "updated": "2026-12-21T08:56:20.828518+00:00",
  "shown_total": 537,
  "shown_real_estate_construction": 32,
  "shown_engineering": 11,
@@ -650,8 +650,8 @@
   },
   "lever/getwingapp": {
    "company": "Wing Assistant",
-   "fetched": 425,
-   "skipped_location": 320,
+   "fetched": 426,
+   "skipped_location": 321,
    "skipped_office": 29,
    "skipped_country_in_title": 73,
    "top_locations": {
@@ -663,7 +663,7 @@
     "Bogota": 15,
     "Columbus, Ohio": 15,
     "Metro Manila": 14,
-    "Hong Kong": 11,
+    "Hong Kong": 12,
     "United States": 10,
     "Argentina": 10,
     "Baguio City, Philippines": 7,
