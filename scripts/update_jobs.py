@@ -123,12 +123,18 @@ def as_text(value):
     return str(value or "")
 
 
+WORLDWIDE_BUT = re.compile(r"\b(worldwide|global|anywhere)\s*[-(,]?\s*(usa|us|u\.s\.|united states|apac|asia|latam|"
+                           r"latin america|americas|north america|canada|india|africa|australia)\b", re.I)
+
+
 def eligibility(location):
     """Return 'anywhere', 'europe', 'unclear' or None (not open to Serbia)."""
     loc = (location or "").lower().strip()
     bare = re.sub(r"[\W_]+", " ", loc).strip()
     if not bare or bare in {"remote", "remote job", "100 remote", "fully remote", "remote remote"}:
         return "unclear"
+    if WORLDWIDE_BUT.search(loc):
+        return None   # "Worldwide USA", "Global - APAC": a region, not the whole world
     if any(w in loc for w in ANYWHERE_WORDS):
         return "anywhere"
     if any(w in loc for w in ("serbia", "srbija", "belgrade", "beograd", "novi sad")):
@@ -452,6 +458,7 @@ def my_jobs(today=None, text=None, prefix="mine"):
             "eligible": eligible,
             "featured": True,
             "serbian": bool(SERBIAN_LANG.search(title + " " + row.get("note", ""))),
+            "realEstate": is_real_estate(title, row.get("company", ""), row.get("note", "")) or None,
         })
     return out
 
@@ -494,16 +501,21 @@ ONE_COUNTRY = (r"germany|deutschland|dach|france|spain|italy|netherlands|poland|
                r"ireland|sweden|norway|denmark|finland|austria|switzerland|belgium|czechia|czech republic|romania|"
                r"bulgaria|greece|hungary|croatia|slovenia|slovakia|estonia|latvia|lithuania|ukraine|turkey|"
                r"israel|nordics|benelux|iberia|us|usa|united states|canada|latam|apac|india|"
+               r"north america|americas|amer|latin america|anz|australia|japan|brazil|mexico|"
                r"london|berlin|paris|madrid|amsterdam|warsaw|lisbon|munich|dublin|prague")
+# one place, or several joined by "/", "&", "and", "or": "UK / EU", "Spain or Portugal"
+_PLACES = r"(?:%s)(?:\s*(?:[/&,]|\band\b|\bor\b)\s*(?:%s))*" % (ONE_COUNTRY + "|eu|european union",
+                                                              ONE_COUNTRY + "|eu|european union")
+_EXTRA = r"(?:\s*(?:[-–/,]|\b(?:remote|only|based|b2b|contract|contractor)\b))*"
 COUNTRY_TAG = re.compile(
-    r"(?:\s[-–—|]\s*|\(|,\s*)(?:remote\s*[-,]?\s*)?(?:%s)(?:\s*(?:[-–/,]|\b(?:remote|only|based|b2b|contract|contractor)\b))*\s*\)?\s*$"
-    r"|\((?:%s)(?:\s*(?:[-–/,]|\b(?:remote|only|based|b2b|contract|contractor)\b))*\s*\)" % (ONE_COUNTRY, ONE_COUNTRY), re.I)
+    r"(?:\s[-–—|]\s*|\(|,\s*)(?:remote\s*[-,]?\s*)?" + _PLACES + _EXTRA + r"\s*\)?\s*$"
+    r"|\(" + _PLACES + _EXTRA + r"\s*\)", re.I)
 
 
 def country_in_title(title):
     """True when the title limits the job to one country other than Serbia."""
     t = title or ""
-    if re.search(r"serbia|srbija|balkan|anywhere|worldwide|global", t, re.I):
+    if re.search(r"serbia|srbija|balkan|anywhere|worldwide|global|europe|\bemea\b", t, re.I):
         return False
     # "Spanish (Spain)", "Portuguese (Portugal)", "English (UK)": a language variant, not a place
     t = re.sub(r"\b(english|spanish|portuguese|french|german|dutch|italian|chinese|norwegian|swedish)\s*\([^)]*\)", r"\1", t, flags=re.I)
@@ -694,9 +706,12 @@ def build(jobs, now=None, featured=()):
             # The title can say it: "... - 100% Remote - Europe", "(USA/EMEA - Remote)"
             elig = region_from_title(job["title"]) or elig
         if elig in (None, "unclear") and plain_remote:
-            # companies marked [evropa] / [ceo-svet]: a bare "Remote", or a list of only European
-            # places, means the whole region
-            if elig == "unclear" or (plain_remote == "europe" and only_european_places(job["location"])):
+            # [evropa]: a bare "Remote", or a list of only European places, means all of Europe.
+            # [ceo-svet]: the company says every remote job is open worldwide and any city shown is
+            # only for job-board listings (office and hybrid jobs were already left out above).
+            loc_l = (job["location"] or "").lower()
+            if elig == "unclear" or (plain_remote == "anywhere" and "remote" in loc_l) or \
+                    (plain_remote == "europe" and only_european_places(job["location"])):
                 elig = plain_remote
         if elig != "serbia" and country_in_title(job["title"]):
             if stats is not None:
