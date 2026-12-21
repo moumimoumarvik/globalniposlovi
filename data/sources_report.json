@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-21T07:50:49.233410+00:00",
- "shown_total": 470,
- "shown_real_estate_construction": 23,
- "shown_engineering": 5,
+ "updated": "2026-12-21T08:12:43.111893+00:00",
+ "shown_total": 537,
+ "shown_real_estate_construction": 32,
+ "shown_engineering": 11,
  "skipped_country_in_title": [
   "Senior Business Development Manager, Germany (OKX)",
   "Enterprise Business Development Representative - Canada (Chainguard)",
@@ -52,7 +52,6 @@
   "(US) Principal ML System Engineer (PointClickCare)",
   "Senior Content Manager (United States) (Filigran)",
   "Actuary, UK (Lemonade)",
-  "Actuarial Associate, UK (Lemonade)",
   "Contador Público Certificado (Senior Accountant), Mexico (Palmstreet)",
   "Payroll Administrator, Part-Time (UK) (Dandy)",
   "Sr. Audit Associate (Remote, USA-Based) (Manay CPA Inc.)",
@@ -426,6 +425,35 @@
   "General Practitioner for telemedicine - Hungary (Telemedi)",
   "General Practitioner for telemedicine - Slovakia (Telemedi)",
   "Licensed Doctor (Bulgaria) - E-Prescription Services (Telemedi)",
+  "BIM/VDC Specialist for Data Centers (Ukraine) (Ehvert)",
+  "Controls Designer (Electrical) (Ukraine) (Ehvert)",
+  "Design Project Manager (Ukraine) (Ehvert)",
+  "Electrical Engineer (Ukraine) (Ehvert)",
+  "ICT Designer (Canada) (Ehvert)",
+  "ICT Designer (Ukraine) (Ehvert)",
+  "Plumbing Discipline Lead (Canada) (Ehvert)",
+  "Senior Electrical Engineer (USA) (Ehvert)",
+  "Senior ICT Designer (Canada) (Ehvert)",
+  "Structural Modeller (Ukraine) (Ehvert)",
+  "VDC Technical Lead (Ukraine) (Ehvert)",
+  "Country Lead, DC Facility Operations (Israel) (Nebius)",
+  "Data Center Design Lead, APAC (Nebius)",
+  "Data Center - IT Infrastructure Technical Project Manager (India) (Nebius)",
+  "Engineering manager - Network infrastructure - APAC (Nebius)",
+  "Field Technical Lead – Data Center Deployments (Israel) (Nebius)",
+  "Head of Site Selection & Colos, Americas (Nebius)",
+  "Healthcare Solutions Partner -United States (Nebius)",
+  "Legal Counsel Procurement (EU) (Nebius)",
+  "Principal Solutions Architect, Japan (Nebius)",
+  "Site Selection Manager, APAC (Nebius)",
+  "Site Selection Manager, Iberia (Nebius)",
+  "Site Selection Manager, Nordics (Nebius)",
+  "Registered Nurse - AI ChatBot Reviewer (US, Remote) (Aptura)",
+  "Doctors and Medical Experts required for AI research Projects (open/rolling applications) - US (Aptura)",
+  "Medical Doctor with SNOMED Coding Experience (UK) (Aptura)",
+  "Radiologist - Chest CT Annotation - AI Project (USA) (Aptura)",
+  "Radiologist - Chest CT Annotation - AI Project (India) (Aptura)",
+  "Radiologist - Chest CT Annotation - AI Project (UK) (Aptura)",
   "Lifecycle Management Specialist - AMER (RemoFirst)",
   "Lifecycle Management Specialist - AMER (RemoFirst)",
   "Lifecycle Management Specialist - AMER (RemoFirst)",
@@ -600,8 +628,8 @@
   },
   "lever/xsolla": {
    "company": "Xsolla",
-   "fetched": 183,
-   "skipped_office": 93,
+   "fetched": 182,
+   "skipped_office": 92,
    "skipped_location": 57,
    "skipped_country_in_title": 10,
    "top_locations": {
@@ -615,7 +643,7 @@
     "Canada": 6,
     "Kuala Lumpur": 6,
     "Shanghai": 5,
-    "Vladivostok": 5,
+    "Vladivostok": 4,
     "Berlin, Germany": 4,
     "Russia": 4,
     "Beijing": 3,
@@ -680,20 +708,20 @@
     "Mexico City": 1,
     "Lima": 1,
     "Hong Kong Office / Shanghai Office / Shenzhen": 1,
-    "London / Riga / Limassol": 1
+    "London / Riga / Limassol / Rome / Berlin": 1
    },
    "shown": 1
   },
   "greenhouse/doitintl": {
    "company": "DoiT",
    "fetched": 41,
-   "skipped_office": 1,
    "skipped_location": 33,
+   "skipped_office": 1,
    "skipped_country_in_title": 5,
    "top_locations": {
+    "Remote Sweden": 4,
     "Remote Netherlands ": 4,
     "Remote UK": 4,
-    "Remote Sweden": 4,
     "Remote US East": 4,
     "Remote Ireland": 3,
     "Remote Spain": 3,
@@ -704,7 +732,7 @@
     "Remote Anywhere in the World": 2,
     "On-Site Israel. Attribute Office: Carlibach St 29, Tel Aviv": 1,
     "Remote Australia": 1,
-    "Remote Japan": 1,
+    "Remote Singapore": 1,
     "Remote APAC": 1
    },
    "shown": 0
@@ -728,18 +756,18 @@
     "Ukraine": 18,
     "United States": 16,
     "Poland": 15,
-    "Georgia": 10,
-    "Latvia": 10,
-    "Lithuania": 10,
     "Hungary": 10,
+    "Lithuania": 10,
+    "Latvia": 10,
+    "Georgia": 10,
     "Moldova": 9,
-    "Portugal": 8,
-    "North Macedonia": 8,
-    "Serbia": 8,
-    "Slovakia": 8,
-    "Slovenia": 8,
     "Estonia": 8,
-    "Kazakhstan": 8
+    "Portugal": 8,
+    "Slovenia": 8,
+    "Slovakia": 8,
+    "Serbia": 8,
+    "North Macedonia": 8,
+    "Montenegro": 8
    },
    "shown": 12
   },
@@ -759,8 +787,8 @@
     "Remote, Hungary": 4,
     "Remote, Serbia": 4,
     "Remote, Mexico": 4,
-    "Remote, Romania": 3,
     "Remote, Slovakia": 3,
+    "Remote, Romania": 3,
     "New York, NY, USA": 3,
     "Remote, India": 3,
     "Winston-Salem, NC, USA": 3
@@ -907,17 +935,16 @@
   },
   "ashby/progress-partners": {
    "company": "Progress Partners",
-   "fetched": 7,
+   "fetched": 6,
    "skipped_location": 2,
    "top_locations": {
     "European Union / Serbia / Turkey": 2,
     "Canada": 1,
     "European Union / Ukraine / Sri Lanka / Serbia / Turkey / South Africa / United Kingdom": 1,
-    "European Union / Ukraine / Serbia / Turkey / United Kingdom": 1,
     "European Union / Ukraine / Serbia / Turkey": 1,
     "United Kingdom / France / Portugal / Netherlands / Canada / Belgium / South Africa / Spain / Ireland": 1
    },
-   "shown": 5
+   "shown": 4
   },
   "workable/supportyourapp": {
    "company": "SupportYourApp",
@@ -1079,6 +1106,74 @@
     "Colombia / Argentina / Brazil (Remote)": 1
    },
    "shown": 2
+  },
+  "breezy/ehvert-engineering-inc": {
+   "company": "Ehvert",
+   "fetched": 38,
+   "skipped_location": 14,
+   "skipped_country_in_title": 11,
+   "skipped_office": 8,
+   "top_locations": {
+    "Kyiv, UA / Україна (Remote)": 8,
+    "Ukraine (Remote)": 7,
+    "Serbia (Remote)": 4,
+    "New York, NY / United States": 4,
+    "Canada (Remote)": 3,
+    "Україна (Remote)": 2,
+    "Belgrad, RS / Serbia": 1,
+    "Philippines": 1,
+    "Philippines (Remote)": 1,
+    "Toronto, ON / Canada (Remote)": 1,
+    "Kyiv, UA / Україна": 1,
+    "United States": 1,
+    "Kyiv, UA / Ukraine (Remote)": 1,
+    "United States (Remote)": 1,
+    "Київ, UA / Україна (Remote)": 1
+   },
+   "shown": 4
+  },
+  "greenhouse/nebius": {
+   "company": "Nebius",
+   "fetched": 318,
+   "skipped_location": 236,
+   "skipped_country_in_title": 12,
+   "top_locations": {
+    "Amsterdam, Netherlands": 40,
+    "United States": 34,
+    "Remote - Europe": 25,
+    "Amsterdam, Netherlands; Remote - Europe": 24,
+    "Remote - United States": 19,
+    "Singapore": 15,
+    "Tel Aviv, Israel": 10,
+    "Israel": 9,
+    "London, United Kingdom": 9,
+    "New Jersey, United States": 6,
+    "Zurich, Switzerland": 6,
+    "Oklahoma, United States": 5,
+    "Lappeenranta, Finland": 4,
+    "Béthune, Pas-de-Calais, France": 4,
+    "Independence, Missouri, United States": 4
+   },
+   "shown": 40
+  },
+  "ashby/aptura": {
+   "company": "Aptura",
+   "fetched": 47,
+   "skipped_location": 7,
+   "skipped_office": 9,
+   "skipped_country_in_title": 6,
+   "top_locations": {
+    "Global": 23,
+    "London": 9,
+    "India": 5,
+    "USA": 4,
+    "United Kingdom": 2,
+    "London / United Kingdom": 1,
+    "United Kingdom / Europe": 1,
+    "Asia": 1,
+    "Global / London": 1
+   },
+   "shown": 24
   },
   "recruitee/zelh": {
    "company": "ZELH",
@@ -1583,7 +1678,7 @@
    "shown": 0
   },
   "jobicy": {
-   "fetched": 1229,
+   "fetched": 1228,
    "shown": 72
   },
   "remoteok": {
