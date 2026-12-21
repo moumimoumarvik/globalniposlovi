@@ -14,7 +14,7 @@
 #   [srpski]      take only that company's Serbian-language jobs (title names Serbian, Bosnian, Croatian
 #                 or Montenegrin). For translation and AI-training companies that post one role in dozens of languages.
 #   [nekretnine]  every job from this company counts as real estate & construction (the site's
-#                 "Nekretnine i građevina" switch). For proptech, construction and real estate companies.
+#                 "Nekretnine, arhitektura i građevina" switch). For proptech, construction and real estate companies.
 #   [evropa]      this company hires across Europe: a job listed only as "Remote", or only in European
 #                 cities, is shown as open to Europe. Add it only after the company's own pages say so.
 #   [ceo-svet]    the company says all its remote jobs are open worldwide, even when a job lists a city
