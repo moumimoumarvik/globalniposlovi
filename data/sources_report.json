@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-21T07:37:43.954570+00:00",
+ "updated": "2026-12-21T07:50:49.233410+00:00",
  "shown_total": 470,
- "shown_real_estate_construction": 26,
- "shown_engineering": 6,
+ "shown_real_estate_construction": 23,
+ "shown_engineering": 5,
  "skipped_country_in_title": [
   "Senior Business Development Manager, Germany (OKX)",
   "Enterprise Business Development Representative - Canada (Chainguard)",
@@ -139,7 +139,6 @@
   "Commercial Solutions Architect - United Kingdom (ClickHouse)",
   "Solutions Architect - Sweden (ClickHouse)",
   "Strategic Account Executive, France (GitLab)",
-  "Enterprise Account Executive - Israel (ClickHouse)",
   "Content Reviewer - United States (TELUS Digital)",
   "Channel Partner Sales Executive, Japan (Canonical)",
   "Devices & IOT Field Engineering Manager (Americas) (Canonical)",
@@ -1202,21 +1201,6 @@
    },
    "shown": 0
   },
-  "ashby/Deel": {
-   "company": "Deel",
-   "fetched": 0,
-   "shown": 0
-  },
-  "greenhouse/remotecom": {
-   "company": "Remote",
-   "fetched": 0,
-   "shown": 0
-  },
-  "greenhouse/oyster": {
-   "company": "Oyster",
-   "error": "HTTP Error 404: Not Found",
-   "shown": 0
-  },
   "ashby/kraken.com": {
    "company": "Kraken",
    "fetched": 42,
@@ -1245,11 +1229,6 @@
   "workable/doist": {
    "company": "Doist",
    "fetched": 0,
-   "shown": 0
-  },
-  "greenhouse/automatticcareers": {
-   "company": "Automattic",
-   "error": "HTTP Error 404: Not Found",
    "shown": 0
   },
   "lever/mindy": {
@@ -1556,7 +1535,7 @@
   },
   "lever/weloglobal": {
    "company": "Welo Global",
-   "fetched": 450,
+   "fetched": 451,
    "serbian_language_jobs": 11,
    "skipped_country_in_title": 2,
    "skipped_office": 3,
