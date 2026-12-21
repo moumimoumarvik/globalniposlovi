@@ -1,0 +1,118 @@
+# Globalni Poslovi — setup guide
+
+This folder is the complete site for **globalniposlovi.com**:
+
+| File | What it does |
+|---|---|
+| `index.html` | The site: jobs board, guides, coaching page, Serbian and English |
+| `data/jobs.json` | The job listings. Rewritten automatically every day |
+| `scripts/update_jobs.py` | Pulls jobs from Jobicy, Remote OK, Remotive and company career pages, keeps only those open to people in Serbia |
+| `.github/workflows/update-jobs.yml` | Runs that script every day at 05:17 Belgrade time |
+
+Total cost: $0 for hosting and automation. The only cost is the domain.
+
+---
+
+## Step 1 — Put the files on GitHub (about 10 minutes)
+
+1. Create a free account at **github.com**.
+2. Click **+** (top right) → **New repository**. Name it `globalniposlovi`, choose **Public**, click **Create repository**.
+3. On the next page, click **uploading an existing file**.
+4. Drag in everything from this folder **except** the `.github` folder (browsers often hide it; it's handled in step 6). Click **Commit changes**.
+5. Check that you see `index.html`, `README.md`, and the `data` and `scripts` folders.
+6. Add the daily automation: click **Add file → Create new file**. In the name box type exactly
+   `.github/workflows/update-jobs.yml`
+   then paste in the contents of that file from this folder. Click **Commit changes**.
+
+## Step 2 — Load the first jobs (2 minutes)
+
+1. In your repository, open the **Actions** tab. If asked, click **I understand my workflows, enable them**.
+2. Click **Update jobs** on the left → **Run workflow** → **Run workflow**.
+3. Wait about a minute until it shows a green check. `data/jobs.json` now holds real listings.
+
+From now on this runs by itself every day.
+
+## Step 3 — Publish with Cloudflare Pages (about 10 minutes)
+
+1. Create a free account at **dash.cloudflare.com**.
+2. Go to **Workers & Pages → Create → Pages → Connect to Git**, and connect your GitHub account.
+3. Pick the `globalniposlovi` repository.
+4. Build settings: Framework preset **None**, build command **empty**, output directory **`/`**. Click **Save and Deploy**.
+5. Your site is live at an address like `globalniposlovi.pages.dev`. Every daily job update republishes it automatically.
+
+## Step 4 — Connect globalniposlovi.com (when you buy it)
+
+1. Buy the domain from any registrar (Cloudflare sells domains too, which makes this step simplest).
+2. In Cloudflare Pages, open your project → **Custom domains → Set up a custom domain** → enter `globalniposlovi.com` and follow the prompts.
+
+---
+
+## Everyday edits
+
+All edits happen on GitHub: open a file, click the pencil icon, change it, click **Commit changes**. The site updates within a minute or two.
+
+- **Prices and booking link:** in `index.html`, find `EDIT HERE` near the top of the script. Fill in `BOOKING_URL` and the three `PRICES`.
+- **Contact form:** see "Contact form" below. `CONTACT_EMAIL` optionally shows your email address on the About page too.
+- **About page text:** in `index.html`, search for `story:` (one in Serbian, one in English) and edit the paragraphs.
+- **New guide:** in `index.html`, copy one entry in the `ARTS` list and change the text (Serbian and English).
+- **Ads later:** in `index.html`, find `Ad slot`, paste the ad code into that box, and remove the word `hidden`.
+
+## Adding jobs you hear about
+
+Your own picks live in a Google Sheet and appear at the top of the board with a "★ Preporuka Globalnih Poslova" badge.
+
+**One-time setup**
+1. In Google Sheets, open a blank sheet and choose **File → Import → Upload**, then pick `my-jobs-template.csv`. Choose **Replace current sheet**.
+2. Choose **File → Share → Publish to web**. Under "Link", pick the sheet and **Comma-separated values (.csv)**, then click **Publish** and copy the link.
+3. On GitHub, open `scripts/update_jobs.py`, click the pencil, and paste the link between the quotes in `MY_JOBS_SHEET_CSV = ""`. Commit.
+
+**No Google Sheet? Use `data/my_jobs.csv` instead.** It has the same columns. On GitHub, open the file, click the pencil, add a line, and commit. If a cell contains a comma, put the whole cell in "double quotes". Both the sheet and this file can be used at the same time.
+
+**Adding a job:** add a row to the sheet (or the file). The board picks it up at the next daily update, or right away if you open GitHub's **Actions** tab and click **Update jobs → Run workflow**.
+
+| Column | What to put |
+|---|---|
+| Title, Company | Job title and employer |
+| Link | Where people apply. Must start with `https://` |
+| Where | `Ceo svet` (open worldwide), `Evropa`, or `Srbija` (only for people in Serbia) |
+| Category | Administracija, Korisnička podrška, Marketing, Dizajn, Operacije, Pisanje, Inženjerstvo, Softver or Ostalo. Blank = guessed from the title |
+| Type | Full-time, Part-time, Contract… (optional) |
+| Salary | Any text, e.g. `€1.200/mesec` (optional) |
+| Async | `da` if the job is asynchronous (optional) |
+| Expires | `31.12.2026`. The job disappears after this date. Blank = stays until you delete the row |
+| Note | One or two sentences shown under the title (optional) |
+| Featured | `da` to pin the job at the top with the "★ Preporuka Globalnih Poslova" badge (optional; add this column only if you need it). Blank = the job is sorted in with all the others, by the day it first appeared |
+
+Keep the first row (the column names) exactly as it is. Only publish jobs you know are open to people living in Serbia.
+
+## Newsletter
+
+1. Create a free account at **kit.com** (free for up to 10,000 subscribers).
+2. In Kit, create a **landing page** for signups and publish it. Copy its link.
+3. On GitHub, in `index.html`, find `EDIT HERE` and paste the link into `NEWSLETTER_URL`. Commit.
+
+The signup box appears on the jobs page and the About page.
+
+## Contact form
+
+The About page ("O meni") has a "Javite se" form. Messages arrive in your email through Web3Forms (free for 250 messages a month, no account needed).
+
+1. Go to **web3forms.com**, enter the email where you want to receive messages, and click to create an access key. Web3Forms emails you the key.
+2. On GitHub, in `index.html`, find `EDIT HERE` and paste the key into `WEB3FORMS_KEY`. Commit.
+3. Send yourself a test message from the live site.
+
+Each email's subject shows the topic the person chose (for example "Globalni Poslovi: I got a job"), and replying goes straight to the sender. Until a key is added, the form shows "Kontakt forma uskoro."
+
+The "Pošaljite utisak" and "Dobili ste posao?" buttons open this form with the right topic chosen, so you don't need separate Google Forms. If you'd rather use your own forms, `FEEDBACK_FORM_URL` and `HIRED_FORM_URL` still override this.
+
+## How jobs are chosen
+
+- **Sources:** Jobicy, Remote OK and Remotive (free feeds whose terms allow republishing with a link back; Remotive allows at most 4 requests a day and the script makes 1), plus the career pages of the companies listed in `data/companies.txt`. Every listing names its source and links to the original posting for applying.
+- **Adding or removing companies:** edit `data/companies.txt` on GitHub (instructions are at the top of that file). After the next update, `data/sources_report.json` shows which companies worked, how many jobs each had, and how many were shown. A company with an "error" line has a wrong board name or no longer uses that hiring system; fix or delete its line. Each company shows at most 40 jobs. Markers such as `[nekretnine]` (real estate & construction) and `[evropa]` (hires across Europe) are explained at the top of the file.
+- **Real estate, architecture & construction switch:** jobs from companies marked `[nekretnine]`, and jobs whose title mentions real estate, property, construction, BIM, MEP and similar words, appear under the "Nekretnine, arhitektura i građevina" switch. The switch hides itself on days with no such jobs. `sources_report.json` shows how many were shown (`shown_real_estate_construction`) and how many engineering jobs (`shown_engineering`).
+- **Left out because of the title:** `skipped_country_in_title` in `sources_report.json` lists jobs dropped because their title ties them to one country ("– Germany", "(USA – Remote)").
+- **Serbia filter:** kept if the location says Anywhere/Worldwide, or Europe/EMEA/Serbia/CET. Removed if it says EU-only or needs EU work rights, since Serbia isn't in the EU. Jobs with vague locations ("Remote") are left out; to include them, set `INCLUDE_UNCLEAR = True` in the script.
+- **Async tag:** added when the listing mentions async work, flexible hours, or no core hours. Visitors can turn on "Async jobs only".
+- **Freshness:** listings older than 30 days, and Jobicy listings marked closed, are removed.
+
+The Europe label reads "check requirements" because some European roles still require residence in specific countries that the feed doesn't state.
