@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-21T09:04:09.788571+00:00",
- "shown_total": 536,
+ "updated": "2026-12-21T11:50:14.591984+00:00",
+ "shown_total": 538,
  "shown_real_estate_construction": 32,
  "shown_engineering": 11,
  "skipped_country_in_title": [
@@ -125,7 +125,6 @@
   "AI Deployment Strategist - Mexico (Axion)",
   "Technical Support Engineer, APAC (Socket)",
   "Technical Manager (Ireland) (Ajax Systems)",
-  "Application Support Engineer (Remote) - US (AlphaSights)",
   "Digital Experience Specialist - Canada (Brafton)",
   "Onboarding Engineer - MEXICO (CDW)",
   "Enterprise Account Executive - United Kingdom (ClickHouse)",
@@ -135,7 +134,6 @@
   "Commercial Solutions Architect - United Kingdom (ClickHouse)",
   "Solutions Architect - Sweden (ClickHouse)",
   "Strategic Account Executive, France (GitLab)",
-  "Content Reviewer - United States (TELUS Digital)",
   "Channel Partner Sales Executive, Japan (Canonical)",
   "Devices & IOT Field Engineering Manager (Americas) (Canonical)",
   "Embedded Devices Software Solution Sales Director (Japan) (Canonical)",
@@ -526,7 +524,6 @@
   "Remote Residential Remodeling Estimator for a US based Company | Latam (Paired)",
   "Remote Sales Manager for US Residential Remodeling Company | Latam (Paired)",
   "Retention Specialist for DTC Company (US-Based, Remote) (Paired)",
-  "Senior Creative Strategist for D2C Skincare Brand (US only) (Paired)",
   "Senior Shopify Full-Stack Developer for a DTC company (US-Based/Remote) (Paired)",
   "Shopify Expert/Shopify Funnel Builder for DTC Brand (US Based/Remote) (Paired)",
   "Shopify Expert/Shopify Funnel Builder for DTC Brand (US Based/Remote) (Paired)",
@@ -650,8 +647,8 @@
   },
   "lever/getwingapp": {
    "company": "Wing Assistant",
-   "fetched": 426,
-   "skipped_location": 321,
+   "fetched": 431,
+   "skipped_location": 326,
    "skipped_office": 29,
    "skipped_country_in_title": 73,
    "top_locations": {
@@ -666,9 +663,9 @@
     "Hong Kong": 12,
     "United States": 10,
     "Argentina": 10,
+    "Singapore": 8,
     "Baguio City, Philippines": 7,
     "United Kingdom": 7,
-    "Singapore": 7,
     "Buenos Aires": 7
    },
    "shown": 3
@@ -890,10 +887,10 @@
   },
   "ashby/colonist": {
    "company": "Colonist",
-   "fetched": 4,
-   "skipped_location": 2,
+   "fetched": 3,
+   "skipped_location": 1,
    "top_locations": {
-    "Any Location": 3,
+    "Any Location": 2,
     "Any Location / Serbia / Poland / Turkey / Vietnam / Russia / Malaysia / Romania": 1
    },
    "shown": 1
@@ -935,36 +932,36 @@
    "fetched": 6,
    "skipped_location": 2,
    "top_locations": {
-    "European Union / Serbia / Turkey": 2,
+    "European Union / Ukraine / Serbia / Turkey": 2,
+    "European Union / Serbia / Turkey": 1,
     "Canada": 1,
     "European Union / Ukraine / Sri Lanka / Serbia / Turkey / South Africa / United Kingdom": 1,
-    "European Union / Ukraine / Serbia / Turkey": 1,
     "United Kingdom / France / Portugal / Netherlands / Canada / Belgium / South Africa / Spain / Ireland": 1
    },
    "shown": 4
   },
   "workable/supportyourapp": {
    "company": "SupportYourApp",
-   "fetched": 431,
-   "skipped_location": 308,
+   "fetched": 413,
+   "skipped_location": 290,
    "skipped_country_in_title": 109,
    "skipped_office": 3,
    "top_locations": {
-    "Buenos Aires, Argentina (Remote)": 11,
+    "Buenos Aires, Argentina (Remote)": 10,
     "Bogotá, Colombia (Remote)": 9,
-    "Lima, Peru (Remote)": 8,
     "Santiago, Chile (Remote)": 8,
+    "Lima, Peru (Remote)": 7,
     "Argentina (Remote)": 7,
     "Italy (Remote)": 7,
     "São Paulo, Brazil (Remote)": 6,
     "Kyiv, Ukraine (Remote)": 6,
     "Lviv, Ukraine (Remote)": 6,
-    "Mexico City, Mexico (Remote)": 6,
     "Bucharest, Romania (Remote)": 6,
     "Belgrade, Serbia (Remote)": 5,
-    "Yerevan, Armenia (Remote)": 5,
+    "Mexico City, Mexico (Remote)": 5,
     "Tunis, Tunisia (Remote)": 5,
-    "Casablanca, Morocco (Remote)": 5
+    "Casablanca, Morocco (Remote)": 5,
+    "Kraków, Poland (Remote)": 5
    },
    "shown": 4
   },
@@ -1013,13 +1010,13 @@
   },
   "workable/sedona-digital": {
    "company": "Sedona Digital",
-   "fetched": 35,
-   "skipped_location": 22,
+   "fetched": 34,
+   "skipped_location": 21,
    "skipped_office": 1,
    "top_locations": {
     "Romania (Remote)": 13,
     "Serbia (Remote)": 11,
-    "United Kingdom (Remote)": 6,
+    "United Kingdom (Remote)": 5,
     "Brazil (Remote)": 2,
     "Belgrade, Serbia": 1,
     "Belgrade, Serbia (Remote)": 1,
@@ -1082,7 +1079,7 @@
   },
   "breezy/sd-solutions": {
    "company": "SD Solutions",
-   "fetched": 23,
+   "fetched": 24,
    "skipped_location": 14,
    "skipped_office": 7,
    "top_locations": {
@@ -1098,11 +1095,11 @@
     "Brazil / Colombia / Argentina / Mexico (Remote)": 1,
     "Georgia (Remote)": 1,
     "Serbia / Armenia / Bulgaria (Remote)": 1,
+    "Georgia / Serbia / Armenia / Bulgaria / Poland (Remote)": 1,
     "Tbilisi, GE / Georgia (Remote)": 1,
-    "Serbia / Poland / Romania / Moldova, Republic of (Remote)": 1,
-    "Colombia / Argentina / Brazil (Remote)": 1
+    "Serbia / Poland / Romania / Moldova, Republic of (Remote)": 1
    },
-   "shown": 2
+   "shown": 3
   },
   "breezy/ehvert-engineering-inc": {
    "company": "Ehvert",
@@ -1131,12 +1128,12 @@
   },
   "greenhouse/nebius": {
    "company": "Nebius",
-   "fetched": 318,
-   "skipped_location": 236,
+   "fetched": 317,
+   "skipped_location": 235,
    "skipped_country_in_title": 12,
    "top_locations": {
-    "Amsterdam, Netherlands": 40,
-    "United States": 34,
+    "Amsterdam, Netherlands": 39,
+    "United States": 33,
     "Remote - Europe": 25,
     "Amsterdam, Netherlands; Remote - Europe": 24,
     "Remote - United States": 19,
@@ -1175,12 +1172,12 @@
   "recruitee/zelh": {
    "company": "ZELH",
    "fetched": 29,
-   "skipped_office": 3,
+   "skipped_office": 2,
    "top_locations": {
+    "Belgrade, Beograd, Serbia / Ivano-Frankivsk, Ivano-Frankivska oblast, Ukraine / Lviv, Lvivska oblast, Ukraine / Nis, Nišavski okrug, Serbia / Novi Sad, Vojvodina, Serbia (Remote)": 3,
     "Belgrade, Beograd, Serbia / Ivano-Frankivsk, Ivano-Frankivska oblast, Ukraine / Lviv, Lvivska oblast, Ukraine / Nis, Nišavski okrug, Serbia / Novi Sad, Vojvodina, Serbia / Sarajevo, Republika Srpska, Bosnia and Herzegovina / Skopje, Veles, North Macedonia (Remote)": 3,
     "Belgrade, Beograd, Serbia / Nis, Nišavski okrug, Serbia / Novi Sad, Vojvodina, Serbia (Remote)": 2,
     "Belgrade, Beograd, Serbia / Lviv, Lvivska oblast, Ukraine / Novi Sad, Vojvodina, Serbia / Nis, Nišavski okrug, Serbia / Sarajevo, Republika Srpska, Bosnia and Herzegovina / Skopje, Veles, North Macedonia (Remote)": 2,
-    "Belgrade, Beograd, Serbia / Ivano-Frankivsk, Ivano-Frankivska oblast, Ukraine / Lviv, Lvivska oblast, Ukraine / Nis, Nišavski okrug, Serbia / Novi Sad, Vojvodina, Serbia (Remote)": 2,
     "Lviv, Lvivska oblast, Ukraine / Novi Sad, Vojvodina, Serbia /  Belgrade, Beograd, Serbia / Nis, Nišavski okrug, Serbia / Sarajevo, Republika Srpska, Bosnia and Herzegovina / Skopje, Veles, North Macedonia (Remote)": 2,
     "Belgrade, Beograd, Serbia / Nis, Nišavski okrug, Serbia / Skopje, Veles, North Macedonia / Lviv, Lvivska oblast, Ukraine (Remote)": 1,
     "Belgrade, Beograd, Serbia / Sarajevo, Republika Srpska, Bosnia and Herzegovina / Ivano-Frankivsk, Ivano-Frankivska oblast, Ukraine / Lviv, Lvivska oblast, Ukraine / Skopje, Veles, North Macedonia / Novi Sad, Vojvodina, Serbia / Nis, Nišavski okrug, Serbia (Remote)": 1,
@@ -1193,7 +1190,7 @@
     "Belgrade, Beograd, Serbia /  Belgrade, Beograd, Serbia": 1,
     "Nis, Nišavski okrug, Serbia /  Belgrade, Beograd, Serbia / Novi Sad, Vojvodina, Serbia / Skopje, Veles, North Macedonia / Sarajevo, Republika Srpska, Bosnia and Herzegovina / Lviv, Lvivska oblast, Ukraine (Remote)": 1
    },
-   "shown": 26
+   "shown": 27
   },
   "workable/lago-1": {
    "company": "Lago",
@@ -1519,9 +1516,9 @@
   },
   "workable/pairedrecruiting": {
    "company": "Paired",
-   "fetched": 145,
+   "fetched": 144,
    "skipped_location": 101,
-   "skipped_country_in_title": 40,
+   "skipped_country_in_title": 39,
    "top_locations": {
     "Brazil (Remote)": 17,
     "Colombia (Remote)": 13,
@@ -1537,7 +1534,7 @@
     "Venezuela, Bolivarian Republic of (Remote)": 6,
     "Spain (Remote)": 6,
     "South Africa (Remote)": 3,
-    "United States (Remote)": 3
+    "Serbia (Remote)": 2
    },
    "shown": 4
   },
@@ -1675,7 +1672,7 @@
    "shown": 0
   },
   "jobicy": {
-   "fetched": 1212,
+   "fetched": 1211,
    "shown": 71
   },
   "remoteok": {
@@ -1683,7 +1680,7 @@
    "shown": 5
   },
   "remotive": {
-   "fetched": 14,
+   "fetched": 13,
    "shown": 8
   }
  }
