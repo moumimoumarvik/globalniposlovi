@@ -81,6 +81,7 @@ Your own picks live in a Google Sheet and appear at the top of the board with a 
 | Async | `da` if the job is asynchronous (optional) |
 | Expires | `31.12.2026`. The job disappears after this date. Blank = stays until you delete the row |
 | Note | One or two sentences shown under the title (optional) |
+| Hybrid | `da` if the job is hybrid with an office in Serbia (optional). Shows a "Hibridno, kancelarija u Srbiji" tag |
 | Featured | `da` to pin the job at the top with the "★ Preporuka Globalnih Poslova" badge (optional; add this column only if you need it). Blank = the job is sorted in with all the others, by the day it first appeared |
 
 Keep the first row (the column names) exactly as it is. Only publish jobs you know are open to people living in Serbia.
