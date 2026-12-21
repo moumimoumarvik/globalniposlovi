@@ -6,7 +6,7 @@ This folder is the complete site for **globalniposlovi.com**:
 |---|---|
 | `index.html` | The site: jobs board, guides, coaching page, Serbian and English |
 | `data/jobs.json` | The job listings. Rewritten automatically every day |
-| `scripts/update_jobs.py` | Pulls jobs from Jobicy and Remote OK, keeps only those open to people in Serbia |
+| `scripts/update_jobs.py` | Pulls jobs from Jobicy, Remote OK, Remotive and company career pages, keeps only those open to people in Serbia |
 | `.github/workflows/update-jobs.yml` | Runs that script every day at 05:17 Belgrade time |
 
 Total cost: $0 for hosting and automation. The only cost is the domain.
@@ -66,14 +66,16 @@ Your own picks live in a Google Sheet and appear at the top of the board with a 
 2. Choose **File → Share → Publish to web**. Under "Link", pick the sheet and **Comma-separated values (.csv)**, then click **Publish** and copy the link.
 3. On GitHub, open `scripts/update_jobs.py`, click the pencil, and paste the link between the quotes in `MY_JOBS_SHEET_CSV = ""`. Commit.
 
-**Adding a job:** add a row to the sheet. The board picks it up at the next daily update, or right away if you open GitHub's **Actions** tab and click **Update jobs → Run workflow**.
+**No Google Sheet? Use `data/my_jobs.csv` instead.** It has the same columns. On GitHub, open the file, click the pencil, add a line, and commit. If a cell contains a comma, put the whole cell in "double quotes". Both the sheet and this file can be used at the same time.
+
+**Adding a job:** add a row to the sheet (or the file). The board picks it up at the next daily update, or right away if you open GitHub's **Actions** tab and click **Update jobs → Run workflow**.
 
 | Column | What to put |
 |---|---|
 | Title, Company | Job title and employer |
 | Link | Where people apply. Must start with `https://` |
-| Where | `Ceo svet` (open worldwide) or `Evropa` |
-| Category | Administracija, Korisnička podrška, Marketing, Dizajn, Operacije, Pisanje, Softver or Ostalo. Blank = guessed from the title |
+| Where | `Ceo svet` (open worldwide), `Evropa`, or `Srbija` (only for people in Serbia) |
+| Category | Administracija, Korisnička podrška, Marketing, Dizajn, Operacije, Pisanje, Inženjerstvo, Softver or Ostalo. Blank = guessed from the title |
 | Type | Full-time, Part-time, Contract… (optional) |
 | Salary | Any text, e.g. `€1.200/mesec` (optional) |
 | Async | `da` if the job is asynchronous (optional) |
@@ -104,8 +106,10 @@ The "Pošaljite utisak" and "Dobili ste posao?" buttons open this form with the 
 
 ## How jobs are chosen
 
-- **Sources:** Jobicy and Remote OK (free feeds whose terms allow republishing), plus the career pages of the companies listed in `data/companies.txt`. Every listing names its source and links to the original posting for applying.
-- **Adding or removing companies:** edit `data/companies.txt` on GitHub (instructions are at the top of that file). After the next update, `data/sources_report.json` shows which companies worked, how many jobs each had, and how many were shown. A company with an "error" line has a wrong board name or no longer uses that hiring system; fix or delete its line. Each company shows at most 40 jobs.
+- **Sources:** Jobicy, Remote OK and Remotive (free feeds whose terms allow republishing with a link back; Remotive allows at most 4 requests a day and the script makes 1), plus the career pages of the companies listed in `data/companies.txt`. Every listing names its source and links to the original posting for applying.
+- **Adding or removing companies:** edit `data/companies.txt` on GitHub (instructions are at the top of that file). After the next update, `data/sources_report.json` shows which companies worked, how many jobs each had, and how many were shown. A company with an "error" line has a wrong board name or no longer uses that hiring system; fix or delete its line. Each company shows at most 40 jobs. Markers such as `[nekretnine]` (real estate & construction) and `[evropa]` (hires across Europe) are explained at the top of the file.
+- **Real estate & construction switch:** jobs from companies marked `[nekretnine]`, and jobs whose title mentions real estate, property, construction, BIM, MEP and similar words, appear under the "Nekretnine i građevina" switch. The switch hides itself on days with no such jobs. `sources_report.json` shows how many were shown (`shown_real_estate_construction`) and how many engineering jobs (`shown_engineering`).
+- **Left out because of the title:** `skipped_country_in_title` in `sources_report.json` lists jobs dropped because their title ties them to one country ("– Germany", "(USA – Remote)").
 - **Serbia filter:** kept if the location says Anywhere/Worldwide, or Europe/EMEA/Serbia/CET. Removed if it says EU-only or needs EU work rights, since Serbia isn't in the EU. Jobs with vague locations ("Remote") are left out; to include them, set `INCLUDE_UNCLEAR = True` in the script.
 - **Async tag:** added when the listing mentions async work, flexible hours, or no core hours. Visitors can turn on "Async jobs only".
 - **Freshness:** listings older than 30 days, and Jobicy listings marked closed, are removed.
