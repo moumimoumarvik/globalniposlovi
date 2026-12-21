@@ -154,7 +154,7 @@ def eligibility(location):
 REAL_ESTATE = re.compile(
     r"real[ -]?estate|\bproperty\b|\bproperties\b|proptech|prop-tech|\bleasing\b|\btenant|landlord|"
     r"\bmortgage|\brealtor|vacation rental|short[- ]term rental|holiday rental|"
-    r"construction|contech|\bbuilding\b|\bestimator\b|cost estimat|quantity survey|pre-?construction|"
+    r"construction|contech|\bbuilding\b|data ?cent(er|re)|mission[- ]critical|colocation|hyperscale|\bestimator\b|cost estimat|quantity survey|pre-?construction|"
     r"\bsite manager\b|facilit(y|ies) manag|\bbim\b|\bvdc\b|\bmep\b|\bhvac\b|(?<!\| )revit|plumbing|fire protection|"
     r"architectural|interior design|urban plan|\bsurveyor\b|\bappraiser\b|\bvaluation analyst|"
     r"\bnekretnin|građevin|gradjevin", re.I)
