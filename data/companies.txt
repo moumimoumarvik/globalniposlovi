@@ -1,16 +1,23 @@
 # Companies whose job openings Globalni Poslovi pulls in every day.
 # One company per line:   system   board-name   Company Name
-#   system      greenhouse, ashby, lever or workable (the hiring system the company uses)
+#   system      greenhouse, ashby, lever, workable, breezy or recruitee (the hiring system the company uses)
 #   board-name  the part of the company's job page address after the system's domain, e.g.
 #               job-boards.greenhouse.io/grafanalabs  ->  greenhouse grafanalabs
 #               job-boards.eu.greenhouse.io/jetbrains ->  greenhouse-eu jetbrains
 #               jobs.ashbyhq.com/posthog              ->  ashby posthog
 #               jobs.lever.co/companyname             ->  lever companyname
 #               apply.workable.com/companyname        ->  workable companyname
+#               companyname.breezy.hr                 ->  breezy companyname
+#               companyname.recruitee.com             ->  recruitee companyname
 # Lines starting with # are ignored. Only jobs open to people in Serbia are shown.
-# Add [srpski] at the end of a line to take only that company's Serbian-language jobs (title names
-# Serbian, Bosnian, Croatian or Montenegrin). Use it for translation and AI-training companies that
-# post the same role in dozens of languages.
+# Optional markers at the end of a line (you can use more than one):
+#   [srpski]      take only that company's Serbian-language jobs (title names Serbian, Bosnian, Croatian
+#                 or Montenegrin). For translation and AI-training companies that post one role in dozens of languages.
+#   [nekretnine]  every job from this company counts as real estate & construction (the site's
+#                 "Nekretnine i građevina" switch). For proptech, construction and real estate companies.
+#   [evropa]      this company hires across Europe: a job listed only as "Remote", or only in European
+#                 cities, is shown as open to Europe. Add it only after the company's own pages say so.
+#   [ceo-svet]    the same, for companies that hire anywhere in the world.
 # data/sources_report.json shows, after each run, which companies worked and how many jobs each added.
 
 greenhouse  canonical       Canonical
@@ -42,6 +49,18 @@ workable       telemedi               Telemedi
 workable       jobhire                Jobhire
 workable       wisevu                 Wisevu
 workable       sedona-digital         Sedona Digital
+
+# Engineering: CAD, BIM, HVAC/MEP design (added Dec 2026)
+workable       utopia-life-worth-living  Utopia [nekretnine] [evropa]
+workable       eracore                Eracore [nekretnine]
+workable       crystalia-glass        Crystalia Glass [nekretnine]
+breezy         sd-solutions           SD Solutions
+recruitee      zelh                   ZELH
+
+# Real estate & proptech: vacation-rental and property software (added Dec 2026)
+recruitee      hostaway               Hostaway [nekretnine] [evropa]
+workable       hospitable             Hospitable [nekretnine]
+lever          lodgify                Lodgify [nekretnine]
 
 # Added Dec 2026: Serbian-language roles only (translation, localization, AI training)
 lever          weloglobal             Welo Global [srpski]
