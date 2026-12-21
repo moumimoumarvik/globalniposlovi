@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-21T08:56:20.828518+00:00",
- "count": 537,
+ "updated": "2026-12-21T09:04:09.788571+00:00",
+ "count": 536,
  "jobs": [
   {
    "id": "jobicy-163521",
@@ -8151,10 +8151,10 @@
    "eligible": "europe"
   },
   {
-   "id": "greenhouse-nebius-4558238101",
+   "id": "greenhouse-nebius-4383058101",
    "title": "Senior Hypervisor Engineer",
    "company": "Nebius",
-   "location": "London, United Kingdom; Remote - Europe",
+   "location": "Amsterdam, Netherlands; Remote - Europe",
    "type": "",
    "level": "",
    "category": "software",
@@ -8163,7 +8163,7 @@
    "salaryMax": null,
    "currency": null,
    "published": null,
-   "url": "https://careers.nebius.com/?gh_jid=4558238101",
+   "url": "https://careers.nebius.com/?gh_jid=4383058101",
    "source": "Nebius",
    "sourceUrl": "https://job-boards.greenhouse.io/nebius",
    "excerpt": "",
@@ -8628,26 +8628,6 @@
    "source": "Aptura",
    "sourceUrl": "https://jobs.ashbyhq.com/aptura",
    "excerpt": "ABOUT THE ROLE Aptura is looking for Subject Matter Experts from people ops, HR or workforce planning, across headcount, compensation or org design, who build headcount plans, comp models and people analytics in Excel.…",
-   "serbian": false,
-   "eligible": "anywhere"
-  },
-  {
-   "id": "ashby-aptura-bdee3ec1-c487-4195-b80b-efc4acf0d87e",
-   "title": "Expression of Interest",
-   "company": "Aptura",
-   "location": "Global",
-   "type": "Contract",
-   "level": "",
-   "category": "other",
-   "async": true,
-   "salaryMin": null,
-   "salaryMax": null,
-   "currency": null,
-   "published": null,
-   "url": "https://jobs.ashbyhq.com/aptura/bdee3ec1-c487-4195-b80b-efc4acf0d87e",
-   "source": "Aptura",
-   "sourceUrl": "https://jobs.ashbyhq.com/aptura",
-   "excerpt": "Aptura is an applied AI research company. We work with frontier AI labs to improve how their models handle complex, real-world professional work in finance, legal, healthcare, policy and beyond. We do it by working with…",
    "serbian": false,
    "eligible": "anywhere"
   },
@@ -9792,10 +9772,10 @@
    "eligible": "europe"
   },
   {
-   "id": "greenhouse-alpaca-5985818004",
+   "id": "greenhouse-alpaca-6207222004",
    "title": "Senior Software Engineer - Clearing",
    "company": "Alpaca",
-   "location": "Remote - Europe",
+   "location": "Remote - Europe or Remote America",
    "type": "",
    "level": "",
    "category": "software",
@@ -9804,7 +9784,7 @@
    "salaryMax": null,
    "currency": null,
    "published": null,
-   "url": "https://job-boards.greenhouse.io/alpaca/jobs/5985818004",
+   "url": "https://job-boards.greenhouse.io/alpaca/jobs/6207222004",
    "source": "Alpaca",
    "sourceUrl": "https://job-boards.greenhouse.io/alpaca",
    "excerpt": "",

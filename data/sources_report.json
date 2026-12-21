@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-21T08:56:20.828518+00:00",
- "shown_total": 537,
+ "updated": "2026-12-21T09:04:09.788571+00:00",
+ "shown_total": 536,
  "shown_real_estate_construction": 32,
  "shown_engineering": 11,
  "skipped_country_in_title": [
@@ -712,13 +712,13 @@
   "greenhouse/doitintl": {
    "company": "DoiT",
    "fetched": 41,
-   "skipped_office": 1,
    "skipped_location": 33,
+   "skipped_office": 1,
    "skipped_country_in_title": 5,
    "top_locations": {
+    "Remote Sweden": 4,
     "Remote Netherlands ": 4,
     "Remote UK": 4,
-    "Remote Sweden": 4,
     "Remote US East": 4,
     "Remote Ireland": 3,
     "Remote Spain": 3,
@@ -729,7 +729,7 @@
     "Remote Anywhere in the World": 2,
     "On-Site Israel. Attribute Office: Carlibach St 29, Tel Aviv": 1,
     "Remote Australia": 1,
-    "Remote Japan": 1,
+    "Remote Singapore": 1,
     "Remote APAC": 1
    },
    "shown": 0
@@ -753,18 +753,18 @@
     "Ukraine": 18,
     "United States": 16,
     "Poland": 15,
-    "Georgia": 10,
-    "Latvia": 10,
-    "Lithuania": 10,
     "Hungary": 10,
+    "Lithuania": 10,
+    "Latvia": 10,
+    "Georgia": 10,
     "Moldova": 9,
-    "Portugal": 8,
-    "North Macedonia": 8,
-    "Serbia": 8,
-    "Slovakia": 8,
-    "Slovenia": 8,
     "Estonia": 8,
-    "Kazakhstan": 8
+    "Portugal": 8,
+    "Slovenia": 8,
+    "Slovakia": 8,
+    "Serbia": 8,
+    "North Macedonia": 8,
+    "Montenegro": 8
    },
    "shown": 12
   },
@@ -784,8 +784,8 @@
     "Remote, Hungary": 4,
     "Remote, Serbia": 4,
     "Remote, Mexico": 4,
-    "Remote, Romania": 3,
     "Remote, Slovakia": 3,
+    "Remote, Romania": 3,
     "New York, NY, USA": 3,
     "Remote, India": 3,
     "Winston-Salem, NC, USA": 3
@@ -1170,7 +1170,7 @@
     "Asia": 1,
     "Global / London": 1
    },
-   "shown": 24
+   "shown": 23
   },
   "recruitee/zelh": {
    "company": "ZELH",
