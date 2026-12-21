@@ -36,9 +36,13 @@ USER_AGENT = "globalniposlovi.com job aggregator (contact via site)"
 # Your own job picks: paste the "Publish to web" CSV link of your Google Sheet
 # between the quotes. Leave empty to turn this off.
 MY_JOBS_SHEET_CSV = ""
+# Or simply edit data/my_jobs.csv on GitHub (same columns); both can be used together.
 
 JOBICY_URL = "https://jobicy.com/api/v2/remote-jobs"
 REMOTEOK_URL = "https://remoteok.com/api"
+# Remotive's public API: free, but at most 4 requests a day, every job must link back to Remotive,
+# and the jobs must not be passed on to Google Jobs or other job sites. This script makes 1 request a day.
+REMOTIVE_URL = "https://remotive.com/api/remote-jobs"
 
 CATEGORY_RULES = [
     # (category id, patterns matched against the job title first, then its industry/tags).
@@ -49,6 +53,14 @@ CATEGORY_RULES = [
     ("sales",     [r"sales engineer", r"solutions? (engineer|consultant|architect)", r"\bsales\b", r"account (executive|manager)",
                    r"business development", r"\b(bdr|sdr|ae)\b", r"partnerships?", r"revenue", r"commercial (manager|lead|director)",
                    r"\bkey account", r"alliance", r"channel (manager|partner|lead|sales)", r"channels"]),
+    ("engineering", [r"mechanical", r"\bhvac\b", r"\bmep\b", r"\bcad\b", r"autocad", r"solidworks", r"revit",
+                   r"\bbim\b", r"\bvdc\b", r"draft(er|ing|sman)", r"civil engineer", r"structural (engineer|design)",
+                   r"electrical (engineer|design)", r"controls (engineer|design)", r"building automation", r"plumbing",
+                   r"piping", r"fire protection", r"ventilation", r"\bict design", r"mechatronic", r"hardware engineer",
+                   r"manufacturing engineer", r"process engineer", r"thermal engineer", r"energy engineer",
+                   r"\bcatia\b", r"\bcreo\b", r"inventor\b", r"termotehni", r"mašin", r"masinsk",
+                   r"engineering coordinator", r"construction (engineer|coordinator|technician|designer)",
+                   r"site engineer", r"project engineer", r"quantity survey", r"cost estimat", r"\bestimator\b"]),
     ("software",  [r"engineer", r"developer", r"devops", r"\bsre\b", r"software", r"programm", r"back-?end", r"front-?end",
                    r"full[- ]?stack", r"\bqa\b", r"quality assurance", r"\btest(er|ing)\b", r"machine learning", r"\bml\b",
                    r"data scien", r"architect", r"pentest", r"security (analyst|researcher)", r"database administrator",
@@ -58,13 +70,13 @@ CATEGORY_RULES = [
                    r"affiliate", r"public relations", r"\bpr\b", r"communications", r"influencer", r"evangelist", r"\bcrm\b"]),
     ("design",    [r"design", r"\bux\b", r"\bui\b", r"graphic", r"illustrat", r"artist", r"animator", r"creative",
                    r"video (editor|producer)", r"motion"]),
-    ("writing",   [r"ai train", r"annotat", r"\b(serbian|croatian|bosnian|montenegrin)\b", r"writer", r"writing", r"copy", r"editor", r"translat", r"linguist", r"locali[sz]", r"proofread",
+    ("writing",   [r"ai train", r"annotat", r"\b(serbian|croatian|bosnian|montenegrin)\b", r"(?<!under)writer", r"writing", r"copy", r"editor", r"translat", r"linguist", r"locali[sz]", r"proofread",
                    r"transcri", r"journalis", r"content (creator|specialist|manager|lead|producer)"]),
     ("hr",        [r"recruit", r"talent", r"\bhr\b", r"human resources", r"people (partner|operations|ops|lead|manager)",
                    r"sourcer", r"hiring", r"\bpeople\b"]),
     ("finance",   [r"financ", r"accountant", r"accounting", r"bookkeep", r"payroll", r"controller", r"\btax", r"legal",
                    r"counsel", r"lawyer", r"attorney", r"paralegal", r"compliance", r"\bmlro\b", r"\baml\b", r"\bkyc\b",
-                   r"\brisk\b", r"audit", r"treasury", r"billing", r"procurement", r"accounts (payable|receivable)", r"\bap\b", r"\bcfo\b", r"fp&a", r"licensing"]),
+                   r"\brisk\b", r"audit", r"underwrit", r"treasury", r"billing", r"procurement", r"accounts (payable|receivable)", r"\bap\b", r"\bcfo\b", r"fp&a", r"licensing"]),
     ("product",   [r"product (manager|owner|lead|director|operations)", r"head of product", r"\bproduct\b", r"analyst",
                    r"analytics", r"\bdata\b(?! cent)", r"research", r"insights", r"\bbi\b", r"business intelligence"]),
     ("admin",     [r"assistant", r"administrat", r"\badmin\b", r"data entry", r"receptionist", r"secretar", r"office manager",
@@ -114,7 +126,8 @@ def as_text(value):
 def eligibility(location):
     """Return 'anywhere', 'europe', 'unclear' or None (not open to Serbia)."""
     loc = (location or "").lower().strip()
-    if not loc or loc in {"remote", "remote job", "100% remote"}:
+    bare = re.sub(r"[\W_]+", " ", loc).strip()
+    if not bare or bare in {"remote", "remote job", "100 remote", "fully remote", "remote remote"}:
         return "unclear"
     if any(w in loc for w in ANYWHERE_WORDS):
         return "anywhere"
@@ -128,6 +141,66 @@ def eligibility(location):
             return None
         return "europe"
     return None
+
+
+# Real estate & construction (shown with the "Nekretnine i građevina" switch on the site).
+# Companies marked [nekretnine] in companies.txt get it for every job; others when the title says so.
+REAL_ESTATE = re.compile(
+    r"real[ -]?estate|\bproperty\b|\bproperties\b|proptech|prop-tech|\bleasing\b|\btenant|landlord|"
+    r"\bmortgage|\brealtor|\bbrokerage\b|vacation rental|short[- ]term rental|holiday rental|"
+    r"construction|contech|\bbuilding\b|\bestimator\b|cost estimat|quantity survey|pre-?construction|"
+    r"\bsite manager\b|facilit(y|ies) manag|\bbim\b|\bvdc\b|\bmep\b|\bhvac\b|revit|plumbing|fire protection|"
+    r"architectural|interior design|urban plan|\bsurveyor\b|\bappraiser\b|\bvaluation analyst|"
+    r"\bnekretnin|građevin|gradjevin", re.I)
+NOT_REAL_ESTATE = re.compile(r"intellectual property|team building|building (ai|llm|products?|software|apps?|tools|agents)|"
+                             r"property[- ]based test", re.I)
+
+
+def is_real_estate(*texts):
+    blob = " ".join(t for t in texts if t)
+    blob = NOT_REAL_ESTATE.sub(" ", blob)
+    return bool(REAL_ESTATE.search(blob))
+
+
+# Words that mark a European country or city in a location list, e.g. "Vienna, Austria / Zagreb, Croatia"
+EUROPE_PLACES = re.compile(
+    r"albania|andorra|austria|belgium|bosnia|herzegovina|bulgaria|croatia|cyprus|czech|denmark|estonia|finland|"
+    r"france|germany|greece|hungary|iceland|ireland|italy|kosovo|latvia|lithuania|luxembourg|malta|moldova|"
+    r"montenegro|netherlands|macedonia|norway|poland|portugal|romania|serbia|slovakia|slovenia|spain|sweden|"
+    r"switzerland|ukraine|united kingdom|\buk\b|england|scotland|wales|europe|emea", re.I)
+# A title that itself says the job is remote across a region, e.g. "Engineer - 100% Remote - Europe",
+# "Product Manager (USA/Europe - Remote)", "Support Specialist (Remote, EMEA)"
+TITLE_REGION = re.compile(r"\bremote\b.{0,30}?\b(europe|emea|worldwide|anywhere)\b|"
+                          r"\b(europe|emea|worldwide|anywhere)\b.{0,30}?\bremote\b", re.I)
+
+
+def region_from_title(title):
+    m = TITLE_REGION.search(title or "")
+    if not m:
+        return None
+    word = (m.group(1) or m.group(2)).lower()
+    return "anywhere" if word in ("worldwide", "anywhere") else "europe"
+
+
+def only_european_places(location):
+    """True when every place in a location list is in Europe (used for companies marked [evropa])."""
+    parts = [p.strip() for p in re.split(r"[/;|]| · |\n", location or "") if p.strip()]
+    parts = [p for p in parts if re.sub(r"[\W_]+|remote", "", p, flags=re.I)]   # drop bare "Remote"
+    return bool(parts) and all(EUROPE_PLACES.search(p) for p in parts)
+
+
+# Titles like "Design Engineer" or "Senior Engineer" say nothing about the field
+VAGUE_ENGINEER = re.compile(r"^(senior|sr\.?|junior|jr\.?|lead|principal|staff|mid|design|project|engineer|ii|iii|[\W\d])+$", re.I)
+ENGINEERING_TOOLS = re.compile(r"\b(hvac|mep|revit|autocad|bim|solidworks|navisworks|cad|plumbing|piping|catia|creo)\b", re.I)
+
+
+def categorize_job(title, description=""):
+    """Like categorize(), but a vague "... Engineer" title whose description is about CAD/BIM/HVAC is engineering."""
+    cat = categorize(title)
+    if cat == "software" and description and VAGUE_ENGINEER.match((title or "").strip()) \
+            and ENGINEERING_TOOLS.search(re.sub(r"<[^>]+>", " ", description)):
+        return "engineering"
+    return cat
 
 
 def categorize(title, *fallback):
@@ -151,7 +224,7 @@ def parse_date(value):
     try:
         if isinstance(value, (int, float)):
             return datetime.fromtimestamp(value, tz=timezone.utc)
-        value = str(value).replace("Z", "+00:00")
+        value = str(value).strip().replace(" UTC", "+00:00").replace("Z", "+00:00")
         dt = datetime.fromisoformat(value)
         return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
     except (ValueError, OSError):
@@ -210,6 +283,7 @@ def jobicy_jobs():
             "source": "Jobicy",
             "sourceUrl": "https://jobicy.com",
             "excerpt": excerpt,
+            "realEstate": is_real_estate(title, industry),
         })
     return out
 
@@ -244,6 +318,44 @@ def remoteok_jobs():
             "source": "Remote OK",
             "sourceUrl": "https://remoteok.com",
             "excerpt": plain_text(desc),
+            "realEstate": is_real_estate(title, tags),
+        })
+    return out
+
+
+def remotive_category(title, area, tags, desc):
+    cat = categorize(title, area, tags)
+    return categorize_job(title, desc) if cat == "software" else cat
+
+
+def remotive_jobs():
+    try:
+        data = fetch_json(REMOTIVE_URL)
+    except Exception as exc:
+        print(f"Remotive request failed ({exc})")
+        return []
+    out = []
+    for j in data.get("jobs", []) if isinstance(data, dict) else []:
+        title, company = j.get("title", ""), j.get("company_name", "")
+        tags, area = as_text(j.get("tags")), j.get("category", "")
+        desc = j.get("description") or ""
+        job_type = (j.get("job_type") or "").replace("_", "")
+        out.append({
+            "id": f"remotive-{j.get('id')}",
+            "title": html.unescape(title),
+            "company": html.unescape(company),
+            "location": j.get("candidate_required_location") or "",
+            "type": JOB_TYPES.get(job_type.lower(), ""),
+            "level": "",
+            "category": remotive_category(title, area, tags, desc),
+            "async": is_async(title, tags, plain_text(desc, 5000)),
+            "salaryMin": None, "salaryMax": None, "currency": None,
+            "published": parse_date(j.get("publication_date")),
+            "url": j.get("url") or "",
+            "source": "Remotive",
+            "sourceUrl": "https://remotive.com",
+            "excerpt": plain_text(desc),
+            "realEstate": is_real_estate(title, area, tags, company),
         })
     return out
 
@@ -280,11 +392,12 @@ CATEGORY_NAMES = {
     "product": ["product", "proizvod", "proizvod i analitika", "analitika"],
     "education": ["education", "obrazovanje"],
     "health": ["health", "zdravstvo"],
+    "engineering": ["engineering", "inženjerstvo", "inzenjerstvo", "mašinstvo", "masinstvo", "cad", "hvac"],
     "other": ["other", "ostalo"],
 }
 
 
-def my_jobs(today=None, text=None):
+def my_jobs(today=None, text=None, prefix="mine"):
     """Jobs Maja adds herself, from a published Google Sheet (CSV)."""
     if not MY_JOBS_SHEET_CSV and text is None:
         return None
@@ -297,7 +410,10 @@ def my_jobs(today=None, text=None):
             return None
     out = []
     for n, row in enumerate(csv.DictReader(io.StringIO(text)), start=2):
-        row = {(k or "").strip().lower(): (v or "").strip() for k, v in row.items()}
+        if None in row:   # more cells than column names: usually an unquoted comma
+            print(f"Picks row {n}: too many commas; put quotes around text that contains a comma - skipped")
+            continue
+        row = {(k or "").strip().lower(): (v or "").strip() for k, v in row.items() if isinstance(v, str) or v is None}
         title, link = row.get("title", ""), row.get("link", "")
         if not title or not link:
             continue
@@ -308,12 +424,17 @@ def my_jobs(today=None, text=None):
         if expires and expires < today:
             continue
         where = row.get("where", "").lower()
-        eligible = "europe" if any(w in where for w in ["europe", "evropa", "emea"]) else "anywhere"
+        if any(w in where for w in ["serbia", "srbija", "belgrade", "beograd", "novi sad"]):
+            eligible = "serbia"
+        elif any(w in where for w in ["europe", "evropa", "emea"]):
+            eligible = "europe"
+        else:
+            eligible = "anywhere"
         cat_text = row.get("category", "").lower()
         category = next((c for c, names in CATEGORY_NAMES.items() if cat_text in names), None) \
             or categorize(title, cat_text)
         out.append({
-            "id": f"mine-{n}-{re.sub(r'[^a-z0-9]+', '-', title.lower())[:40]}",
+            "id": f"{prefix}-{n}-{re.sub(r'[^a-z0-9]+', '-', title.lower())[:40]}",
             "title": title,
             "company": row.get("company", ""),
             "location": row.get("where", ""),
@@ -337,6 +458,7 @@ def my_jobs(today=None, text=None):
 
 # ---------------------------------------------------------------- company career pages
 REPORT = {}
+SKIPPED_COUNTRY_TITLES = []   # jobs left out because the title names one country (see the report)
 
 
 def read_companies():
@@ -352,10 +474,10 @@ def read_companies():
             continue
         system, board = parts[0].lower(), parts[1]
         name = parts[2].strip() if len(parts) > 2 else board
-        serbian_only = "[srpski]" in name.lower()
-        name = re.sub(r"\s*\[srpski\]\s*", " ", name, flags=re.I).strip() or board
-        if system in {"greenhouse", "greenhouse-eu", "ashby", "lever", "workable"}:
-            out.append((system, board, name, serbian_only))
+        marks = {m.lower() for m in re.findall(r"\[([^\]]+)\]", name)}
+        name = re.sub(r"\s*\[[^\]]+\]\s*", " ", name).strip() or board
+        if system in {"greenhouse", "greenhouse-eu", "ashby", "lever", "workable", "breezy", "recruitee"}:
+            out.append((system, board, name, marks))
     return out
 
 
@@ -364,6 +486,28 @@ SERBIAN_LANG = re.compile(r"serbian|srpsk|croatian|bosnian|montenegrin|\bbcs\b|s
 # Non-EU neighbours, where a Serbian-language role may also be open to people in Serbia.
 # Croatia and Slovenia are left out: roles there usually require living in the EU.
 BALKAN_PLACES = ("bosnia", "herzegovina", "montenegro", "north macedonia", "balkan")
+
+
+# A title that ends in a single-country tag, e.g. "Consultant - Germany", "Partner Manager (DACH)",
+# "Engineer (Czechia - b2b contract)": the job requires living there, even when the location says "Europe".
+ONE_COUNTRY = (r"germany|deutschland|dach|france|spain|italy|netherlands|poland|portugal|uk|united kingdom|"
+               r"ireland|sweden|norway|denmark|finland|austria|switzerland|belgium|czechia|czech republic|romania|"
+               r"bulgaria|greece|hungary|croatia|slovenia|slovakia|estonia|latvia|lithuania|ukraine|turkey|"
+               r"israel|nordics|benelux|iberia|us|usa|united states|canada|latam|apac|india|"
+               r"london|berlin|paris|madrid|amsterdam|warsaw|lisbon|munich|dublin|prague")
+COUNTRY_TAG = re.compile(
+    r"(?:\s[-–—|]\s*|\(|,\s*)(?:remote\s*[-,]?\s*)?(?:%s)(?:\s*(?:[-–/,]|\b(?:remote|only|based|b2b|contract|contractor)\b))*\s*\)?\s*$"
+    r"|\((?:%s)(?:\s*(?:[-–/,]|\b(?:remote|only|based|b2b|contract|contractor)\b))*\s*\)" % (ONE_COUNTRY, ONE_COUNTRY), re.I)
+
+
+def country_in_title(title):
+    """True when the title limits the job to one country other than Serbia."""
+    t = title or ""
+    if re.search(r"serbia|srbija|balkan|anywhere|worldwide|global", t, re.I):
+        return False
+    # "Spanish (Spain)", "Portuguese (Portugal)", "English (UK)": a language variant, not a place
+    t = re.sub(r"\b(english|spanish|portuguese|french|german|dutch|italian|chinese|norwegian|swedish)\s*\([^)]*\)", r"\1", t, flags=re.I)
+    return bool(COUNTRY_TAG.search(t))
 
 
 OFFICE_WORDS = ("office based", "office-based", "on-site", "onsite", "on site", "hybrid", "in-office", "in office")
@@ -392,7 +536,7 @@ def company_job(system, board, name, title, location, url, published, job_type="
         "location": location or "",
         "type": JOB_TYPES.get((job_type or "").replace("-", "").replace("_", "").replace(" ", "").lower(), job_type or ""),
         "level": "",
-        "category": categorize(title or ""),
+        "category": categorize_job(title or "", text or ""),
         "async": is_async(title or "", text or ""),
         "salaryMin": None, "salaryMax": None, "currency": None,
         "published": published,
@@ -402,10 +546,13 @@ def company_job(system, board, name, title, location, url, published, job_type="
                       "greenhouse-eu": f"https://job-boards.eu.greenhouse.io/{board}",
                       "ashby": f"https://jobs.ashbyhq.com/{board}",
                       "lever": f"https://jobs.lever.co/{board}",
-                      "workable": f"https://apply.workable.com/{board}/"}[system],
+                      "workable": f"https://apply.workable.com/{board}/",
+                      "breezy": f"https://{board}.breezy.hr/",
+                      "recruitee": f"https://{board}.recruitee.com/"}[system],
         "excerpt": plain_text(text) if text else "",
         "fromCompany": f"{system}/{board}",
         "officeOnly": office_only(location, workplace),
+        "realEstate": is_real_estate(title or "", name or ""),
     }
 
 
@@ -452,16 +599,65 @@ def fetch_company(system, board, name):
                                     parse_date(j.get("published_on") or j.get("created_at")), j.get("employment_type", ""),
                                     key=j.get("shortcode") or j.get("code") or j.get("title"),
                                     workplace="" if remote else "onsite"))
+    elif system == "breezy":
+        data = fetch_json(f"https://{board}.breezy.hr/json")
+        for j in data if isinstance(data, list) else []:
+            places = j.get("locations") or [j.get("location") or {}]
+            names, remote = [], False
+            for p in places:
+                if not isinstance(p, dict):
+                    continue
+                country = p.get("country") or {}
+                country = country.get("name", "") if isinstance(country, dict) else str(country)
+                names.append(p.get("name") or ", ".join(x for x in (p.get("city"), country) if x))
+                if country and country.lower() not in (p.get("name") or "").lower():
+                    names.append(country)
+                remote = remote or bool(p.get("is_remote"))
+            loc = " / ".join(n for n in names if n)
+            work = (j.get("workplace_type") or j.get("location_type") or "").lower()
+            remote = remote or work == "remote" or "remote" in (j.get("name") or "").lower()
+            if remote and "remote" not in loc.lower():
+                loc = (loc + " (Remote)").strip()
+            jtype = j.get("type") or {}
+            jobs.append(company_job(system, board, name, j.get("name"), loc, j.get("url"),
+                                    parse_date(j.get("published_date")),
+                                    jtype.get("name", "") if isinstance(jtype, dict) else str(jtype),
+                                    key=j.get("id") or j.get("friendly_id"),
+                                    workplace="" if remote else (work or "onsite")))
+    elif system == "recruitee":
+        data = fetch_json(f"https://{board}.recruitee.com/api/offers/")
+        for j in data.get("offers", []):
+            if j.get("status") not in (None, "published"):
+                continue
+            places = [", ".join(x for x in (p.get("city"), p.get("state"), p.get("country")) if x)
+                      for p in (j.get("locations") or []) if isinstance(p, dict)]
+            loc = " / ".join(x for x in places if x) or j.get("location") or \
+                ", ".join(x for x in (j.get("city"), j.get("country")) if x)
+            remote = bool(j.get("remote"))
+            if remote and "remote" not in loc.lower():
+                loc = (loc + " (Remote)").strip()
+            work = "" if remote else ("hybrid" if j.get("hybrid") else "onsite")
+            jobs.append(company_job(system, board, name, j.get("title"), loc, j.get("careers_url") or j.get("careers_apply_url"),
+                                    parse_date(j.get("published_at") or j.get("created_at")),
+                                    j.get("employment_type_code", ""), j.get("description", ""),
+                                    key=j.get("id") or j.get("slug"), workplace=work))
     return jobs
 
 
 def company_jobs():
     out = []
-    for system, board, name, serbian_only in read_companies():
+    for system, board, name, marks in read_companies():
         try:
             jobs = fetch_company(system, board, name)
             REPORT[f"{system}/{board}"] = {"company": name, "fetched": len(jobs)}
-            if serbian_only:
+            for j in jobs:
+                if "nekretnine" in marks:
+                    j["realEstate"] = True
+                if "evropa" in marks:
+                    j["plainRemote"] = "europe"
+                elif "ceo-svet" in marks:
+                    j["plainRemote"] = "anywhere"
+            if "srpski" in marks:
                 jobs = [j for j in jobs if SERBIAN_LANG.search(j["title"])]
                 REPORT[f"{system}/{board}"]["serbian_language_jobs"] = len(jobs)
             out.extend(jobs)
@@ -493,6 +689,20 @@ def build(jobs, now=None, featured=()):
                 stats["skipped_office"] = stats.get("skipped_office", 0) + 1
             continue
         elig = eligibility(job["location"])
+        plain_remote = job.pop("plainRemote", None)
+        if elig in (None, "unclear"):
+            # The title can say it: "... - 100% Remote - Europe", "(USA/EMEA - Remote)"
+            elig = region_from_title(job["title"]) or elig
+        if elig in (None, "unclear") and plain_remote:
+            # companies marked [evropa] / [ceo-svet]: a bare "Remote", or a list of only European
+            # places, means the whole region
+            if elig == "unclear" or (plain_remote == "europe" and only_european_places(job["location"])):
+                elig = plain_remote
+        if elig != "serbia" and country_in_title(job["title"]):
+            if stats is not None:
+                stats["skipped_country_in_title"] = stats.get("skipped_country_in_title", 0) + 1
+            SKIPPED_COUNTRY_TITLES.append(f'{job["title"]} ({job["company"]})')
+            continue
         job["serbian"] = bool(SERBIAN_LANG.search(job["title"]))
         if job["serbian"] and elig in (None, "unclear"):
             # Serbian-language roles listed under a neighbouring country or a vague "Remote":
@@ -517,6 +727,8 @@ def build(jobs, now=None, featured=()):
             continue
         seen.add(key)
         job["eligible"] = elig
+        if job.pop("realEstate", False) or is_real_estate(job["title"]):
+            job["realEstate"] = True
         job["published"] = job["published"].isoformat() if job["published"] else None
         kept.append(job)
     kept.sort(key=lambda j: j["published"] or "", reverse=True)
@@ -531,10 +743,17 @@ def main():
         old = json.loads(OUT_FILE.read_text(encoding="utf-8")).get("jobs", [])
         mine = [j for j in old if j.get("featured")]
     mine = mine or []
-    jobicy, remoteok, companies = jobicy_jobs(), remoteok_jobs(), company_jobs()
+    local_file = DATA_DIR / "my_jobs.csv"
+    if local_file.exists():
+        try:
+            mine += my_jobs(text=local_file.read_text(encoding="utf-8-sig"), prefix="local") or []
+        except Exception as exc:
+            print(f"data/my_jobs.csv could not be read ({exc})")
+    jobicy, remoteok, remotive, companies = jobicy_jobs(), remoteok_jobs(), remotive_jobs(), company_jobs()
     REPORT["jobicy"] = {"fetched": len(jobicy)}
     REPORT["remoteok"] = {"fetched": len(remoteok)}
-    jobs = jobicy + remoteok + companies
+    REPORT["remotive"] = {"fetched": len(remotive)}
+    jobs = jobicy + remoteok + remotive + companies
     if not jobs:
         # Both sources failed: keep yesterday's file rather than publish an empty board
         print("No jobs fetched; keeping existing jobs.json")
@@ -549,8 +768,14 @@ def main():
         locs = v.pop("_locs", None)
         if locs:
             v["top_locations"] = dict(sorted(locs.items(), key=lambda x: -x[1])[:15])
-        v["shown"] = shown.get(v.get("company") or {"jobicy": "Jobicy", "remoteok": "Remote OK"}.get(k, k), 0)
-    REPORT_FILE.write_text(json.dumps({"updated": result["updated"], "sources": REPORT},
+        v["shown"] = shown.get(v.get("company") or {"jobicy": "Jobicy", "remoteok": "Remote OK",
+                                                    "remotive": "Remotive"}.get(k, k), 0)
+    real_estate = sum(1 for j in result["jobs"] if j.get("realEstate"))
+    REPORT_FILE.write_text(json.dumps({"updated": result["updated"], "shown_total": result["count"],
+                                       "shown_real_estate_construction": real_estate,
+                                       "shown_engineering": sum(1 for j in result["jobs"] if j["category"] == "engineering"),
+                                       "skipped_country_in_title": SKIPPED_COUNTRY_TITLES,
+                                       "sources": REPORT},
                                       ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"Fetched {len(jobs)} jobs plus {len(mine)} of your own; showing {result['count']}")
 
