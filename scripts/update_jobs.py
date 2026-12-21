@@ -28,6 +28,7 @@ DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 OUT_FILE = DATA_DIR / "jobs.json"
 COMPANIES_FILE = DATA_DIR / "companies.txt"
 REPORT_FILE = DATA_DIR / "sources_report.json"
+REMOTIVE_CACHE = DATA_DIR / "remotive_cache.json"   # last Remotive jobs, reused between fetches
 MAX_PER_COMPANY = 40       # keeps one big employer from crowding out the rest
 MAX_AGE_DAYS = 30          # drop listings older than this
 INCLUDE_UNCLEAR = False    # True = also show jobs with vague locations ("Remote")
@@ -366,6 +367,42 @@ def remotive_jobs():
     return out
 
 
+REMOTIVE_MODE = ["fetched"]
+
+
+def remotive_due(now=None):
+    """Remotive allows 4 requests a day; we use 2. Only the scheduled runs at about 04:17 and 16:17 UTC fetch
+    (the hour windows allow for GitHub starting late). Manual runs and the other two runs reuse the saved jobs."""
+    import os
+    if os.environ.get("GITHUB_EVENT_NAME", "schedule") != "schedule":
+        return False
+    hour = (now or datetime.now(timezone.utc)).hour
+    return 4 <= hour < 10 or 16 <= hour < 22
+
+
+def remotive_jobs_limited():
+    cached = []
+    if REMOTIVE_CACHE.exists():
+        try:
+            cached = json.loads(REMOTIVE_CACHE.read_text(encoding="utf-8"))
+            for j in cached:
+                j["published"] = parse_date(j.get("published"))
+        except Exception as exc:
+            print(f"Remotive cache could not be read ({exc})")
+            cached = []
+    if cached and not remotive_due():
+        REMOTIVE_MODE[0] = "reused saved jobs (fetches only at the 04:17 and 16:17 UTC runs)"
+        return cached
+    fresh = remotive_jobs()
+    if not fresh:
+        REMOTIVE_MODE[0] = "fetch failed or empty; reused saved jobs"
+        return cached
+    REMOTIVE_MODE[0] = "fetched"
+    REMOTIVE_CACHE.write_text(json.dumps([dict(j, published=j["published"].isoformat() if j["published"] else None)
+                                          for j in fresh], ensure_ascii=False), encoding="utf-8")
+    return fresh
+
+
 def fetch_text(url):
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(req, timeout=30) as resp:
@@ -457,6 +494,7 @@ def my_jobs(today=None, text=None, prefix="mine"):
             "excerpt": plain_text(row.get("note", ""), 300),
             "eligible": eligible,
             "featured": row.get("featured", "").lower() in {"yes", "da", "y", "x", "true"},
+            "hybrid": row.get("hybrid", "").lower() in {"yes", "da", "y", "x", "true"} or None,
             "serbian": bool(SERBIAN_LANG.search(title + " " + row.get("note", ""))),
             "realEstate": is_real_estate(title, row.get("company", ""), row.get("note", "")) or None,
         })
@@ -526,14 +564,22 @@ OFFICE_WORDS = ("office based", "office-based", "on-site", "onsite", "on site", 
 
 
 def office_only(location, workplace=""):
-    """True when a company job is clearly not remote (on-site or hybrid)."""
+    """"hybrid" or "onsite" when a company job is clearly not fully remote, else None."""
     w = (workplace or "").lower().replace("-", "").replace(" ", "")
-    if w in {"onsite", "hybrid"}:
-        return True
     loc = (location or "").lower()
+    if w == "hybrid" or (w == "onsite" and "hybrid" in loc):
+        return "hybrid"
+    if w == "onsite":
+        return "onsite"
     if any(word in loc for word in OFFICE_WORDS):
-        return not any(r in loc for r in ("remote", "home based", "home-based", "anywhere", "worldwide"))
-    return False
+        if any(r in loc for r in ("remote", "home based", "home-based", "anywhere", "worldwide")):
+            return None
+        return "hybrid" if "hybrid" in loc else "onsite"
+    return None
+
+
+# Hybrid jobs are shown only when the office is in Serbia (people elsewhere would need a work visa)
+SERBIA_OFFICE = re.compile(r"serbia|srbija|belgrade|beograd|novi sad|ni[sš]|kragujevac|subotica", re.I)
 
 
 JOB_TYPES = {"fulltime": "Full-time", "parttime": "Part-time", "contract": "Contract", "contractor": "Contract",
@@ -696,11 +742,14 @@ def build(jobs, now=None, featured=()):
             continue
         if GENERIC_POSTING.search(job["title"]):
             continue
-        if job.pop("officeOnly", False):
+        office = job.pop("officeOnly", None)
+        if office == "hybrid" and SERBIA_OFFICE.search(job["location"] or ""):
+            job["hybrid"] = True
+        elif office:
             if stats is not None:
                 stats["skipped_office"] = stats.get("skipped_office", 0) + 1
             continue
-        elig = eligibility(job["location"])
+        elig = "serbia" if job.get("hybrid") else eligibility(job["location"])
         plain_remote = job.pop("plainRemote", None)
         if elig in (None, "unclear"):
             # The title can say it: "... - 100% Remote - Europe", "(USA/EMEA - Remote)"
@@ -708,7 +757,7 @@ def build(jobs, now=None, featured=()):
         if elig in (None, "unclear") and plain_remote:
             # [evropa]: a bare "Remote", or a list of only European places, means all of Europe.
             # [ceo-svet]: the company says every remote job is open worldwide and any city shown is
-            # only for job-board listings (office and hybrid jobs were already left out above).
+            # only for job-board listings (office jobs, and hybrid jobs outside Serbia, were already left out above).
             loc_l = (job["location"] or "").lower()
             if elig == "unclear" or (plain_remote == "anywhere" and "remote" in loc_l) or \
                     (plain_remote == "europe" and only_european_places(job["location"])):
@@ -780,10 +829,10 @@ def main():
     for j in mine:
         if not j.get("published"):
             j["published"] = first_seen.get((j["title"].lower(), j["company"].lower()), today_iso)
-    jobicy, remoteok, remotive, companies = jobicy_jobs(), remoteok_jobs(), remotive_jobs(), company_jobs()
+    jobicy, remoteok, remotive, companies = jobicy_jobs(), remoteok_jobs(), remotive_jobs_limited(), company_jobs()
     REPORT["jobicy"] = {"fetched": len(jobicy)}
     REPORT["remoteok"] = {"fetched": len(remoteok)}
-    REPORT["remotive"] = {"fetched": len(remotive)}
+    REPORT["remotive"] = {"fetched": len(remotive), "mode": REMOTIVE_MODE[0]}
     jobs = jobicy + remoteok + remotive + companies
     if not jobs:
         # Both sources failed: keep yesterday's file rather than publish an empty board
@@ -805,6 +854,7 @@ def main():
     REPORT_FILE.write_text(json.dumps({"updated": result["updated"], "shown_total": result["count"],
                                        "shown_real_estate_construction": real_estate,
                                        "shown_engineering": sum(1 for j in result["jobs"] if j["category"] == "engineering"),
+                                       "shown_hybrid_serbia": sum(1 for j in result["jobs"] if j.get("hybrid")),
                                        "skipped_country_in_title": SKIPPED_COUNTRY_TITLES,
                                        "sources": REPORT},
                                       ensure_ascii=False, indent=1), encoding="utf-8")
