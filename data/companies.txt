@@ -110,9 +110,13 @@ lever          crypto                 Crypto.com [srpski]
 workable       acclaro                Acclaro [srpski]
 greenhouse     prolific               Prolific [srpski]
 
+# Hybrid jobs with an office in Serbia (added back Dec 2026; their jobs elsewhere are left out automatically)
+lever          aleph                  Aleph
+lever          bluecatnetworks        BlueCat
+lever          azul                   Azul
+
 # Checked Dec 2026 and removed: these hire remotely only in specific countries (not Serbia)
 # or give no region: GitLab, Grafana Labs, Elastic, 1Password, DuckDuckGo, Wikimedia. Deel returned no jobs.
-# Also removed: Aleph, BlueCat, Azul (Serbia roles are office-based or hybrid);
 # JetBrains, Constructor Knowledge (European Greenhouse feed address not confirmed);
 # Logifuture, Pleo (office jobs only); Ashby (remote only in US, Canada, EU, UK);
 # xAI, Alignerr (job feed address not found).
