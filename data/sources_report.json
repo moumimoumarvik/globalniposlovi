@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T08:12:43.111893+00:00",
+ "updated": "2026-12-21T08:42:17.958715+00:00",
  "shown_total": 537,
  "shown_real_estate_construction": 32,
  "shown_engineering": 11,
@@ -28,7 +28,6 @@
   "Digital Experience Specialist - Canada (Brafton)",
   "Customer Solution Architect (AMER) (Supabase)",
   "Customer Engineer, APAC (Cresta)",
-  "Claims Experience Advocate, French Market (Netherlands or France remote) (Lemonade)",
   "Product Support Engineer - UK Remote (Formlabs)",
   "Field Application Engineer - UK Remote (Formlabs)",
   "Customer Success Architect, Australia (GitLab)",
@@ -51,7 +50,6 @@
   "Site Reliability Engineer (Australia, Remote) (Axon)",
   "(US) Principal ML System Engineer (PointClickCare)",
   "Senior Content Manager (United States) (Filigran)",
-  "Actuary, UK (Lemonade)",
   "Contador Público Certificado (Senior Accountant), Mexico (Palmstreet)",
   "Payroll Administrator, Part-Time (UK) (Dandy)",
   "Sr. Audit Associate (Remote, USA-Based) (Manay CPA Inc.)",
@@ -69,7 +67,6 @@
   "Mid/Senior Talent Acquisition Specialist (Remote - Poland) (EverAI)",
   "Senior Counsel, Privacy & AI (EU/UK) (hims & hers)",
   "Manager, Legal Programs, Privacy & AI (EU/UK) (hims & hers)",
-  "Complaints Specialist, UK (Lemonade)",
   "KYB Operations Lead, UK (Ramp)",
   "B2B & Brand Social Media Senior Manager (US) (Wellhub)",
   "New Business Account Executive - Nordics (GitLab)",
@@ -602,7 +599,7 @@
     "Remote, London UK": 1,
     "Remote, USA": 1
    },
-   "shown": 35
+   "shown": 36
   },
   "ashby/zapier": {
    "company": "Zapier",
@@ -715,13 +712,13 @@
   "greenhouse/doitintl": {
    "company": "DoiT",
    "fetched": 41,
-   "skipped_location": 33,
    "skipped_office": 1,
+   "skipped_location": 33,
    "skipped_country_in_title": 5,
    "top_locations": {
-    "Remote Sweden": 4,
     "Remote Netherlands ": 4,
     "Remote UK": 4,
+    "Remote Sweden": 4,
     "Remote US East": 4,
     "Remote Ireland": 3,
     "Remote Spain": 3,
@@ -732,7 +729,7 @@
     "Remote Anywhere in the World": 2,
     "On-Site Israel. Attribute Office: Carlibach St 29, Tel Aviv": 1,
     "Remote Australia": 1,
-    "Remote Singapore": 1,
+    "Remote Japan": 1,
     "Remote APAC": 1
    },
    "shown": 0
@@ -756,18 +753,18 @@
     "Ukraine": 18,
     "United States": 16,
     "Poland": 15,
-    "Hungary": 10,
-    "Lithuania": 10,
-    "Latvia": 10,
     "Georgia": 10,
+    "Latvia": 10,
+    "Lithuania": 10,
+    "Hungary": 10,
     "Moldova": 9,
-    "Estonia": 8,
     "Portugal": 8,
-    "Slovenia": 8,
-    "Slovakia": 8,
-    "Serbia": 8,
     "North Macedonia": 8,
-    "Montenegro": 8
+    "Serbia": 8,
+    "Slovakia": 8,
+    "Slovenia": 8,
+    "Estonia": 8,
+    "Kazakhstan": 8
    },
    "shown": 12
   },
@@ -787,8 +784,8 @@
     "Remote, Hungary": 4,
     "Remote, Serbia": 4,
     "Remote, Mexico": 4,
-    "Remote, Slovakia": 3,
     "Remote, Romania": 3,
+    "Remote, Slovakia": 3,
     "New York, NY, USA": 3,
     "Remote, India": 3,
     "Winston-Salem, NC, USA": 3
@@ -948,8 +945,8 @@
   },
   "workable/supportyourapp": {
    "company": "SupportYourApp",
-   "fetched": 415,
-   "skipped_location": 292,
+   "fetched": 431,
+   "skipped_location": 308,
    "skipped_country_in_title": 109,
    "skipped_office": 3,
    "top_locations": {
@@ -957,6 +954,7 @@
     "Bogotá, Colombia (Remote)": 9,
     "Lima, Peru (Remote)": 8,
     "Santiago, Chile (Remote)": 8,
+    "Argentina (Remote)": 7,
     "Italy (Remote)": 7,
     "São Paulo, Brazil (Remote)": 6,
     "Kyiv, Ukraine (Remote)": 6,
@@ -966,8 +964,7 @@
     "Belgrade, Serbia (Remote)": 5,
     "Yerevan, Armenia (Remote)": 5,
     "Tunis, Tunisia (Remote)": 5,
-    "Casablanca, Morocco (Remote)": 5,
-    "Kraków, Poland (Remote)": 5
+    "Casablanca, Morocco (Remote)": 5
    },
    "shown": 4
   },
@@ -1085,11 +1082,11 @@
   },
   "breezy/sd-solutions": {
    "company": "SD Solutions",
-   "fetched": 24,
-   "skipped_location": 15,
+   "fetched": 23,
+   "skipped_location": 14,
    "skipped_office": 7,
    "top_locations": {
-    "Warsaw, PL / Poland (Remote)": 8,
+    "Warsaw, PL / Poland (Remote)": 7,
     "Manila, PH / Philippines": 2,
     "Tbilisi, GE / Georgia": 2,
     "Colombia (Remote)": 1,
@@ -1678,8 +1675,8 @@
    "shown": 0
   },
   "jobicy": {
-   "fetched": 1228,
-   "shown": 72
+   "fetched": 1212,
+   "shown": 71
   },
   "remoteok": {
    "fetched": 99,

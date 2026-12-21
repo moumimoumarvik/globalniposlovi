@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T08:12:43.111893+00:00",
+ "updated": "2026-12-21T08:42:17.958715+00:00",
  "count": 537,
  "jobs": [
   {
@@ -2489,26 +2489,6 @@
    "excerpt": "Collaborate with clinical operations and functional groups and provide expertise in successfully and proactively managing study-specific Trial Master Files (TMF) through study life cycle. Recognize challenges and…",
    "serbian": false,
    "eligible": "serbia"
-  },
-  {
-   "id": "jobicy-168891",
-   "title": "Software Engineer - AI Tooling Infrastructure",
-   "company": "Supabase",
-   "location": "Anywhere",
-   "type": "Full-Time",
-   "level": "Any",
-   "category": "software",
-   "async": true,
-   "salaryMin": null,
-   "salaryMax": null,
-   "currency": null,
-   "published": "2026-12-14T08:26:54+00:00",
-   "url": "https://jobicy.com/jobs/168891-software-engineer-ai-tooling-infrastructure",
-   "source": "Jobicy",
-   "sourceUrl": "https://jobicy.com",
-   "excerpt": "About Supabase Supabase is the Postgres development platform, built by developers for developers. We provide a complete backend solution including Database, Auth, Storage, Edge Functions, Realtime, and Vector Search.…",
-   "serbian": false,
-   "eligible": "anywhere"
   },
   {
    "id": "greenhouse-nebius-5014789101",
@@ -5577,6 +5557,26 @@
    "eligible": "anywhere"
   },
   {
+   "id": "ashby-supabase-fb0b563a-e541-43fd-8555-9eb6473aaa11",
+   "title": "Software Engineer - AI Tooling Infrastructure",
+   "company": "Supabase",
+   "location": "Remote, Global",
+   "type": "Full-time",
+   "level": "",
+   "category": "software",
+   "async": true,
+   "salaryMin": null,
+   "salaryMax": null,
+   "currency": null,
+   "published": null,
+   "url": "https://jobs.ashbyhq.com/supabase/fb0b563a-e541-43fd-8555-9eb6473aaa11",
+   "source": "Supabase",
+   "sourceUrl": "https://jobs.ashbyhq.com/supabase",
+   "excerpt": "ABOUT SUPABASE Supabase is the Postgres development platform, built by developers for developers. We provide a complete backend solution including Database, Auth, Storage, Edge Functions, Realtime, and Vector Search.…",
+   "serbian": false,
+   "eligible": "anywhere"
+  },
+  {
    "id": "ashby-supabase-c20228c2-45ff-4b77-ab77-906f39a06ca3",
    "title": "Product Manager -  Administration & Governance",
    "company": "Supabase",
@@ -8151,10 +8151,10 @@
    "eligible": "europe"
   },
   {
-   "id": "greenhouse-nebius-4383058101",
+   "id": "greenhouse-nebius-4558238101",
    "title": "Senior Hypervisor Engineer",
    "company": "Nebius",
-   "location": "Amsterdam, Netherlands; Remote - Europe",
+   "location": "London, United Kingdom; Remote - Europe",
    "type": "",
    "level": "",
    "category": "software",
@@ -8163,7 +8163,7 @@
    "salaryMax": null,
    "currency": null,
    "published": null,
-   "url": "https://careers.nebius.com/?gh_jid=4383058101",
+   "url": "https://careers.nebius.com/?gh_jid=4558238101",
    "source": "Nebius",
    "sourceUrl": "https://job-boards.greenhouse.io/nebius",
    "excerpt": "",
@@ -9792,10 +9792,10 @@
    "eligible": "europe"
   },
   {
-   "id": "greenhouse-alpaca-6207222004",
+   "id": "greenhouse-alpaca-5985818004",
    "title": "Senior Software Engineer - Clearing",
    "company": "Alpaca",
-   "location": "Remote - Europe or Remote America",
+   "location": "Remote - Europe",
    "type": "",
    "level": "",
    "category": "software",
@@ -9804,7 +9804,7 @@
    "salaryMax": null,
    "currency": null,
    "published": null,
-   "url": "https://job-boards.greenhouse.io/alpaca/jobs/6207222004",
+   "url": "https://job-boards.greenhouse.io/alpaca/jobs/5985818004",
    "source": "Alpaca",
    "sourceUrl": "https://job-boards.greenhouse.io/alpaca",
    "excerpt": "",
