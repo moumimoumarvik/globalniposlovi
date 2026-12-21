@@ -69,12 +69,8 @@ lever          belkins                Belkins
 lever          economicmodeling       Lightcast
 
 # Remote-first companies and employer-of-record platforms (added Dec 2026)
-ashby          Deel                   Deel
-greenhouse     remotecom              Remote
-greenhouse     oyster                 Oyster
 ashby          kraken.com             Kraken
 workable       doist                  Doist [ceo-svet]
-greenhouse     automatticcareers      Automattic [ceo-svet]
 
 # Companies whose job listings say Worldwide / Global / Anywhere (added Dec 2026)
 lever          mindy                  Mindy Support
@@ -115,3 +111,5 @@ greenhouse     prolific               Prolific [srpski]
 # JetBrains, Constructor Knowledge (European Greenhouse feed address not confirmed);
 # Logifuture, Pleo (office jobs only); Ashby (remote only in US, Canada, EU, UK);
 # xAI, Alignerr (job feed address not found).
+#   Deel, Remote, Oyster, Automattic (Dec 2026): their public job feeds returned no jobs or "not found",
+#   although their own careers pages list many openings. Add single jobs from them to my_jobs.csv instead.
