@@ -87,7 +87,7 @@ CATEGORY_RULES = [
                    r"logistics", r"supply chain", r"data cent(er|re)", r"vice president", r"\bvp\b", r"scrum", r"delivery manager", r"chief", r"director", r"head of",
                    r"manager", r"specialist", r"lead\b"]),
 ]
-GENERIC_POSTING = re.compile(r"don.?t see|general application|open application|spontaneous application|talent pool", re.I)
+GENERIC_POSTING = re.compile(r"don.?t see|general application|open application|spontaneous application|talent pool|expression of interest", re.I)
 CATEGORY_PATTERNS = [(cat, [re.compile(p) for p in pats]) for cat, pats in CATEGORY_RULES]
 
 ASYNC_KEYWORDS = ["async", "asynchronous", "flexible hours", "no core hours", "flexible schedule",
