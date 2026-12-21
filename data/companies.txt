@@ -58,6 +58,11 @@ workable       utopia-life-worth-living  Utopia [nekretnine] [evropa]
 workable       eracore                Eracore [nekretnine]
 workable       crystalia-glass        Crystalia Glass [nekretnine]
 breezy         sd-solutions           SD Solutions
+breezy         ehvert-engineering-inc Ehvert [nekretnine]
+
+# Data centers and AI (added Dec 2026)
+greenhouse     nebius                 Nebius
+ashby          aptura                 Aptura
 recruitee      zelh                   ZELH
 
 # Companies that post remote jobs open to Serbia, many outside software (added Dec 2026)
