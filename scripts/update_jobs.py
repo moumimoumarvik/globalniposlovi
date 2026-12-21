@@ -456,7 +456,7 @@ def my_jobs(today=None, text=None, prefix="mine"):
             "sourceUrl": "",
             "excerpt": plain_text(row.get("note", ""), 300),
             "eligible": eligible,
-            "featured": True,
+            "featured": row.get("featured", "").lower() in {"yes", "da", "y", "x", "true"},
             "serbian": bool(SERBIAN_LANG.search(title + " " + row.get("note", ""))),
             "realEstate": is_real_estate(title, row.get("company", ""), row.get("note", "")) or None,
         })
@@ -746,8 +746,11 @@ def build(jobs, now=None, featured=()):
             job["realEstate"] = True
         job["published"] = job["published"].isoformat() if job["published"] else None
         kept.append(job)
+    # Picks marked Featured=Da come first with a badge; the other picks are sorted in with everything else
+    top = [j for j in featured if j.get("featured")]
+    kept += [j for j in featured if not j.get("featured")]
     kept.sort(key=lambda j: j["published"] or "", reverse=True)
-    kept = list(featured) + kept   # your picks always come first
+    kept = top + kept
     return {"updated": now.isoformat(), "count": len(kept), "jobs": kept}
 
 
@@ -756,7 +759,7 @@ def main():
     if mine is None and MY_JOBS_SHEET_CSV and OUT_FILE.exists():
         # Sheet unreachable today: keep yesterday's picks instead of dropping them
         old = json.loads(OUT_FILE.read_text(encoding="utf-8")).get("jobs", [])
-        mine = [j for j in old if j.get("featured")]
+        mine = [j for j in old if j.get("source") == "Globalni Poslovi" and not j["id"].startswith("local-")]
     mine = mine or []
     local_file = DATA_DIR / "my_jobs.csv"
     if local_file.exists():
@@ -764,6 +767,19 @@ def main():
             mine += my_jobs(text=local_file.read_text(encoding="utf-8-sig"), prefix="local") or []
         except Exception as exc:
             print(f"data/my_jobs.csv could not be read ({exc})")
+    # A pick keeps the date it first appeared on the site, so it ages like any other job
+    first_seen = {}
+    if OUT_FILE.exists():
+        try:
+            for j in json.loads(OUT_FILE.read_text(encoding="utf-8")).get("jobs", []):
+                if j.get("source") == "Globalni Poslovi" and j.get("published"):
+                    first_seen[(j["title"].lower(), j["company"].lower())] = j["published"]
+        except Exception:
+            pass
+    today_iso = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0).isoformat()
+    for j in mine:
+        if not j.get("published"):
+            j["published"] = first_seen.get((j["title"].lower(), j["company"].lower()), today_iso)
     jobicy, remoteok, remotive, companies = jobicy_jobs(), remoteok_jobs(), remotive_jobs(), company_jobs()
     REPORT["jobicy"] = {"fetched": len(jobicy)}
     REPORT["remoteok"] = {"fetched": len(remoteok)}
