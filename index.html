@@ -61,7 +61,8 @@ h3{font-size:1.08rem;font-weight:700;line-height:1.3}
 .geo-tabs{display:flex;flex-wrap:wrap;gap:0;margin-bottom:14px;border-bottom:1px solid var(--line)}
 .geo-tabs button{border:0;background:none;padding:10px 14px;margin-bottom:-1px;cursor:pointer;font-weight:600;color:var(--muted);border-bottom:2px solid transparent}
 .geo-tabs button[aria-pressed="true"]{color:var(--danube);border-bottom-color:var(--danube)}
-.filters{display:grid;grid-template-columns:1fr auto;gap:10px;margin-bottom:12px}
+.filters{display:grid;grid-template-columns:1fr auto auto;gap:10px;margin-bottom:12px}
+@media (max-width:560px){.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}}
 .filters input,.filters select{width:100%;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 12px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;cursor:pointer;font-size:.85rem;color:var(--muted)}
@@ -166,6 +167,13 @@ footer p{margin:0 0 6px;max-width:75ch}
     </div>
     <div class="filters">
       <input id="q" type="search" data-i18n-ph="searchPh" aria-label="Search">
+      <select id="age" aria-label="Posted">
+        <option value="0" data-i18n="ageAny"></option>
+        <option value="24" data-i18n="age24"></option>
+        <option value="72" data-i18n="age72"></option>
+        <option value="168" data-i18n="age168"></option>
+        <option value="720" data-i18n="age720"></option>
+      </select>
       <select id="sort" aria-label="Sort">
         <option value="new" data-i18n="sortNew"></option>
         <option value="pay" data-i18n="sortPay"></option>
@@ -266,12 +274,12 @@ const T = {
   heroLede:"Remote i asinhroni poslovi iz međunarodnih kompanija, filtrirani tako da vidite samo one koji primaju kandidate iz Srbije. Pretraga je besplatna, zauvek.",
   fact1:"<b>Besplatno</b> za sve kandidate",fact2:"<b>Svakodnevno</b> ažuriranje",fact3:"Prijava na <b>originalnom</b> oglasu",
   searchPh:"Pretraži naziv posla ili kompaniju",geoAll:"Svi poslovi za Srbiju",geoAnywhere:"Ceo svet",geoEurope:"Evropa / EMEA",
-  sortNew:"Najnovije",sortPay:"Najviša plata",all:"Sve",other:"Ostalo",asyncOnly:"Samo asinhroni poslovi",nontechOnly:"Bez programiranja",serbianOnly:"Na srpskom jeziku",reOnly:"Nekretnine, arhitektura i građevina",srTag:"Na srpskom",
+  ageAny:"Objavljeno bilo kada",age24:"Poslednja 24 sata",age72:"Poslednja 3 dana",age168:"Poslednjih 7 dana",age720:"Poslednjih 30 dana",sortNew:"Najnovije",sortPay:"Najviša plata",all:"Sve",other:"Ostalo",asyncOnly:"Samo asinhroni poslovi",nontechOnly:"Bez programiranja",serbianOnly:"Na srpskom jeziku",reOnly:"Nekretnine, arhitektura i građevina",srTag:"Na srpskom",hybridTag:"Hibridno, kancelarija u Srbiji",
   count:n=>`${n} oglasa`,updated:d=>`Ažurirano ${d}`,more:"Prikaži još",
   empty:"Nema oglasa za ove filtere. Probajte drugu kategoriju ili lokaciju.",
   loading:"Učitavanje oglasa…",noData:"Oglasi će se pojaviti posle prvog dnevnog ažuriranja.",
   okAnywhere:"Ceo svet",okEurope:"Evropa – proverite uslove",okSerbia:"Otvoreno za Srbiju",async:"Asinhrono",via:"Izvor",apply:"Prijavi se",
-  days:d=>d<=0?"danas":d===1?"pre 1 dan":`pre ${d} dana`,noSal:"Plata nije navedena",perYear:"/god.",
+  hours:h=>h<1?"pre manje od sat vremena":h===1?"pre 1 sat":h%10>=2&&h%10<=4&&(h<12||h>14)?`pre ${h} sata`:h%10===1&&h!==11?`pre ${h} sat`:`pre ${h} sati`,days:d=>d<=0?"danas":d===1?"pre 1 dan":`pre ${d} dana`,noSal:"Plata nije navedena",perYear:"/god.",
   aboutTitle:"Kako platforma radi",aboutText:"Oglase prikupljamo iz javnih feedova koji dozvoljavaju ponovno objavljivanje, uz navođenje izvora. Ne objavljujemo tuđe oglase kao svoje. Na posao se uvek prijavljujete direktno na originalnom oglasu.",
   artTitle:"Kako radi severnoamerička kompanija",artLede:"Praktični saveti o CV-u, intervjuima i komunikaciji, za kandidate koji se prvi put prijavljuju za posao u stranoj kompaniji.",
   read:"Pročitaj",back:"← Svi saveti",min:"min čitanja",
@@ -299,12 +307,12 @@ const T = {
   heroLede:"Remote, asynchronous roles at international companies, filtered so you only see the ones that accept candidates in Serbia. Searching is free, always.",
   fact1:"<b>Free</b> for every candidate",fact2:"Updated <b>daily</b>",fact3:"Apply on the <b>original</b> listing",
   searchPh:"Search job title or company",geoAll:"All jobs for Serbia",geoAnywhere:"Work from anywhere",geoEurope:"Europe / EMEA",
-  sortNew:"Newest",sortPay:"Highest pay",all:"All",other:"Other",asyncOnly:"Async jobs only",nontechOnly:"Non-tech jobs only",serbianOnly:"Serbian-language jobs",reOnly:"Real estate, architecture & construction",srTag:"Serbian-language",
+  ageAny:"Posted any time",age24:"Last 24 hours",age72:"Last 3 days",age168:"Last 7 days",age720:"Last 30 days",sortNew:"Newest",sortPay:"Highest pay",all:"All",other:"Other",asyncOnly:"Async jobs only",nontechOnly:"Non-tech jobs only",serbianOnly:"Serbian-language jobs",reOnly:"Real estate, architecture & construction",srTag:"Serbian-language",hybridTag:"Hybrid, office in Serbia",
   count:n=>`${n} ${n===1?"job":"jobs"}`,updated:d=>`Updated ${d}`,more:"Show more",
   empty:"No jobs match these filters. Try another category or location.",
   loading:"Loading jobs…",noData:"Jobs will appear after the first daily update.",
   okAnywhere:"Work from anywhere",okEurope:"Europe – check requirements",okSerbia:"Open to Serbia",async:"Async",via:"Source",apply:"Apply",
-  days:d=>d<=0?"today":d===1?"1 day ago":`${d} days ago`,noSal:"Salary not listed",perYear:"/yr",
+  hours:h=>h<1?"less than an hour ago":h===1?"1 hour ago":`${h} hours ago`,days:d=>d<=0?"today":d===1?"1 day ago":`${d} days ago`,noSal:"Salary not listed",perYear:"/yr",
   aboutTitle:"How the platform works",aboutText:"Listings come from public feeds that allow republishing with credit to the source. We never present anyone else's listing as our own. You always apply directly on the original posting.",
   artTitle:"How North American companies work",artLede:"Practical guidance on resumes, interviews and communication for candidates applying to a foreign company for the first time.",
   read:"Read",back:"← All guides",min:"min read",
@@ -449,6 +457,9 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const loc = () => lang === "sr" ? "sr-Latn-RS" : "en-US";
 const fmt = n => new Intl.NumberFormat(loc()).format(n);
 const daysAgo = iso => iso ? Math.floor((Date.now() - new Date(iso)) / 864e5) : null;
+const hoursAgo = iso => iso ? Math.max(0, Math.floor((Date.now() - new Date(iso)) / 36e5)) : null;
+// Dates with no time of day (00:00 UTC) can't be shown in hours
+const hasTime = iso => !!iso && !/T00:00:00(\.0+)?(Z|\+00:00)$/.test(iso);
 
 function applyLang() {
   document.documentElement.lang = lang === "sr" ? "sr-Latn" : "en";
@@ -475,7 +486,7 @@ function renderJobs() {
   if (DATA === null) { $("jobs").innerHTML = `<div class="empty">${esc(L.loading)}</div>`; return; }
   if (DATA.updated) $("updated").textContent = L.updated(new Date(DATA.updated).toLocaleDateString(loc()));
   if (!DATA.jobs.length) { $("count").textContent = ""; $("jobs").innerHTML = `<div class="empty">${esc(L.noData)}</div>`; $("more").hidden = true; return; }
-  const q = $("q").value.trim().toLowerCase(), sort = $("sort").value, asyncOnly = $("async-only").checked, nontech = $("nontech-only").checked, srOnly = $("serbian-only").checked, reOnly = $("re-only").checked;
+  const q = $("q").value.trim().toLowerCase(), sort = $("sort").value, asyncOnly = $("async-only").checked, nontech = $("nontech-only").checked, srOnly = $("serbian-only").checked, reOnly = $("re-only").checked, maxAge = +$("age").value;
   $("re-toggle").hidden = !DATA.jobs.some(j => j.realEstate);
   let list = DATA.jobs.filter(j =>
     (cat === "all" || j.category === cat) &&
@@ -484,6 +495,7 @@ function renderJobs() {
     (!nontech || j.category !== "software") &&
     (!srOnly || j.serbian) &&
     (!reOnly || j.realEstate) &&
+    (!maxAge || (j.published && hoursAgo(j.published) < maxAge)) &&
     (!q || (j.title + " " + j.company).toLowerCase().includes(q)));
   if (sort === "pay") list = [...list].sort((a, b) => (b.salaryMax || b.salaryMin || 0) - (a.salaryMax || a.salaryMin || 0));
   $("count").textContent = L.count(list.length);
@@ -492,16 +504,18 @@ function renderJobs() {
     const c = CATS.find(x => x.id === j.category) || CATS[CATS.length - 1];
     const cur = j.currency ? j.currency + " " : "";
     const sal = j.salaryText ? j.salaryText : j.salaryMin ? `${cur}${fmt(j.salaryMin)}${j.salaryMax && j.salaryMax !== j.salaryMin ? "–" + fmt(j.salaryMax) : ""}${L.perYear}` : L.noSal;
-    const d = daysAgo(j.published);
+    const d = daysAgo(j.published), h = hoursAgo(j.published);
+    const when = d === null ? "" : h < 24 && hasTime(j.published) ? L.hours(h) : L.days(d);
     const url = String(j.url || "").startsWith("https://") ? j.url : "#";
     return `<div class="job${j.featured ? " featured" : ""}"><div>
       <h3>${esc(j.title)}</h3>
-      <div class="co">${esc(j.company)}${d !== null ? " · " + esc(L.days(d)) : ""}</div>
+      <div class="co">${esc(j.company)}${when ? " · " + esc(when) : ""}</div>
       ${j.excerpt ? `<p class="ex">${esc(j.excerpt)}</p>` : ""}
       <div class="tags">
         ${j.featured ? `<span class="tag pick">${esc(L.pick)}</span>` : ""}
         ${j.serbian ? `<span class="tag sr">${esc(L.srTag)}</span>` : ""}
         <span class="tag ok">✓ ${esc(j.eligible === "anywhere" ? L.okAnywhere : j.eligible === "serbia" ? L.okSerbia : L.okEurope)}</span>
+        ${j.hybrid ? `<span class="tag">${esc(L.hybridTag)}</span>` : ""}
         ${j.async ? `<span class="tag ok">${esc(L.async)}</span>` : ""}
         <span class="tag">${esc(c[lang])}</span>
         ${j.type ? `<span class="tag">${esc(j.type)}</span>` : ""}${j.level ? `<span class="tag">${esc(j.level)}</span>` : ""}
@@ -589,7 +603,7 @@ document.addEventListener("click", e => {
   if (tb) { $("ct-topic").value = tb.dataset.topic; $("kontakt").scrollIntoView({behavior: "smooth", block: "start"}); $("ct-name").focus({preventScroll: true}); return; }
   const a = e.target.closest("[data-art]"); if (a) { openArticle(+a.dataset.art); return; }
 });
-["q", "sort", "async-only", "nontech-only", "serbian-only", "re-only"].forEach(id => $(id).addEventListener("input", () => { shown = PAGE; renderJobs(); }));
+["q", "age", "sort", "async-only", "nontech-only", "serbian-only", "re-only"].forEach(id => $(id).addEventListener("input", () => { shown = PAGE; renderJobs(); }));
 $("contact-form").addEventListener("submit", async e => {
   e.preventDefault();
   const L = T[lang], st = $("ct-status"), btn = $("ct-send");
