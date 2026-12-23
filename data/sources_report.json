@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-23T02:24:31.401610+00:00",
- "shown_total": 535,
+ "updated": "2026-12-23T11:32:22.467723+00:00",
+ "shown_total": 519,
  "shown_real_estate_construction": 31,
  "shown_engineering": 11,
  "shown_hybrid_serbia": 9,
@@ -12,12 +12,6 @@
   "Sr. VIP Relationship Manager, LatAm (OKX)",
   "Assistant Relationship Manager, LatAm (OKX)",
   "Business Development Representative - DACH (Chainguard)",
-  "Affiliate Manager (Remote - Ukraine) (EverAI)",
-  "Affiliate Manager (Remote - Italy) (EverAI)",
-  "Affiliate Manager (Remote - Bulgaria) (EverAI)",
-  "Public Sector Partnerships - Australia (Elevenlabs)",
-  "Affiliate Manager (Remote - Lithuania) (EverAI)",
-  "Senior Partner Manager - Alliances (DACH) (Datadog)",
   "Alpheratz Project - Galician (Spain) Translation Quality Rater (Welo Global)",
   "Alpheratz Project - Catalan (Spain) Translation Quality Rater (Welo Global)",
   "Digital Experience Specialist - Canada (Brafton)",
@@ -35,7 +29,7 @@
   "AI Solutions Director - Mexico (Axion)",
   "Digital Onboarding Specialist I - Lisbon / Madrid (Pleo)",
   "Technical Support Engineer, APAC (Socket)",
-  "Customer Success Engineer - CSE / Sr. CSE (US) (ArmorCode Inc.)",
+  "Cobalt Core Pentester - US Remote-Only (Cobalt)",
   "Incident Commander, Detection & Response - US (OpenAI)",
   "Solution Architect (North America) (Safe Security)",
   "Forward Deployed Engineer (US) (ArmorCode Inc.)",
@@ -49,18 +43,15 @@
   "Infrastructure Engineer (Brazil) (Articul8)",
   "Site Reliability Engineer (Australia, Remote) (Axon)",
   "Senior Content Manager (United States) (Filigran)",
+  "Actuarial Associate, UK (Lemonade)",
   "Contador Público Certificado (Senior Accountant), Mexico (Palmstreet)",
   "Payroll Administrator, Part-Time (UK) (Dandy)",
   "Sr. Audit Associate (Remote, USA-Based) (Manay CPA Inc.)",
   "Sr. Payroll Administrator (Canada) (Clipboard)",
-  "Senior Accountant - Mexico remote (Proper AI)",
-  "General Accountant - Mexico remote (Proper AI)",
-  "Accounting Manager - Mexico remote (Proper AI)",
-  "Accountant II - Mexico remote (Proper AI)",
+  "In-House CRA II (Mexico) (Precision Medicine Group)",
   "Sr. Clinical Research Associate (Poland) (Alimentiv)",
   "Sr. Clinical Research Associate (Australia) (Alimentiv)",
   "In-House CRA I (Mexico) (Precision Medicine Group)",
-  "Sr. Clinical Research Associate (Hungary) (Alimentiv)",
   "Employee Relations Advisor, EU (Monzo)",
   "Mid/Senior Talent Acquisition Specialist (Remote - Croatia) (EverAI)",
   "Mid/Senior Talent Acquisition Specialist (Remote - Austria) (EverAI)",
@@ -68,6 +59,14 @@
   "Risk Operations Analyst, Americas (Nivoda)",
   "Senior Counsel, Privacy & AI (EU/UK) (hims & hers)",
   "Manager, Legal Programs, Privacy & AI (EU/UK) (hims & hers)",
+  "Senior Channel Account Manager, US (Cobalt)",
+  "Event Marketing Manager, Americas (Panopto)",
+  "Territory Account Manager, Enterprise Sales - Great Lakes, US (NETGEAR)",
+  "Sales Development Representative, Iberia (Horizon3.ai)",
+  "Senior Sales Engineer, DACH (Horizon3.ai)",
+  "Commercial Account Executive - Berlin (Zscaler)",
+  "Sales, Channel - Regional Partners (Canada) (Meter)",
+  "Community Engagement Manager, Data Centres (Canada) (Anthropic)",
   "Paid Media Specialist (Brazil) (Brafton)",
   "Enterprise Account Executive - DACH (ClickUp)",
   "Commercial Account Executive, Benelux (GitLab)",
@@ -75,20 +74,11 @@
   "Enterprise Sales Engineer - France (Chainguard)",
   "Strategic Account Executive, Financial Services - Brazil (GitLab)",
   "Strategic Account Executive - Brazil (GitLab)",
-  "Enterprise Account Executive, DACH (Astronomer)",
-  "SEO Strategist - Canada (Brafton)",
-  "B2B Marketing Manager (DACH) (Ajax Systems)",
-  "Enterprise Account Executive, Acquisition | Remote | Italy (Grafana Labs)",
-  "Solution Engineer - US Remote (Eleos Health)",
-  "Sales Development Representative (US-Remote) (Eleos Health)",
-  "B2B & Brand Social Media Senior Manager (US) (Wellhub)",
-  "New Business Account Executive - Nordics (GitLab)",
   "Staff Data Product Manager (Machine Learning) - Canada (NerdWallet)",
   "Savvy Commercial and Operations Senior Manager - UK/Poland (Laminar Projects)",
   "Junior Product Manager (UK Based) (Kyra)",
   "Country Manager, UK (Tin Can)",
-  "Senior Product Manager (Credit Cards) - Canada (NerdWallet)",
-  "Staff Product Manager, Marketing Automation - US (Luxury Presence)",
+  "Transaction Manager, Canada (Anthropic)",
   "Alpheratz Project - Valencia (Spain) Translation Quality Rater (Welo Global)",
   "Alpheratz Project - Polish (Poland) Translation Quality Rater (Welo Global)",
   "Ads Quality Rater - Lithuanian (Lithuania) (Welo Global)",
@@ -98,6 +88,12 @@
   "Ads Quality Rater - Slovenian (Slovenia) (Welo Global)",
   "Ads Quality Rater - Slovak (Slovakia) (Welo Global)",
   "Ads Quality Rater - Hebrew (Israel) (Welo Global)",
+  "Senior Channel Account Manager, US (Cobalt)",
+  "Territory Account Manager, Enterprise Sales - Great Lakes, US (NETGEAR)",
+  "Sales Development Representative, Iberia (Horizon3.ai)",
+  "Senior Sales Engineer, DACH (Horizon3.ai)",
+  "Commercial Account Executive - Berlin (Zscaler)",
+  "Sales, Channel - Regional Partners (Canada) (Meter)",
   "Enterprise Account Executive - DACH (ClickUp)",
   "Commercial Account Executive, Benelux (GitLab)",
   "Enterprise Account Executive, Sweden (Horizon3.ai)",
@@ -109,14 +105,7 @@
   "Solution Engineer - US Remote (Eleos Health)",
   "Sales Development Representative (US-Remote) (Eleos Health)",
   "New Business Account Executive - Nordics (GitLab)",
-  "Senior Named Account Executive, Nordics (Cloudflare, Inc.)",
-  "Enterprise Sales Engineer - UK (Datadog)",
-  "Senior Solutions Architect (Japan) (GitLab)",
-  "Renewals Manager - DACH (GitLab)",
-  "Renewals Manager - Benelux (GitLab)",
-  "Ecosystem Sales Manager - Benelux (GitLab)",
   "SEO Strategist - Canada (Brafton)",
-  "Paid Search Specialist (PPC) - Brazil (Brafton)",
   "LLM Engineer — Post-Training (Remote - Turkey) (EverAI)",
   "LLM Engineer — Post-Training (Remote - Ireland) (EverAI)",
   "LLM Engineer — Post-Training (Remote - Czech Republic) (EverAI)",
@@ -128,8 +117,6 @@
   "Ads Quality Rater - Lithuanian (Lithuania) (Welo Global)",
   "Android Engineer (APAC Remote) (Binance)",
   "Ads Quality Rater - Hungarian (Hungary) (Welo Global)",
-  "Ads Quality Rater - Czech (Slovakia) (Welo Global)",
-  "Ads Quality Rater - Croatian (Croatia) (Welo Global)",
   "Solutions Engineer (DACH) (infisical)",
   "Solutions Engineer (ANZ) (infisical)",
   "Customer Engineer, APAC (Cresta)",
@@ -412,16 +399,6 @@
   "(fluent Ukrainian) DevOps Engineer (EU, remote) (SupportYourApp)",
   "(fluent Ukrainian) DevOps Engineer (EU, remote) (SupportYourApp)",
   "(fluent Ukrainian) DevOps Engineer (EU, remote) (SupportYourApp)",
-  "(Spanish and English) Account Manager (Mexico, remote) (SupportYourApp)",
-  "(Spanish and English) Account Manager (Mexico, remote) (SupportYourApp)",
-  "(Spanish and English) Account Manager (Mexico, remote) (SupportYourApp)",
-  "(Spanish and English) Account Manager (Mexico, remote) (SupportYourApp)",
-  "(Spanish and English) Account Manager (Mexico, remote) (SupportYourApp)",
-  "(Spanish and English) Account Manager (United States, remote) (SupportYourApp)",
-  "(Spanish and English) Account Manager (United States, remote) (SupportYourApp)",
-  "(Spanish and English) Account Manager (United States, remote) (SupportYourApp)",
-  "(Spanish and English) Account Manager (United States, remote) (SupportYourApp)",
-  "(Spanish and English) Account Manager (United States, remote) (SupportYourApp)",
   "General Practitioner for telemedicine - Czech Republic (Telemedi)",
   "General Practitioner for telemedicine - Hungary (Telemedi)",
   "General Practitioner for telemedicine - Slovakia (Telemedi)",
@@ -598,7 +575,7 @@
     "Remote, London UK": 1,
     "Remote, USA": 1
    },
-   "shown": 36
+   "shown": 38
   },
   "ashby/zapier": {
    "company": "Zapier",
@@ -624,28 +601,28 @@
   },
   "lever/xsolla": {
    "company": "Xsolla",
-   "fetched": 181,
-   "skipped_office": 94,
+   "fetched": 177,
+   "skipped_office": 91,
    "skipped_location": 55,
    "skipped_country_in_title": 9,
    "top_locations": {
-    "Baku": 25,
+    "Baku": 24,
     "Montreal": 15,
     "Los Angeles, United States": 12,
     "Serbia": 12,
-    "Tokyo": 10,
     "Remote USA": 10,
+    "Tokyo": 9,
     "Seoul, South Korea": 7,
     "Canada": 6,
-    "Kuala Lumpur": 6,
     "Shanghai": 5,
+    "Kuala Lumpur": 5,
     "Vladivostok": 4,
     "Berlin, Germany": 4,
     "Russia": 4,
     "Beijing": 3,
     "Remote": 3
    },
-   "shown": 22
+   "shown": 21
   },
   "lever/getwingapp": {
    "company": "Wing Assistant",
@@ -710,26 +687,26 @@
   },
   "greenhouse/doitintl": {
    "company": "DoiT",
-   "fetched": 28,
-   "skipped_location": 21,
+   "fetched": 26,
+   "skipped_location": 19,
    "skipped_office": 1,
    "skipped_country_in_title": 4,
    "top_locations": {
-    "Remote LATAM": 3,
-    "Remote Netherlands ": 2,
     "Remote Spain": 2,
     "Remote UK": 2,
+    "Remote Netherlands ": 2,
     "Remote Sweden": 2,
-    "Remote Colombia": 2,
     "Remote Indonesia": 2,
     "Remote Anywhere in the World": 2,
+    "Remote LATAM": 2,
     "Remote US East": 2,
     "Remote Ireland": 1,
     "On-Site Israel. Attribute Office: Carlibach St 29, Tel Aviv": 1,
     "Remote APAC": 1,
     "Remote Japan": 1,
     "Remote Australia": 1,
-    "Remote Singapore": 1
+    "Remote Singapore": 1,
+    "Remote Estonia ": 1
    },
    "shown": 0
   },
@@ -780,8 +757,8 @@
     "Houston, TX, USA": 5,
     "Remote, Mexico": 4,
     "Remote, Poland": 4,
-    "Remote, Spain": 3,
     "New York, NY, USA": 3,
+    "Berlin, Berlin, Germany": 3,
     "Remote, India": 3,
     "Winston-Salem, NC, USA": 3,
     "Remote, Serbia": 3,
@@ -793,8 +770,8 @@
   },
   "ashby/onhires": {
    "company": "OnHires",
-   "fetched": 35,
-   "skipped_location": 17,
+   "fetched": 37,
+   "skipped_location": 18,
    "skipped_country_in_title": 1,
    "skipped_office": 1,
    "top_locations": {
@@ -812,9 +789,9 @@
     "Spain / Austria / Slovakia / Malta / Germany / Switherland / UK / Czech Republic / Denmark / Poland  / Norway / Belgium / Italy / France / Ireland / Netherlands  / Hungary / Croatia / Slovenia / Portugal  / Sweden / Luxembourg": 1,
     "Ukraine": 1,
     "Netherlands ": 1,
-    "Riga": 1
+    "Tokyo / Japan / Tokyo": 1
    },
-   "shown": 16
+   "shown": 17
   },
   "ashby/everai": {
    "company": "EverAI",
@@ -861,7 +838,7 @@
     "European Union / Latvia / Slovakia / Croatia / Czech Republic / Slovenia / Romania / Bulgaria / Kazakhstan / Poland / Hungary / Montenegro / Estonia / Lithuania / Bosnia / Georgia": 1,
     "Ukraine / Moldova / North Macedonia / Turkey / Kazakhstan / European Union / Serbia / Bosnia / Georgia": 1
    },
-   "shown": 16
+   "shown": 17
   },
   "ashby/lilt-production": {
    "company": "LILT",
@@ -945,26 +922,26 @@
   },
   "workable/supportyourapp": {
    "company": "SupportYourApp",
-   "fetched": 421,
-   "skipped_location": 298,
-   "skipped_country_in_title": 109,
+   "fetched": 412,
+   "skipped_location": 299,
+   "skipped_country_in_title": 99,
    "skipped_office": 3,
    "top_locations": {
     "Buenos Aires, Argentina (Remote)": 9,
+    "Bogotá, Colombia (Remote)": 9,
     "Lima, Peru (Remote)": 8,
     "Santiago, Chile (Remote)": 8,
-    "Bogotá, Colombia (Remote)": 8,
+    "Casablanca, Morocco (Remote)": 7,
     "Argentina (Remote)": 7,
     "Italy (Remote)": 7,
+    "São Paulo, Brazil (Remote)": 6,
     "Belgrade, Serbia (Remote)": 6,
     "Tunis, Tunisia (Remote)": 6,
-    "Casablanca, Morocco (Remote)": 6,
-    "Bucharest, Romania (Remote)": 6,
-    "São Paulo, Brazil (Remote)": 5,
-    "Kraków, Poland (Remote)": 5,
-    "Ukraine (Remote)": 5,
-    "Kyiv, Ukraine (Remote)": 5,
-    "Lviv, Ukraine (Remote)": 5
+    "Rabat, Morocco (Remote)": 5,
+    "Sarajevo, Bosnia and Herzegovina (Remote)": 5,
+    "Johannesburg, South Africa (Remote)": 5,
+    "Bucharest, Romania (Remote)": 5,
+    "Ukraine (Remote)": 5
    },
    "shown": 5
   },
@@ -1058,8 +1035,8 @@
   },
   "workable/crystalia-glass": {
    "company": "Crystalia Glass",
-   "fetched": 167,
-   "skipped_location": 149,
+   "fetched": 161,
+   "skipped_location": 143,
    "skipped_office": 11,
    "top_locations": {
     "Poland (Remote)": 9,
@@ -1067,16 +1044,16 @@
     "Ukraine (Remote)": 7,
     "Armenia (Remote)": 7,
     "Serbia (Remote)": 7,
-    "Brazil (Remote)": 6,
     "Bulgaria (Remote)": 6,
     "Latvia (Remote)": 6,
     "Kazakhstan (Remote)": 5,
-    "Mexico (Remote)": 5,
+    "Brazil (Remote)": 5,
     "Moldova (Remote)": 4,
+    "Mexico (Remote)": 4,
     "Portugal (Remote)": 4,
     "Spain (Remote)": 4,
     "Azerbaijan (Remote)": 3,
-    "Colombia (Remote)": 3
+    "Montenegro (Remote)": 3
    },
    "shown": 7
   },
@@ -1130,8 +1107,8 @@
   },
   "greenhouse/nebius": {
    "company": "Nebius",
-   "fetched": 313,
-   "skipped_location": 232,
+   "fetched": 309,
+   "skipped_location": 228,
    "skipped_country_in_title": 12,
    "top_locations": {
     "Amsterdam, Netherlands": 37,
@@ -1139,10 +1116,10 @@
     "Amsterdam, Netherlands; Remote - Europe": 24,
     "Remote - Europe": 24,
     "Remote - United States": 18,
-    "Singapore": 15,
-    "Tel Aviv, Israel": 11,
+    "Singapore": 14,
     "London, United Kingdom": 10,
-    "Israel": 9,
+    "Tel Aviv, Israel": 10,
+    "Israel": 7,
     "Zurich, Switzerland": 7,
     "New Jersey, United States": 6,
     "Oklahoma, United States": 5,
@@ -1154,13 +1131,13 @@
   },
   "ashby/aptura": {
    "company": "Aptura",
-   "fetched": 48,
+   "fetched": 49,
    "skipped_location": 7,
-   "skipped_office": 9,
+   "skipped_office": 10,
    "skipped_country_in_title": 6,
    "top_locations": {
     "Global": 24,
-    "London": 9,
+    "London": 10,
     "India": 5,
     "USA": 4,
     "United Kingdom": 2,
@@ -1173,7 +1150,7 @@
   },
   "recruitee/zelh": {
    "company": "ZELH",
-   "fetched": 27,
+   "fetched": 26,
    "skipped_office": 2,
    "top_locations": {
     "Belgrade, Beograd, Serbia / Ivano-Frankivsk, Ivano-Frankivska oblast, Ukraine / Lviv, Lvivska oblast, Ukraine / Nis, Nišavski okrug, Serbia / Novi Sad, Vojvodina, Serbia (Remote)": 3,
@@ -1186,13 +1163,13 @@
     "Belgrade, Beograd, Serbia / Lviv, Lvivska oblast, Ukraine / Nis, Nišavski okrug, Serbia / Novi Sad, Vojvodina, Serbia / Sarajevo, Republika Srpska, Bosnia and Herzegovina (Remote)": 1,
     "Belgrade, Beograd, Serbia / Bogota, Distrito Capital de Bogotá, Colombia / Lviv, Lvivska oblast, Ukraine / Nis, Nišavski okrug, Serbia / Skopje, Veles, North Macedonia / Novi Sad, Vojvodina, Serbia (Remote)": 1,
     "Belgrade, Beograd, Serbia / Ivano-Frankivsk, Ivano-Frankivska oblast, Ukraine / Lviv, Lvivska oblast, Ukraine / Nis, Nišavski okrug, Serbia (Remote)": 1,
-    "Belgrade, Beograd, Serbia / Ivano-Frankivsk, Ivano-Frankivska oblast, Ukraine / Lviv, Lvivska oblast, Ukraine / Skopje, Veles, North Macedonia / Nis, Nišavski okrug, Serbia (Remote)": 1,
     "Belgrade, Beograd, Serbia / Sarajevo, Republika Srpska, Bosnia and Herzegovina / Skopje, Veles, North Macedonia / Nis, Nišavski okrug, Serbia / Novi Sad, Vojvodina, Serbia / Bogota, Distrito Capital de Bogotá, Colombia / Lviv, Lvivska oblast, Ukraine (Remote)": 1,
     "Belgrade, Beograd, Serbia / Lviv, Lvivska oblast, Ukraine / Nis, Nišavski okrug, Serbia / Novi Sad, Vojvodina, Serbia / Sarajevo, Republika Srpska, Bosnia and Herzegovina / Skopje, Veles, North Macedonia (Remote)": 1,
     "Belgrade, Beograd, Serbia /  Belgrade, Beograd, Serbia": 1,
-    "Lviv, Lvivska oblast, Ukraine / Nis, Nišavski okrug, Serbia /  Belgrade, Beograd, Serbia / Novi Sad, Vojvodina, Serbia / Sarajevo, Republika Srpska, Bosnia and Herzegovina / Skopje, Veles, North Macedonia (Remote)": 1
+    "Lviv, Lvivska oblast, Ukraine / Nis, Nišavski okrug, Serbia /  Belgrade, Beograd, Serbia / Novi Sad, Vojvodina, Serbia / Sarajevo, Republika Srpska, Bosnia and Herzegovina / Skopje, Veles, North Macedonia (Remote)": 1,
+    "Belgrade, Beograd, Serbia / Nis, Nišavski okrug, Serbia / Novi Sad, Vojvodina, Serbia / Lviv, Lvivska oblast, Ukraine / Sarajevo, Republika Srpska, Bosnia and Herzegovina / Skopje, Veles, North Macedonia (Remote)": 1
    },
-   "shown": 25
+   "shown": 24
   },
   "workable/lago-1": {
    "company": "Lago",
@@ -1407,16 +1384,15 @@
   },
   "ashby/jiga": {
    "company": "Jiga",
-   "fetched": 7,
+   "fetched": 6,
    "skipped_country_in_title": 1,
    "skipped_location": 5,
    "top_locations": {
     "United States": 4,
     "Israel (Remote)": 1,
-    "Anywhere (Remote) / Czech Republic / France / Bulgaria / Israel (Remote) / Lithuania / United States / Ireland / Finland / Portugal / Spain / Germany / Estonia / Ukraine / United Kingdom": 1,
     "Philippines / Vietnam / Malaysia / Indonesia ": 1
    },
-   "shown": 1
+   "shown": 0
   },
   "ashby/whippy": {
    "company": "Whippy",
@@ -1476,12 +1452,14 @@
   },
   "workable/cloudlinux-1": {
    "company": "CloudLinux",
-   "fetched": 19,
-   "skipped_location": 15,
+   "fetched": 25,
+   "skipped_location": 20,
    "skipped_country_in_title": 3,
    "top_locations": {
     "Warsaw, Poland (Remote)": 2,
     "Madrid, Spain (Remote)": 2,
+    "Sofia, Bulgaria (Remote)": 2,
+    "Podgorica, Montenegro (Remote)": 2,
     "Georgia (Remote)": 1,
     "Armenia (Remote)": 1,
     "Serbia (Remote)": 1,
@@ -1491,12 +1469,10 @@
     "South Korea (Remote)": 1,
     "Singapore (Remote)": 1,
     "Tbilisi, Georgia (Remote)": 1,
-    "Sofia, Bulgaria (Remote)": 1,
     "Yerevan, Armenia (Remote)": 1,
-    "Podgorica, Montenegro (Remote)": 1,
     "Prague, Czechia (Remote)": 1
    },
-   "shown": 1
+   "shown": 2
   },
   "workable/openborder": {
    "company": "OpenBorder",
@@ -1619,7 +1595,7 @@
   },
   "lever/weloglobal": {
    "company": "Welo Global",
-   "fetched": 432,
+   "fetched": 421,
    "serbian_language_jobs": 11,
    "skipped_country_in_title": 2,
    "skipped_office": 3,
@@ -1662,7 +1638,7 @@
   },
   "greenhouse/prolific": {
    "company": "Prolific",
-   "fetched": 36,
+   "fetched": 35,
    "serbian_language_jobs": 0,
    "shown": 0
   },
@@ -1729,8 +1705,8 @@
    "shown": 0
   },
   "jobicy": {
-   "fetched": 1215,
-   "shown": 77
+   "fetched": 1183,
+   "shown": 59
   },
   "remoteok": {
    "fetched": 100,
