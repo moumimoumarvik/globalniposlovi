@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-23T21:23:08.470943+00:00",
- "shown_total": 522,
+ "updated": "2026-12-24T02:42:43.196613+00:00",
+ "shown_total": 519,
  "shown_real_estate_construction": 31,
  "shown_engineering": 11,
  "shown_hybrid_serbia": 9,
@@ -62,6 +62,8 @@
   "Risk Operations Analyst, Americas (Nivoda)",
   "Senior Counsel, Privacy & AI (EU/UK) (hims & hers)",
   "Manager, Legal Programs, Privacy & AI (EU/UK) (hims & hers)",
+  "Inside Sales Representative - Nordics (OpenSpace)",
+  "VP of Sales, US (Solidgate)",
   "Director of Growth, APAC (Neros Technologies)",
   "Sr Account Manager, AMER (Customer.io)",
   "Regional Sales Manager - DACH (ExtraHop)",
@@ -77,7 +79,6 @@
   "Sales, Channel - Regional Partners (Canada) (Meter)",
   "Community Engagement Manager, Data Centres (Canada) (Anthropic)",
   "Paid Media Specialist (Brazil) (Brafton)",
-  "Enterprise Account Executive - DACH (ClickUp)",
   "Staff Data Product Manager (Machine Learning) - Canada (NerdWallet)",
   "Savvy Commercial and Operations Senior Manager - UK/Poland (Laminar Projects)",
   "Junior Product Manager (UK Based) (Kyra)",
@@ -92,6 +93,8 @@
   "Ads Quality Rater - Slovenian (Slovenia) (Welo Global)",
   "Ads Quality Rater - Slovak (Slovakia) (Welo Global)",
   "Ads Quality Rater - Hebrew (Israel) (Welo Global)",
+  "Inside Sales Representative - Nordics (OpenSpace)",
+  "VP of Sales, US (Solidgate)",
   "Sr Account Manager, AMER (Customer.io)",
   "Regional Sales Manager - DACH (ExtraHop)",
   "Account Manager, AMER (Customer.io)",
@@ -114,10 +117,6 @@
   "LLM Engineer — Post-Training (Remote - Romania) (EverAI)",
   "LLM Engineer — Post-Training (Remote - Greece) (EverAI)",
   "LLM Engineer — Post-Training (Remote - Ukraine) (EverAI)",
-  "Alpheratz Project - Valencia (Spain) Translation Quality Rater (Welo Global)",
-  "Alpheratz Project - Polish (Poland) Translation Quality Rater (Welo Global)",
-  "Ads Quality Rater - Lithuanian (Lithuania) (Welo Global)",
-  "Android Engineer (APAC Remote) (Binance)",
   "Field Service Engineer - UK Remote (Formlabs)",
   "Solutions Engineer (DACH) (infisical)",
   "Solutions Engineer (ANZ) (infisical)",
@@ -127,11 +126,9 @@
   "AI Deployment Strategist - Mexico (Axion)",
   "Technical Support Engineer, APAC (Socket)",
   "Digital Experience Specialist - Canada (Brafton)",
+  "Renewal Specialist - North America (Graylog)",
   "Solutions Architect - Israel (ClickHouse)",
   "Onboarding Engineer - MEXICO (CDW)",
-  "Enterprise Account Executive - United Kingdom (ClickHouse)",
-  "Strategic Account Executive - United Kingdom (ClickHouse)",
-  "Enterprise Account Executive - Netherlands (ClickHouse)",
   "Channel Partner Sales Executive, Japan (Canonical)",
   "Devices & IOT Field Engineering Manager (Americas) (Canonical)",
   "Embedded Devices Software Solution Sales Director (Japan) (Canonical)",
@@ -685,10 +682,10 @@
    "skipped_office": 1,
    "skipped_country_in_title": 4,
    "top_locations": {
-    "Remote Spain": 2,
+    "Remote Sweden": 2,
     "Remote UK": 2,
     "Remote Netherlands ": 2,
-    "Remote Sweden": 2,
+    "Remote Spain": 2,
     "Remote Indonesia": 2,
     "Remote Anywhere in the World": 2,
     "Remote LATAM": 2,
@@ -699,7 +696,7 @@
     "Remote Japan": 1,
     "Remote Australia": 1,
     "Remote Singapore": 1,
-    "Remote Estonia ": 1
+    "Remote Israel": 1
    },
    "shown": 0
   },
@@ -755,8 +752,8 @@
     "Remote, India": 3,
     "Winston-Salem, NC, USA": 3,
     "Remote, Serbia": 3,
-    "Remote, Poland": 3,
     "Remote, Hungary": 3,
+    "Remote, Poland": 3,
     "Remote, France": 2
    },
    "shown": 4
@@ -1477,9 +1474,10 @@
   },
   "workable/pairedrecruiting": {
    "company": "Paired",
-   "fetched": 147,
-   "skipped_location": 106,
+   "fetched": 148,
+   "skipped_location": 105,
    "skipped_country_in_title": 37,
+   "skipped_office": 2,
    "top_locations": {
     "Brazil (Remote)": 18,
     "Mexico (Remote)": 13,
@@ -1630,7 +1628,7 @@
   },
   "greenhouse/prolific": {
    "company": "Prolific",
-   "fetched": 35,
+   "fetched": 37,
    "serbian_language_jobs": 0,
    "shown": 0
   },
@@ -1697,16 +1695,16 @@
    "shown": 0
   },
   "jobicy": {
-   "fetched": 1224,
-   "shown": 65
+   "fetched": 1235,
+   "shown": 64
   },
   "remoteok": {
    "fetched": 100,
-   "shown": 8
+   "shown": 6
   },
   "remotive": {
    "fetched": 12,
-   "mode": "fetched",
+   "mode": "reused saved jobs (fetches only at the 04:17 and 16:17 UTC runs)",
    "shown": 7
   }
  }
