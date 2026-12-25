@@ -1,10 +1,11 @@
 {
- "updated": "2026-12-24T21:21:50.441233+00:00",
- "shown_total": 506,
+ "updated": "2026-12-25T02:38:02.401190+00:00",
+ "shown_total": 513,
  "shown_real_estate_construction": 31,
  "shown_engineering": 11,
- "shown_hybrid_serbia": 9,
+ "shown_hybrid_serbia": 13,
  "skipped_country_in_title": [
+  "Business Development Representative, Mexico (Palmstreet)",
   "Firefox Enterprise Partnership Lead (France) (Mozilla)",
   "Director of Growth, APAC (Neros Technologies)",
   "Senior Business Development Manager, Germany (OKX)",
@@ -15,6 +16,7 @@
   "Assistant Relationship Manager, LatAm (OKX)",
   "Alpheratz Project - Galician (Spain) Translation Quality Rater (Welo Global)",
   "Alpheratz Project - Catalan (Spain) Translation Quality Rater (Welo Global)",
+  "Senior Customer Success Manager I (Enterprise, North America) (Teamworks)",
   "Support Engineer (APAC) (Supabase)",
   "Shift Operations Coordinator - US Remote (PerfectServe)",
   "Business Travel Consultant (Germany-Remote) (TripActions)",
@@ -36,7 +38,6 @@
   "Data-driven Digital Consultant (mid to senior level) - UK (Laminar Projects)",
   "Senior Data Scientist (Applied ML) - Canada (NerdWallet)",
   "Senior Data Scientist, Full Stack (Brazil) (TRM Labs)",
-  "Data Director, EU (Monzo)",
   "Senior Platform Engineer - US Remote (PerfectServe)",
   "Devices & IOT Field Engineering Manager (Americas) (Canonical)",
   "Infrastructure Engineer (Brazil) (Articul8)",
@@ -55,12 +56,14 @@
   "Sr. Clinical Research Associate (Australia) (Alimentiv)",
   "In-House CRA I (Mexico) (Precision Medicine Group)",
   "Employee Relations Advisor, EU (Monzo)",
-  "Mid/Senior Talent Acquisition Specialist (Remote - Croatia) (EverAI)",
-  "Mid/Senior Talent Acquisition Specialist (Remote - Austria) (EverAI)",
-  "Mid/Senior Talent Acquisition Specialist (Remote - Poland) (EverAI)",
   "Risk Operations Analyst, Americas (Nivoda)",
   "Senior Counsel, Privacy & AI (EU/UK) (hims & hers)",
   "Manager, Legal Programs, Privacy & AI (EU/UK) (hims & hers)",
+  "New Business Account Executive - DACH (GitLab)",
+  "Business Development Representative, Mexico (Palmstreet)",
+  "Marketing & Communications Manager, UK & Canada (ICEYE)",
+  "Solutions Architect Lead, Japan (Vercel)",
+  "Embedded Devices Software Solution Sales Manager (APAC) (Canonical)",
   "Sales Engineer - Germany (Zscaler)",
   "Firefox Enterprise Partnership Lead (France) (Mozilla)",
   "Senior Solutions Engineer - DACH (Amplitude)",
@@ -70,9 +73,6 @@
   "Inside Sales Representative - Nordics (OpenSpace)",
   "VP of Sales, US (Solidgate)",
   "Director of Growth, APAC (Neros Technologies)",
-  "Sr Account Manager, AMER (Customer.io)",
-  "Regional Sales Manager - DACH (ExtraHop)",
-  "Account Manager, AMER (Customer.io)",
   "Staff Data Product Manager (Machine Learning) - Canada (NerdWallet)",
   "Savvy Commercial and Operations Senior Manager - UK/Poland (Laminar Projects)",
   "Junior Product Manager (UK Based) (Kyra)",
@@ -86,7 +86,9 @@
   "Ads Quality Rater - Croatian (Croatia) (Welo Global)",
   "Ads Quality Rater - Slovenian (Slovenia) (Welo Global)",
   "Ads Quality Rater - Slovak (Slovakia) (Welo Global)",
-  "Ads Quality Rater - Hebrew (Israel) (Welo Global)",
+  "New Business Account Executive - DACH (GitLab)",
+  "Solutions Architect Lead, Japan (Vercel)",
+  "Embedded Devices Software Solution Sales Manager (APAC) (Canonical)",
   "Sales Engineer - Germany (Zscaler)",
   "Senior Solutions Engineer - DACH (Amplitude)",
   "Vice President Sales, North America (Avetta, LLC)",
@@ -101,8 +103,6 @@
   "Enterprise Account Executive, UK (Chainguard)",
   "Senior Channel Account Manager, US (Cobalt)",
   "Territory Account Manager, Enterprise Sales - Great Lakes, US (NETGEAR)",
-  "Sales Development Representative, Iberia (Horizon3.ai)",
-  "Senior Sales Engineer, DACH (Horizon3.ai)",
   "SEO Strategist - Canada (Brafton)",
   "Senior Software Engineer - Javascript- AD TECH EXPERIENCE REQUIRED (Remote- US only) (Freestar)",
   "Support Engineer (APAC) (Supabase)",
@@ -114,6 +114,7 @@
   "Field Application Engineer - UK Remote (Formlabs)",
   "AI Deployment Strategist - Mexico (Axion)",
   "Technical Support Engineer, APAC (Socket)",
+  "Solution Architect - US (Stardog)",
   "Trust & Safety Legal Operations Specialist - US Remote (Hugging Face)",
   "Head of CX Sales, APAC (Zoom)",
   "Renewal Specialist - North America (Graylog)",
@@ -533,7 +534,7 @@
     "Office Based - Toronto, Canada": 2,
     "Home Based - Americas; Home based - EMEA; Home based - Worldwide": 1
    },
-   "shown": 33
+   "shown": 30
   },
   "ashby/supabase": {
    "company": "Supabase",
@@ -553,7 +554,7 @@
     "Remote, London UK": 1,
     "Remote, USA": 1
    },
-   "shown": 38
+   "shown": 40
   },
   "ashby/zapier": {
    "company": "Zapier",
@@ -579,7 +580,7 @@
   },
   "lever/xsolla": {
    "company": "Xsolla",
-   "fetched": 173,
+   "fetched": 177,
    "skipped_office": 90,
    "skipped_location": 56,
    "skipped_country_in_title": 8,
@@ -594,13 +595,13 @@
     "Canada": 6,
     "Shanghai": 5,
     "Kuala Lumpur": 5,
+    "Montreal / Baku / Kuala Lumpur / London, United Kingdom / Serbia": 4,
     "Vladivostok": 4,
     "Russia": 4,
     "Beijing": 3,
-    "Remote": 3,
-    "Seoul, South Korea / Tokyo / Mumbai, India / Singapore / Sydney, Australia / Kuala Lumpur / Thailand": 3
+    "Remote": 3
    },
-   "shown": 18
+   "shown": 22
   },
   "lever/getwingapp": {
    "company": "Wing Assistant",
@@ -883,9 +884,10 @@
   },
   "ashby/progress-partners": {
    "company": "Progress Partners",
-   "fetched": 6,
+   "fetched": 9,
    "skipped_location": 2,
    "top_locations": {
+    "European Union / Georgia / Ukraine / Serbia / Turkey": 3,
     "European Union / Serbia / Turkey": 1,
     "Canada": 1,
     "European Union / Ukraine / Sri Lanka / Serbia / Turkey / South Africa / United Kingdom": 1,
@@ -893,7 +895,7 @@
     "United Kingdom / France / Portugal / Netherlands / Canada / Belgium / South Africa / Spain / Ireland": 1,
     "European Union / Georgia / Ukraine / Serbia / Turkey / Moldova": 1
    },
-   "shown": 4
+   "shown": 7
   },
   "workable/supportyourapp": {
    "company": "SupportYourApp",
@@ -1681,16 +1683,16 @@
    "shown": 0
   },
   "jobicy": {
-   "fetched": 1217,
-   "shown": 55
+   "fetched": 1191,
+   "shown": 54
   },
   "remoteok": {
    "fetched": 100,
-   "shown": 5
+   "shown": 7
   },
   "remotive": {
    "fetched": 12,
-   "mode": "fetched",
+   "mode": "reused saved jobs (fetches only at the 04:17 and 16:17 UTC runs)",
    "shown": 7
   }
  }
