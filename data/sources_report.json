@@ -1,16 +1,19 @@
 {
- "updated": "2026-12-25T11:35:28.889981+00:00",
- "shown_total": 510,
+ "updated": "2026-12-25T21:22:26.511783+00:00",
+ "shown_total": 519,
  "shown_real_estate_construction": 31,
  "shown_engineering": 11,
  "shown_hybrid_serbia": 13,
  "skipped_country_in_title": [
+  "Affiliate Marketing Manager (LATAM) (Acceleration Partners)",
   "Business Development Representative, Mexico (Palmstreet)",
   "Firefox Enterprise Partnership Lead (France) (Mozilla)",
   "Director of Growth, APAC (Neros Technologies)",
   "Senior Business Development Manager, Germany (OKX)",
   "Enterprise Business Development Representative - Canada (Chainguard)",
   "Partnerships Sales Director - APAC (Airalo)",
+  "Onboarding Specialist (Remote - Mexico) (Housecall Pro)",
+  "Senior Field Engineer - UK (Teleport)",
   "Founding Customer Success Manager - APAC (Ashby)",
   "Senior Customer Success Manager I (Enterprise, North America) (Teamworks)",
   "Support Engineer (APAC) (Supabase)",
@@ -23,9 +26,7 @@
   "Enterprise Solutions Consultant, ANZ (Nash)",
   "Customer Success Architect, Japan (GitLab)",
   "Customer Academy Manager (US-Remote) (Eleos Health)",
-  "Customer Solution Architect (AMER) (Supabase)",
-  "Customer Engineer, APAC (Cresta)",
-  "Product Support Engineer - UK Remote (Formlabs)",
+  "Principal AI Security Specialist, BeNeLux & Nordics (Zscaler)",
   "Cobalt Core Pentester - US Remote-Only (Cobalt)",
   "Incident Commander, Detection & Response - US (OpenAI)",
   "Solution Architect (North America) (Safe Security)",
@@ -44,16 +45,15 @@
   "Contador Público Certificado (Senior Accountant), Mexico (Palmstreet)",
   "Payroll Administrator, Part-Time (UK) (Dandy)",
   "Sr. Audit Associate (Remote, USA-Based) (Manay CPA Inc.)",
-  "Sr. Payroll Administrator (Canada) (Clipboard)",
   "Supervising Psychotherapist (UK) (Limbic)",
   "In-House CRA II (Mexico) (Precision Medicine Group)",
   "Sr. Clinical Research Associate (Poland) (Alimentiv)",
   "Sr. Clinical Research Associate (Australia) (Alimentiv)",
-  "In-House CRA I (Mexico) (Precision Medicine Group)",
   "Employee Relations Advisor, EU (Monzo)",
   "Risk Operations Analyst, Americas (Nivoda)",
   "Senior Counsel, Privacy & AI (EU/UK) (hims & hers)",
   "Manager, Legal Programs, Privacy & AI (EU/UK) (hims & hers)",
+  "Affiliate Marketing Manager (LATAM) (Acceleration Partners)",
   "Enterprise Account Executive, DACH (Qualtrics)",
   "Channel Account Manager - DACH (Doppel)",
   "GSI Partner Sales Engineer - AMER (Chainguard)",
@@ -74,11 +74,8 @@
   "Sales Engineer - Germany (Zscaler)",
   "Firefox Enterprise Partnership Lead (France) (Mozilla)",
   "Senior Solutions Engineer - DACH (Amplitude)",
-  "Vice President Sales, North America (Avetta, LLC)",
   "Operations & Strategy Manager (Mexico) (Dandy)",
   "Staff Data Product Manager (Machine Learning) - Canada (NerdWallet)",
-  "Savvy Commercial and Operations Senior Manager - UK/Poland (Laminar Projects)",
-  "Junior Product Manager (UK Based) (Kyra)",
   "Transaction Manager, Canada (Anthropic)",
   "Ads Quality Rater - Lithuanian (Lithuania) (Welo Global)",
   "Ads Quality Rater - Hungarian (Hungary) (Welo Global)",
@@ -103,13 +100,11 @@
   "Senior Solutions Engineer - DACH (Amplitude)",
   "Vice President Sales, North America (Avetta, LLC)",
   "Regional Vice President, Sales – Enterprise AI & Agentic Solutions | US (Neuron7.ai)",
-  "Outbound Account Executive, US (Amplemarket)",
-  "Inside Sales Representative - Nordics (OpenSpace)",
-  "VP of Sales, US (Solidgate)",
-  "Sr Account Manager, AMER (Customer.io)",
-  "Regional Sales Manager - DACH (ExtraHop)",
   "SEO Strategist - Canada (Brafton)",
+  "Senior Full Stack Engineer - Nest.JS/Vue.JS (Remote Brazil) (Loadsmart)",
+  "Senior Front End Engineer - Vue.JS/Typescript (Remote Brazil) (Loadsmart)",
   "Senior Software Engineer - Javascript- AD TECH EXPERIENCE REQUIRED (Remote- US only) (Freestar)",
+  "Senior Field Engineer - UK (Teleport)",
   "Support Engineer (APAC) (Supabase)",
   "Field Service Engineer - UK Remote (Formlabs)",
   "Solutions Engineer (DACH) (infisical)",
@@ -539,7 +534,7 @@
     "Office Based - Toronto, Canada": 2,
     "Home Based - Americas; Home based - EMEA; Home based - Worldwide": 1
    },
-   "shown": 25
+   "shown": 23
   },
   "ashby/supabase": {
    "company": "Supabase",
@@ -684,11 +679,11 @@
     "Remote Australia": 1,
     "Remote Singapore": 1,
     "Remote Spain": 1,
-    "Remote Netherlands ": 1,
-    "Remote Israel": 1,
-    "Remote Sweden": 1,
-    "Remote UK": 1,
     "Remote Estonia ": 1,
+    "Remote Israel": 1,
+    "Remote UK": 1,
+    "Remote Netherlands ": 1,
+    "Remote Sweden": 1,
     "Remote Mexico": 1
    },
    "shown": 0
@@ -745,11 +740,11 @@
     "Remote, India": 3,
     "Winston-Salem, NC, USA": 3,
     "Remote, Serbia": 3,
-    "Remote, Hungary": 3,
     "Remote, Poland": 3,
+    "Remote, Hungary": 3,
     "Remote, France": 2
    },
-   "shown": 3
+   "shown": 4
   },
   "ashby/onhires": {
    "company": "OnHires",
@@ -803,12 +798,12 @@
   "ashby/ruby-labs": {
    "company": "Ruby Labs",
    "fetched": 27,
-   "skipped_location": 10,
+   "skipped_location": 9,
    "top_locations": {
+    "European Union / Moldova / Latvia / Albania / North Macedonia / Slovakia / Malta / Croatia / Czech Republic / Slovenia / Romania / Spain / Bulgaria / Kazakhstan / Poland / Hungary / Montenegro / Estonia / Ukraine / Cyprus / Lithuania / Greece / Serbia / Bosnia / Georgia": 4,
     "European Union": 4,
-    "European Union / Moldova / Latvia / Albania / North Macedonia / Slovakia / Malta / Croatia / Czech Republic / Slovenia / Romania / Spain / Bulgaria / Kazakhstan / Poland / Hungary / Montenegro / Estonia / Ukraine / Cyprus / Lithuania / Greece / Serbia / Bosnia / Georgia": 3,
     "Ukraine / Albania / North Macedonia / Turkey / European Union / Serbia / Georgia": 3,
-    "European Union / Ukraine": 1,
+    "Ukraine / Moldova / Latvia / Albania / North Macedonia / Slovakia / Malta / Croatia / Czech Republic / Slovenia / Romania / Spain / Bulgaria / Kazakhstan / Poland / Hungary / Montenegro / Estonia / European Union / Cyprus / Lithuania / Greece / Serbia / Bosnia / Georgia": 1,
     "Serbia / Latvia / Czech Republic / Spain / Poland / Montenegro / European Union / Ukraine / Cyprus / Georgia": 1,
     "European Union / Moldova / Latvia / Albania / North Macedonia / Slovakia / Malta / Croatia / Czech Republic / Romania / Spain / Turkey / Bulgaria / Poland / Hungary / Montenegro / Estonia / Cyprus / Lithuania / Greece / Serbia / Bosnia / Georgia": 1,
     "Ukraine / Moldova / Latvia / Slovakia / Czech Republic / Slovenia / Romania / Kazakhstan / Poland / Hungary / Montenegro / Estonia / European Union / Cyprus / Lithuania / Greece": 1,
@@ -818,8 +813,8 @@
     "Ukraine / Moldova / Albania / North Macedonia / Turkey / Kazakhstan / Montenegro / European Union / Serbia / Georgia": 1,
     "Ukraine / North Macedonia / Turkey / European Union / Serbia / Georgia": 1,
     "European Union / Latvia / Slovakia / Croatia / Czech Republic / Slovenia / Romania / Bulgaria / Kazakhstan / Poland / Hungary / Montenegro / Estonia / Lithuania / Bosnia / Georgia": 1,
-    "Ukraine / Moldova / Latvia / Albania / North Macedonia / Slovakia / Malta / Croatia / Czech Republic / Slovenia / Romania / Spain / Bulgaria / Kazakhstan / Poland / Hungary / Montenegro / Estonia / European Union / Cyprus / Lithuania / Greece / Serbia / Bosnia / Georgia": 1,
-    "Ukraine / Moldova / North Macedonia / Turkey / Kazakhstan / European Union / Serbia / Bosnia / Georgia": 1
+    "Ukraine / Moldova / North Macedonia / Turkey / Kazakhstan / European Union / Serbia / Bosnia / Georgia": 1,
+    "Serbia / Moldova / Latvia / Croatia / Czech Republic / Slovenia / Romania / Spain / Bulgaria / Kazakhstan / Poland / Hungary / Montenegro / Estonia / Ukraine / Cyprus / Lithuania / Georgia": 1
    },
    "shown": 17
   },
@@ -972,19 +967,19 @@
   },
   "workable/sedona-digital": {
    "company": "Sedona Digital",
-   "fetched": 33,
+   "fetched": 32,
    "skipped_location": 21,
    "skipped_office": 1,
    "top_locations": {
     "Romania (Remote)": 13,
-    "Serbia (Remote)": 10,
+    "Serbia (Remote)": 9,
     "United Kingdom (Remote)": 5,
     "Brazil (Remote)": 2,
     "Belgrade, Serbia": 1,
     "Belgrade, Serbia (Remote)": 1,
     "Poland (Remote)": 1
    },
-   "shown": 11
+   "shown": 10
   },
   "workable/utopia-life-worth-living": {
    "company": "Utopia",
@@ -1090,12 +1085,12 @@
   },
   "greenhouse/nebius": {
    "company": "Nebius",
-   "fetched": 315,
-   "skipped_location": 232,
+   "fetched": 316,
+   "skipped_location": 233,
    "skipped_country_in_title": 12,
    "top_locations": {
     "Amsterdam, Netherlands": 39,
-    "United States": 30,
+    "United States": 31,
     "Remote - Europe": 26,
     "Amsterdam, Netherlands; Remote - Europe": 24,
     "Remote - United States": 18,
@@ -1110,7 +1105,7 @@
     "Béthune, Pas-de-Calais, France": 4,
     "Independence, Missouri, United States": 4
    },
-   "shown": 34
+   "shown": 30
   },
   "ashby/aptura": {
    "company": "Aptura",
@@ -1435,12 +1430,14 @@
   },
   "workable/cloudlinux-1": {
    "company": "CloudLinux",
-   "fetched": 19,
-   "skipped_location": 15,
+   "fetched": 25,
+   "skipped_location": 20,
    "skipped_country_in_title": 3,
    "top_locations": {
     "Warsaw, Poland (Remote)": 2,
     "Madrid, Spain (Remote)": 2,
+    "Sofia, Bulgaria (Remote)": 2,
+    "Podgorica, Montenegro (Remote)": 2,
     "Georgia (Remote)": 1,
     "Armenia (Remote)": 1,
     "Serbia (Remote)": 1,
@@ -1450,12 +1447,10 @@
     "South Korea (Remote)": 1,
     "Singapore (Remote)": 1,
     "Tbilisi, Georgia (Remote)": 1,
-    "Sofia, Bulgaria (Remote)": 1,
     "Yerevan, Armenia (Remote)": 1,
-    "Podgorica, Montenegro (Remote)": 1,
     "Prague, Czechia (Remote)": 1
    },
-   "shown": 1
+   "shown": 2
   },
   "workable/openborder": {
    "company": "OpenBorder",
@@ -1595,7 +1590,7 @@
     "Serbia / Remote - Europe": 1,
     "Croatia": 1
    },
-   "shown": 7
+   "shown": 6
   },
   "greenhouse/agency": {
    "company": "Invisible",
@@ -1688,16 +1683,16 @@
    "shown": 0
   },
   "jobicy": {
-   "fetched": 1202,
-   "shown": 58
+   "fetched": 1203,
+   "shown": 72
   },
   "remoteok": {
    "fetched": 100,
-   "shown": 6
+   "shown": 7
   },
   "remotive": {
    "fetched": 12,
-   "mode": "reused saved jobs (fetches only at the 04:17 and 16:17 UTC runs)",
+   "mode": "fetched",
    "shown": 7
   }
  }
