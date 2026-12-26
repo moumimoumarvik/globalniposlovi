@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-26T00:21:56.652037+00:00",
- "shown_total": 1108,
+ "updated": "2026-12-26T02:22:50.393378+00:00",
+ "shown_total": 1103,
  "shown_real_estate_construction": 34,
  "shown_engineering": 15,
  "shown_hybrid_serbia": 24,
- "shown_from_found_companies": 285,
+ "shown_from_found_companies": 284,
  "skipped_country_in_title": [
   "Channel Partner Sales Executive, Japan (Canonical)",
   "Devices & IOT Field Engineering Manager (Americas) (Canonical)",
@@ -658,6 +658,7 @@
   "Firefox Enterprise Partnership Lead (France) (Mozilla)",
   "Director of Growth, APAC (Neros Technologies)",
   "Enterprise Business Development Representative - Canada (Chainguard)",
+  "Customer Success Producer (Japan) (Aghanim)",
   "Onboarding Specialist (Remote - Mexico) (Housecall Pro)",
   "Senior Field Engineer - UK (Teleport)",
   "Founding Customer Success Manager - APAC (Ashby)",
@@ -685,6 +686,7 @@
   "Sr. Clinical Research Associate (Poland) (Alimentiv)",
   "Employee Relations Advisor, EU (Monzo)",
   "Risk Operations Analyst, Americas (Nivoda)",
+  "Senior Channel Sales Manager - LATAM (Teleport)",
   "Account Executive, Mid-Market - DACH (Samsara)",
   "Account Executive, Commercial - Mexico (Samsara)",
   "Senior Account Executive, APAC (Paddle)",
@@ -706,11 +708,9 @@
   "Marketing & Communications Manager, UK & Canada (ICEYE)",
   "Solutions Architect Lead, Japan (Vercel)",
   "Embedded Devices Software Solution Sales Manager (APAC) (Canonical)",
-  "Sales Engineer - Germany (Zscaler)",
-  "Firefox Enterprise Partnership Lead (France) (Mozilla)",
-  "Senior Solutions Engineer - DACH (Amplitude)",
   "Operations & Strategy Manager (Mexico) (Dandy)",
   "Transaction Manager, Canada (Anthropic)",
+  "Senior Channel Sales Manager - LATAM (Teleport)",
   "Account Executive, Mid-Market - DACH (Samsara)",
   "Account Executive, Commercial - Mexico (Samsara)",
   "Senior Account Executive, APAC (Paddle)",
@@ -729,7 +729,7 @@
   "Embedded Devices Software Solution Sales Manager (APAC) (Canonical)",
   "Sales Engineer - Germany (Zscaler)",
   "Senior Solutions Engineer - DACH (Amplitude)",
-  "Vice President Sales, North America (Avetta, LLC)",
+  "Staff Backend Engineer - Infrastructure Access - US (Teleport)",
   "Senior Full Stack Engineer - Nest.JS/Vue.JS (Remote Brazil) (Loadsmart)",
   "Senior Front End Engineer - Vue.JS/Typescript (Remote Brazil) (Loadsmart)",
   "Senior Software Engineer - Javascript- AD TECH EXPERIENCE REQUIRED (Remote- US only) (Freestar)",
@@ -1922,15 +1922,15 @@
    "shown": 0
   },
   "weworkremotely": {
-   "fetched": 1679,
+   "fetched": 1683,
    "shown": 48
   },
   "himalayas": {
-   "fetched": 300,
-   "shown": 277
+   "fetched": 296,
+   "shown": 273
   },
   "jobicy": {
-   "fetched": 998,
+   "fetched": 1013,
    "shown": 24
   },
   "remoteok": {
@@ -1967,7 +1967,7 @@
    "shown": 0
   },
   "jobicy_too_old": {
-   "count": 220,
+   "count": 213,
    "jobs": [
     "Executive Assistant (Maven Clinic)",
     "Business Development Manager (Baden-Württemberg) (Ajax Systems)",
@@ -2015,12 +2015,6 @@
     "Principal Customer Success Manager (Fin)",
     "Customer Success Lead (dscout)",
     "Customer Service Agent: Korean (00:00 am- 8:00am) (Fever)",
-    "Technical Support Engineer, Spanish Bilingual (6 Month Contract, Remote) (Brain Co.)",
-    "Developer Support Engineer (RevenueCat)",
-    "Manager, Client Partnerships (Anteriad)",
-    "Account Executive - Pharmacy Benefits (SmithRx)",
-    "Technical Support Specialist (Night Shift) (Nextiva)",
-    "Customer Success Manager (WorkWave)",
     "Senior Security Engineer - Corporate Security (Ashby)",
     "Staff Security Engineer - SecOps & Threats (6sense)",
     "Senior Product Security Engineer (AlphaSense)",
@@ -2068,7 +2062,13 @@
     "Site Reliability Engineer (Australia, Remote) (Axon)",
     "Atlassian Administrator 1726 (Softgic)",
     "Senior Network Engineer (RFA)",
-    "Senior SRE, Managed Gateways (Kong Inc.)"
+    "Senior SRE, Managed Gateways (Kong Inc.)",
+    "Senior DevOps Engineer - Storage Platforms (Five9)",
+    "Clinical Applications Trainer — Federal Health IT (Rackner)",
+    "Instructional Designer I (CentralReach)",
+    "Director, Revenue Enablement - Consultative Skills Enablement (Remote Eligible) (Smartsheet)",
+    "International Audio/Video Remote Toisan and Mandarin or Cantonese Interpreter (Language Services Associates)",
+    "Senior Corporate Accounting & Compliance Analyst II (NerdWallet)"
    ],
    "shown": 0
   }
