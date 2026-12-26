@@ -27,10 +27,15 @@ from pathlib import Path
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 OUT_FILE = DATA_DIR / "jobs.json"
 COMPANIES_FILE = DATA_DIR / "companies.txt"
+DISCOVERED_FILE = DATA_DIR / "discovered_boards.txt"   # written by scripts/discover_boards.py
 REPORT_FILE = DATA_DIR / "sources_report.json"
 REMOTIVE_CACHE = DATA_DIR / "remotive_cache.json"   # last Remotive jobs, reused between fetches
 MAX_PER_COMPANY = 40       # keeps one big employer from crowding out the rest
+MAX_PER_DISCOVERED = 15    # lower cap for companies found automatically
 MAX_AGE_DAYS = 30          # drop listings older than this
+PICK_MAX_DAYS = 30         # your picks without an Expires date leave after this many days
+JOBICY_MAX_ID_GAP = 4000   # about 4 weeks of Jobicy listings
+REPORT_OLD_JOBICY = []     # Jobicy listings dropped as too old (shown in the report)
 INCLUDE_UNCLEAR = False    # True = also show jobs with vague locations ("Remote")
 USER_AGENT = "globalniposlovi.com job aggregator (contact via site)"
 
@@ -41,6 +46,18 @@ MY_JOBS_SHEET_CSV = ""
 
 JOBICY_URL = "https://jobicy.com/api/v2/remote-jobs"
 REMOTEOK_URL = "https://remoteok.com/api"
+# We Work Remotely public RSS: anyone may use it, links must go back to WWR
+WWR_FEEDS = ["https://weworkremotely.com/remote-jobs.rss"] + [
+    f"https://weworkremotely.com/categories/{c}.rss" for c in (
+        "remote-customer-support-jobs", "remote-product-jobs", "remote-full-stack-programming-jobs",
+        "remote-back-end-programming-jobs", "remote-front-end-programming-jobs", "remote-programming-jobs",
+        "remote-sales-and-marketing-jobs", "remote-management-and-finance-jobs", "remote-design-jobs",
+        "remote-devops-sysadmin-jobs", "all-other-remote-jobs")]
+# Himalayas public API: jobs open to people in Serbia (country filter includes worldwide jobs).
+# Terms: Apply button uses applicationLink unchanged, show a visible link to Himalayas, show the jobs only
+# on our own site (never pass them to Google Jobs, LinkedIn or other job boards), remove expired jobs.
+HIMALAYAS_URL = "https://himalayas.app/jobs/api/search?country=Serbia&sort=recent&page={page}"
+HIMALAYAS_MAX_PAGES = 15
 # Remotive's public API: free, but at most 4 requests a day, every job must link back to Remotive,
 # and the jobs must not be passed on to Google Jobs or other job sites. This script makes 1 request a day.
 REMOTIVE_URL = "https://remotive.com/api/remote-jobs"
@@ -229,12 +246,18 @@ def parse_date(value):
     if value is None or value == "":
         return None
     try:
-        if isinstance(value, (int, float)):
-            return datetime.fromtimestamp(value, tz=timezone.utc)
+        if isinstance(value, (int, float)) or re.fullmatch(r"\d{9,10}", str(value).strip()):
+            return datetime.fromtimestamp(int(float(value)), tz=timezone.utc)
         value = str(value).strip().replace(" UTC", "+00:00").replace("Z", "+00:00")
         dt = datetime.fromisoformat(value)
         return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
     except (ValueError, OSError):
+        pass
+    try:   # RSS dates: "Tue, 22 Dec 2026 18:58:07 +0000"
+        from email.utils import parsedate_to_datetime
+        dt = parsedate_to_datetime(str(value))
+        return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    except (TypeError, ValueError, IndexError):
         return None
 
 
@@ -266,9 +289,16 @@ def jobicy_jobs():
             print(f"Jobicy request failed: {url} ({exc})")
         time.sleep(2)
 
+    # Jobicy re-dates old listings as if they were new, and many of those are closed at the company.
+    # Its listing numbers only go up (about 1,000 a week), so we drop listings far below the newest number.
+    ids = [int(j["id"]) for j in raw if str(j.get("id", "")).isdigit()]
+    newest = max(ids) if ids else 0
     out = []
     for j in raw:
         if str(j.get("status", "")).lower() == "closed" or j.get("closed") is True:
+            continue
+        if newest and str(j.get("id", "")).isdigit() and int(j["id"]) < newest - JOBICY_MAX_ID_GAP:
+            REPORT_OLD_JOBICY.append(f'{j.get("jobTitle", "")} ({j.get("companyName", "")})')
             continue
         title, company = j.get("jobTitle", ""), j.get("companyName", "")
         industry = as_text(j.get("jobIndustry"))
@@ -327,6 +357,108 @@ def remoteok_jobs():
             "excerpt": plain_text(desc),
             "realEstate": is_real_estate(title, tags),
         })
+    return out
+
+
+def wwr_jobs():
+    import xml.etree.ElementTree as ET
+    out, seen = [], set()
+    for url in WWR_FEEDS:
+        try:
+            root = ET.fromstring(fetch_text(url).encode("utf-8"))
+        except Exception as exc:
+            print(f"We Work Remotely feed failed ({url}: {exc})")
+            continue
+        for item in root.iter("item"):
+            f = {}
+            for child in item:
+                f.setdefault(child.tag.split("}")[-1].lower(), (child.text or "").strip())
+            link = f.get("link") or f.get("guid") or ""
+            if not link.startswith("https://") or link in seen:
+                continue
+            seen.add(link)
+            company, _, title = (html.unescape(f.get("title", ""))).partition(": ")
+            if not title:
+                company, title = "", company
+            desc = plain_text(f.get("description"), 5000)
+            cat_text = f.get("category", "")
+            out.append({
+                "id": "wwr-" + re.sub(r"\W+", "-", link.rsplit("/", 1)[-1])[:80],
+                "title": title.strip(),
+                "company": company.strip(),
+                "location": f.get("region", ""),
+                "type": f.get("type", ""),
+                "level": "",
+                "category": categorize(title, cat_text),
+                "async": is_async(title, desc),
+                "salaryMin": None, "salaryMax": None, "currency": None,
+                "published": parse_date(f.get("pubdate")),
+                "url": link,
+                "source": "We Work Remotely",
+                "sourceUrl": "https://weworkremotely.com",
+                "excerpt": plain_text(desc),
+                "realEstate": is_real_estate(title, cat_text),
+            })
+        time.sleep(1)
+    return out
+
+
+SERBIA_OFFSETS = {"+1", "+2", "1", "2", "+01:00", "+02:00"}
+
+
+def himalayas_jobs(now=None):
+    now = now or datetime.now(timezone.utc)
+    out, seen = [], set()
+    for page in range(1, HIMALAYAS_MAX_PAGES + 1):
+        try:
+            data = fetch_json(HIMALAYAS_URL.format(page=page))
+        except Exception as exc:
+            print(f"Himalayas request failed on page {page} ({exc})")
+            break
+        jobs = data.get("jobs") or []
+        if not jobs:
+            break
+        for j in jobs:
+            guid = str(j.get("guid") or j.get("applicationLink") or "")
+            link = j.get("applicationLink") or ""
+            if not guid or guid in seen or not link.startswith("https://"):
+                continue
+            seen.add(guid)
+            expiry = parse_date(j.get("expiryDate"))
+            if expiry and expiry < now:
+                continue
+            places = [str(p).strip() for p in (j.get("locationRestrictions") or []) if str(p).strip()]
+            if places and not any(p.lower() in ("serbia", "rs") for p in places):
+                continue   # the API's country filter should already guarantee this
+            zones = [str(z).replace("UTC", "").strip() for z in (j.get("timezoneRestrictions") or [])]
+            if zones and not any(z in SERBIA_OFFSETS for z in zones):
+                continue   # must work hours that don't include Serbia's time zone
+            title, desc = j.get("title", ""), plain_text(j.get("description") or j.get("excerpt"), 5000)
+            cats = as_text(j.get("categories")) + " " + as_text(j.get("parentCategories"))
+            period = (j.get("salaryPeriod") or "annual").lower()
+            yearly = {"annual": 1, "monthly": 12, "weekly": 52, "fortnightly": 26, "hourly": 2080}.get(period, 1)
+            lo, hi = money(j.get("minSalary")), money(j.get("maxSalary"))
+            out.append({
+                "id": "himalayas-" + re.sub(r"\W+", "-", guid)[-80:],
+                "title": html.unescape(title),
+                "company": html.unescape(j.get("companyName") or ""),
+                "location": ", ".join(places) if places else "Worldwide",
+                "presetEligible": "serbia" if places else "anywhere",
+                "type": j.get("employmentType") or "",
+                "level": as_text(j.get("seniority")),
+                "category": categorize(title, cats),
+                "async": is_async(title, desc),
+                "salaryMin": lo * yearly if lo else None,
+                "salaryMax": hi * yearly if hi else None,
+                "currency": j.get("currency") if lo else None,
+                "published": parse_date(j.get("pubDate")),
+                "url": link,
+                "source": "Himalayas",
+                "sourceUrl": guid if guid.startswith("https://himalayas.app") else "https://himalayas.app",
+                "excerpt": plain_text(j.get("excerpt") or desc),
+                "realEstate": is_real_estate(title, cats),
+            })
+        time.sleep(2)
     return out
 
 
@@ -494,6 +626,7 @@ def my_jobs(today=None, text=None, prefix="mine"):
             "excerpt": plain_text(row.get("note", ""), 300),
             "eligible": eligible,
             "featured": row.get("featured", "").lower() in {"yes", "da", "y", "x", "true"},
+            "_hasExpiry": bool(expires),
             "hybrid": row.get("hybrid", "").lower() in {"yes", "da", "y", "x", "true"} or None,
             "serbian": bool(SERBIAN_LANG.search(title + " " + row.get("note", ""))),
             "realEstate": is_real_estate(title, row.get("company", ""), row.get("note", "")) or None,
@@ -506,11 +639,24 @@ REPORT = {}
 SKIPPED_COUNTRY_TITLES = []   # jobs left out because the title names one country (see the report)
 
 
-def read_companies():
+def read_companies(include_discovered=True):
+    out, seen = [], set()
+    files = [(COMPANIES_FILE, set())]
+    if include_discovered:
+        files.append((DISCOVERED_FILE, {"nova"}))
+    for path, extra in files:
+        for item in _read_company_file(path, extra):
+            if (item[0], item[1].lower()) not in seen:
+                seen.add((item[0], item[1].lower()))
+                out.append(item)
+    return out
+
+
+def _read_company_file(path, extra_marks):
     out = []
-    if not COMPANIES_FILE.exists():
+    if not path.exists():
         return out
-    for line in COMPANIES_FILE.read_text(encoding="utf-8").splitlines():
+    for line in path.read_text(encoding="utf-8").splitlines():
         line = line.strip()
         if not line or line.startswith("#"):
             continue
@@ -519,7 +665,8 @@ def read_companies():
             continue
         system, board = parts[0].lower(), parts[1]
         name = parts[2].strip() if len(parts) > 2 else board
-        marks = {m.lower() for m in re.findall(r"\[([^\]]+)\]", name)}
+        name = name.split("  #")[0].strip()   # discovered_boards.txt keeps notes after "  #"
+        marks = {m.lower() for m in re.findall(r"\[([^\]]+)\]", name)} | extra_marks
         name = re.sub(r"\s*\[[^\]]+\]\s*", " ", name).strip() or board
         if system in {"greenhouse", "greenhouse-eu", "ashby", "lever", "workable", "breezy", "recruitee"}:
             out.append((system, board, name, marks))
@@ -703,10 +850,35 @@ def fetch_company(system, board, name):
 
 
 def company_jobs():
-    out = []
-    for system, board, name, marks in read_companies():
+    from concurrent.futures import ThreadPoolExecutor
+    boards = read_companies()
+
+    def fetch_one(item):
+        system, board, name, _ = item
         try:
-            jobs = fetch_company(system, board, name)
+            return fetch_company(system, board, name), None
+        except Exception as exc:
+            return None, exc
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        results = list(pool.map(fetch_one, boards))
+    out = []
+    found = {"company": "(found automatically)", "boards": 0, "fetched": 0, "errors": 0}
+    for (system, board, name, marks), (jobs, error) in zip(boards, results):
+        if "nova" in marks:   # one summary line for these instead of one per company
+            found["boards"] += 1
+            if error:
+                found["errors"] += 1
+                continue
+            found["fetched"] += len(jobs)
+            for j in jobs:
+                j["discovered"] = True
+                j["fromCompany"] = None
+            out.extend(jobs)
+            continue
+        try:
+            if error:
+                raise error
             REPORT[f"{system}/{board}"] = {"company": name, "fetched": len(jobs)}
             for j in jobs:
                 if "nekretnine" in marks:
@@ -722,15 +894,19 @@ def company_jobs():
         except Exception as exc:
             REPORT[f"{system}/{board}"] = {"company": name, "error": str(exc)[:200]}
             print(f"{name} ({system}/{board}) could not be read: {exc}")
-        time.sleep(1)
+    if found["boards"]:
+        REPORT["discovered"] = found
     return out
 
 
 # ---------------------------------------------------------------- main
+DISCOVERED_SHOWN = [0]
+
+
 def build(jobs, now=None, featured=()):
     now = now or datetime.now(timezone.utc)
     cutoff = now - timedelta(days=MAX_AGE_DAYS)
-    seen = {(j["title"].lower().strip(), j["company"].lower().strip()) for j in featured}
+    seen = {dedupe_key(j) for j in featured}
     kept, per_company = [], {}
     for job in jobs:
         src = job.pop("fromCompany", None)
@@ -749,7 +925,8 @@ def build(jobs, now=None, featured=()):
             if stats is not None:
                 stats["skipped_office"] = stats.get("skipped_office", 0) + 1
             continue
-        elig = "serbia" if job.get("hybrid") else eligibility(job["location"])
+        preset = job.pop("presetEligible", None)
+        elig = "serbia" if job.get("hybrid") else preset or eligibility(job["location"])
         plain_remote = job.pop("plainRemote", None)
         if elig in (None, "unclear"):
             # The title can say it: "... - 100% Remote - Europe", "(USA/EMEA - Remote)"
@@ -778,18 +955,23 @@ def build(jobs, now=None, featured=()):
             if stats is not None:
                 stats["skipped_location"] = stats.get("skipped_location", 0) + 1
             continue
+        discovered = job.pop("discovered", False)
+        if discovered and (not job["published"] or job["published"] < cutoff):
+            continue   # automatically found companies: only jobs with a recent posting date
         if job["published"] and job["published"] < cutoff:
             if src:
                 job["published"] = None   # company pages list open roles; just don't show an old date
             else:
                 continue
-        key = (job["title"].lower().strip(), job["company"].lower().strip())
+        key = dedupe_key(job)
         if key in seen:
             continue
         per_company[job["company"]] = per_company.get(job["company"], 0) + 1
-        if per_company[job["company"]] > MAX_PER_COMPANY:
+        if per_company[job["company"]] > (MAX_PER_DISCOVERED if discovered else MAX_PER_COMPANY):
             continue
         seen.add(key)
+        if discovered:
+            DISCOVERED_SHOWN[0] += 1
         job["eligible"] = elig
         if job.pop("realEstate", False) or is_real_estate(job["title"]):
             job["realEstate"] = True
@@ -801,6 +983,24 @@ def build(jobs, now=None, featured=()):
     kept.sort(key=lambda j: j["published"] or "", reverse=True)
     kept = top + kept
     return {"updated": now.isoformat(), "count": len(kept), "jobs": kept}
+
+
+COMPANY_SUFFIX = re.compile(r"\b(inc|ltd|llc|gmbh|corp|corporation|co|limited|plc|ag|sa|bv|doo|group|technologies|technology)\b")
+
+
+def norm_company(c):
+    c = " ".join(re.sub(r"[^a-z0-9]+", " ", html.unescape(c or "").lower()).split())
+    return " ".join(COMPANY_SUFFIX.sub(" ", c).split()) or c
+
+
+def dedupe_key(j):
+    """Same job from several sources: same title and company, ignoring punctuation, "Remote" and company suffixes."""
+    t = re.sub(r"\b(remote|100 remote|fully remote|full time|contract)\b", " ", norm_title(j["title"]))
+    return " ".join(t.split()), norm_company(j["company"])
+
+
+def norm_title(t):
+    return re.sub(r"[^a-z0-9]+", " ", html.unescape(t or "").lower()).strip()
 
 
 def main():
@@ -829,11 +1029,42 @@ def main():
     for j in mine:
         if not j.get("published"):
             j["published"] = first_seen.get((j["title"].lower(), j["company"].lower()), today_iso)
+    # A pick with no Expires date leaves the site 30 days after it first appeared
+    cutoff = datetime.now(timezone.utc) - timedelta(days=PICK_MAX_DAYS)
+    kept_mine = []
+    for j in mine:
+        has_expiry = j.pop("_hasExpiry", False)
+        if not has_expiry and parse_date(j["published"]) and parse_date(j["published"]) < cutoff:
+            print(f"Pick expired after {PICK_MAX_DAYS} days: {j['title']} ({j['company']})")
+            continue
+        kept_mine.append(j)
+    mine = kept_mine
     jobicy, remoteok, remotive, companies = jobicy_jobs(), remoteok_jobs(), remotive_jobs_limited(), company_jobs()
+    wwr, himalayas = wwr_jobs(), himalayas_jobs()
+    REPORT["weworkremotely"] = {"fetched": len(wwr)}
+    REPORT["himalayas"] = {"fetched": len(himalayas)}
     REPORT["jobicy"] = {"fetched": len(jobicy)}
     REPORT["remoteok"] = {"fetched": len(remoteok)}
     REPORT["remotive"] = {"fetched": len(remotive), "mode": REMOTIVE_MODE[0]}
-    jobs = jobicy + remoteok + remotive + companies
+    # When we read a company's own job board, a job-board listing from that company that is not on
+    # its board any more is closed. Company boards list only open jobs.
+    open_titles = {}
+    for j in companies:
+        open_titles.setdefault(j["company"].lower(), set()).add(norm_title(j["title"]))
+    closed = []
+    def still_open(j):
+        titles = open_titles.get(j["company"].lower())
+        t = norm_title(j["title"])
+        if titles is None or t in titles or any(t in o or o in t for o in titles if len(o) > 10):
+            return True
+        closed.append(f'{j["title"]} ({j["company"]}, {j["source"]})')
+        return False
+    jobicy, remoteok, remotive, wwr, himalayas = ([j for j in src if still_open(j)]
+                                                  for src in (jobicy, remoteok, remotive, wwr, himalayas))
+    REPORT["closed_at_company"] = {"count": len(closed), "jobs": closed[:100]}
+    REPORT["jobicy_too_old"] = {"count": len(REPORT_OLD_JOBICY), "jobs": REPORT_OLD_JOBICY[:100]}
+    # Company boards first: when the same job is on several sites, the direct company link wins
+    jobs = companies + wwr + himalayas + remotive + remoteok + jobicy
     if not jobs:
         # Both sources failed: keep yesterday's file rather than publish an empty board
         print("No jobs fetched; keeping existing jobs.json")
@@ -849,12 +1080,14 @@ def main():
         if locs:
             v["top_locations"] = dict(sorted(locs.items(), key=lambda x: -x[1])[:15])
         v["shown"] = shown.get(v.get("company") or {"jobicy": "Jobicy", "remoteok": "Remote OK",
-                                                    "remotive": "Remotive"}.get(k, k), 0)
+                                                    "remotive": "Remotive", "weworkremotely": "We Work Remotely",
+                                                    "himalayas": "Himalayas"}.get(k, k), 0)
     real_estate = sum(1 for j in result["jobs"] if j.get("realEstate"))
     REPORT_FILE.write_text(json.dumps({"updated": result["updated"], "shown_total": result["count"],
                                        "shown_real_estate_construction": real_estate,
                                        "shown_engineering": sum(1 for j in result["jobs"] if j["category"] == "engineering"),
                                        "shown_hybrid_serbia": sum(1 for j in result["jobs"] if j.get("hybrid")),
+                                       "shown_from_found_companies": DISCOVERED_SHOWN[0],
                                        "skipped_country_in_title": SKIPPED_COUNTRY_TITLES,
                                        "sources": REPORT},
                                       ensure_ascii=False, indent=1), encoding="utf-8")
