@@ -80,6 +80,8 @@ h3{font-size:1.08rem;font-weight:700;line-height:1.3}
 .job .ex{color:var(--muted);font-size:.85rem;margin:6px 0 0;overflow-wrap:anywhere}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .tag{font-size:.75rem;padding:2px 8px;border-radius:6px;background:var(--paper);color:var(--muted);border:1px solid var(--line)}
+.tag.new{background:var(--danube);color:var(--surface);border-color:transparent;font-weight:700}
+.toggle.strong{border:1.5px solid var(--danube);border-radius:999px;padding:5px 12px;color:var(--danube);font-weight:600}
 .tag.ok{background:var(--danube-soft);color:var(--danube);border-color:transparent;font-weight:600}
 .side{text-align:right;display:grid;gap:6px;justify-items:end}
 .sal{font-weight:600;font-variant-numeric:tabular-nums;font-size:.9rem;white-space:nowrap}
@@ -176,6 +178,7 @@ footer p{margin:0 0 6px;max-width:75ch}
       </select>
       <select id="sort" aria-label="Sort">
         <option value="new" data-i18n="sortNew"></option>
+        <option value="best" data-i18n="sortBest"></option>
         <option value="pay" data-i18n="sortPay"></option>
       </select>
     </div>
@@ -184,7 +187,7 @@ footer p{margin:0 0 6px;max-width:75ch}
       <label class="toggle"><input type="checkbox" id="serbian-only"> <span data-i18n="serbianOnly"></span></label>
       <label class="toggle"><input type="checkbox" id="nontech-only"> <span data-i18n="nontechOnly"></span></label>
       <label class="toggle" id="re-toggle" hidden><input type="checkbox" id="re-only"> <span data-i18n="reOnly"></span></label>
-      <label class="toggle"><input type="checkbox" id="async-only"> <span data-i18n="asyncOnly"></span></label>
+      <label class="toggle strong"><input type="checkbox" id="async-only"> <span data-i18n="asyncOnly"></span></label>
     </div>
     <div class="count" aria-live="polite"><span id="count"></span><span id="updated"></span></div>
     <div class="jobs" id="jobs"></div>
@@ -272,12 +275,12 @@ const T = {
  sr:{navJobs:"Poslovi",navArticles:"Saveti",navCoaching:"Podrška",navAbout:"O meni",
   heroTitle:"Poslovi koje možete raditi iz Srbije",
   heroLede:"Remote i asinhroni poslovi iz međunarodnih kompanija, filtrirani tako da vidite samo one koji primaju kandidate iz Srbije. Pretraga je besplatna, zauvek.",
-  fact1:"<b>Besplatno</b> za sve kandidate",fact2:"<b>Svakodnevno</b> ažuriranje",fact3:"Prijava na <b>originalnom</b> oglasu",
+  fact1:"<b>Besplatno</b> za sve kandidate",fact2:"Novi poslovi <b>4 puta dnevno</b>",fact3:"Prijava na <b>originalnom</b> oglasu",
   searchPh:"Pretraži naziv posla ili kompaniju",geoAll:"Svi poslovi za Srbiju",geoAnywhere:"Ceo svet",geoEurope:"Evropa / EMEA",
-  ageAny:"Objavljeno bilo kada",age24:"Poslednja 24 sata",age72:"Poslednja 3 dana",age168:"Poslednjih 7 dana",age720:"Poslednjih 30 dana",sortNew:"Najnovije",sortPay:"Najviša plata",all:"Sve",other:"Ostalo",asyncOnly:"Samo asinhroni poslovi",nontechOnly:"Bez programiranja",serbianOnly:"Na srpskom jeziku",reOnly:"Nekretnine, arhitektura i građevina",srTag:"Na srpskom",hybridTag:"Hibridno, kancelarija u Srbiji",
+  ageAny:"Objavljeno bilo kada",age24:"Poslednja 24 sata",age72:"Poslednja 3 dana",age168:"Poslednjih 7 dana",age720:"Poslednjih 30 dana",sortNew:"Najnovije",sortBest:"Najbolji izbor",newTag:"Novo",sortPay:"Najviša plata",all:"Sve",other:"Ostalo",asyncOnly:"Samo asinhroni poslovi",nontechOnly:"Bez programiranja",serbianOnly:"Na srpskom jeziku",reOnly:"Nekretnine, arhitektura i građevina",srTag:"Na srpskom",hybridTag:"Hibridno, kancelarija u Srbiji",
   count:n=>`${n} oglasa`,updated:d=>`Ažurirano ${d}`,more:"Prikaži još",
   empty:"Nema oglasa za ove filtere. Probajte drugu kategoriju ili lokaciju.",
-  loading:"Učitavanje oglasa…",noData:"Oglasi će se pojaviti posle prvog dnevnog ažuriranja.",
+  loading:"Učitavanje oglasa…",noData:"Oglasi će se pojaviti posle prvog ažuriranja.",
   okAnywhere:"Ceo svet",okEurope:"Evropa – proverite uslove",okSerbia:"Otvoreno za Srbiju",async:"Asinhrono",via:"Izvor",apply:"Prijavi se",
   hours:h=>h<1?"pre manje od sat vremena":h===1?"pre 1 sat":h%10>=2&&h%10<=4&&(h<12||h>14)?`pre ${h} sata`:h%10===1&&h!==11?`pre ${h} sat`:`pre ${h} sati`,days:d=>d<=0?"danas":d===1?"pre 1 dan":`pre ${d} dana`,noSal:"Plata nije navedena",perYear:"/god.",
   aboutTitle:"Kako platforma radi",aboutText:"Oglase prikupljamo iz javnih feedova koji dozvoljavaju ponovno objavljivanje, uz navođenje izvora. Ne objavljujemo tuđe oglase kao svoje. Na posao se uvek prijavljujete direktno na originalnom oglasu.",
@@ -305,12 +308,12 @@ const T = {
  en:{navJobs:"Jobs",navArticles:"Guides",navCoaching:"Support",navAbout:"About",
   heroTitle:"Jobs you can do from Serbia",
   heroLede:"Remote, asynchronous roles at international companies, filtered so you only see the ones that accept candidates in Serbia. Searching is free, always.",
-  fact1:"<b>Free</b> for every candidate",fact2:"Updated <b>daily</b>",fact3:"Apply on the <b>original</b> listing",
+  fact1:"<b>Free</b> for every candidate",fact2:"New jobs <b>4 times a day</b>",fact3:"Apply on the <b>original</b> listing",
   searchPh:"Search job title or company",geoAll:"All jobs for Serbia",geoAnywhere:"Work from anywhere",geoEurope:"Europe / EMEA",
-  ageAny:"Posted any time",age24:"Last 24 hours",age72:"Last 3 days",age168:"Last 7 days",age720:"Last 30 days",sortNew:"Newest",sortPay:"Highest pay",all:"All",other:"Other",asyncOnly:"Async jobs only",nontechOnly:"Non-tech jobs only",serbianOnly:"Serbian-language jobs",reOnly:"Real estate, architecture & construction",srTag:"Serbian-language",hybridTag:"Hybrid, office in Serbia",
+  ageAny:"Posted any time",age24:"Last 24 hours",age72:"Last 3 days",age168:"Last 7 days",age720:"Last 30 days",sortNew:"Newest",sortBest:"Best matches",newTag:"New",sortPay:"Highest pay",all:"All",other:"Other",asyncOnly:"Async jobs only",nontechOnly:"Non-tech jobs only",serbianOnly:"Serbian-language jobs",reOnly:"Real estate, architecture & construction",srTag:"Serbian-language",hybridTag:"Hybrid, office in Serbia",
   count:n=>`${n} ${n===1?"job":"jobs"}`,updated:d=>`Updated ${d}`,more:"Show more",
   empty:"No jobs match these filters. Try another category or location.",
-  loading:"Loading jobs…",noData:"Jobs will appear after the first daily update.",
+  loading:"Loading jobs…",noData:"Jobs will appear after the first update.",
   okAnywhere:"Work from anywhere",okEurope:"Europe – check requirements",okSerbia:"Open to Serbia",async:"Async",via:"Source",apply:"Apply",
   hours:h=>h<1?"less than an hour ago":h===1?"1 hour ago":`${h} hours ago`,days:d=>d<=0?"today":d===1?"1 day ago":`${d} days ago`,noSal:"Salary not listed",perYear:"/yr",
   aboutTitle:"How the platform works",aboutText:"Listings come from public feeds that allow republishing with credit to the source. We never present anyone else's listing as our own. You always apply directly on the original posting.",
@@ -457,6 +460,12 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const loc = () => lang === "sr" ? "sr-Latn-RS" : "en-US";
 const fmt = n => new Intl.NumberFormat(loc()).format(n);
 const daysAgo = iso => iso ? Math.floor((Date.now() - new Date(iso)) / 864e5) : null;
+// "Best matches": open to Serbia, async, salary shown and fresh jobs rank higher
+const matchScore = j => {
+  const h = hoursAgo(j.published);
+  return ({serbia: 3, anywhere: 2.5, europe: 1.5}[j.eligible] || 0) + (j.async ? 2 : 0) +
+    (j.salaryMin || j.salaryText ? 1.5 : 0) + (h === null ? 0 : h < 24 ? 3 : h < 72 ? 2 : h < 168 ? 1 : 0);
+};
 const hoursAgo = iso => iso ? Math.max(0, Math.floor((Date.now() - new Date(iso)) / 36e5)) : null;
 // Dates with no time of day (00:00 UTC) can't be shown in hours
 const hasTime = iso => !!iso && !/T00:00:00(\.0+)?(Z|\+00:00)$/.test(iso);
@@ -497,6 +506,7 @@ function renderJobs() {
     (!reOnly || j.realEstate) &&
     (!maxAge || (j.published && hoursAgo(j.published) < maxAge)) &&
     (!q || (j.title + " " + j.company).toLowerCase().includes(q)));
+  if (sort === "best") list = [...list].sort((a, b) => matchScore(b) - matchScore(a) || (b.published || "").localeCompare(a.published || ""));
   if (sort === "pay") list = [...list].sort((a, b) => (b.salaryMax || b.salaryMin || 0) - (a.salaryMax || a.salaryMin || 0));
   $("count").textContent = L.count(list.length);
   if (!list.length) { $("jobs").innerHTML = `<div class="empty">${esc(L.empty)}</div>`; $("more").hidden = true; return; }
@@ -515,6 +525,7 @@ function renderJobs() {
         ${j.featured ? `<span class="tag pick">${esc(L.pick)}</span>` : ""}
         ${j.serbian ? `<span class="tag sr">${esc(L.srTag)}</span>` : ""}
         <span class="tag ok">✓ ${esc(j.eligible === "anywhere" ? L.okAnywhere : j.eligible === "serbia" ? L.okSerbia : L.okEurope)}</span>
+        ${h !== null && h < 48 ? `<span class="tag new">${esc(L.newTag)}</span>` : ""}
         ${j.hybrid ? `<span class="tag">${esc(L.hybridTag)}</span>` : ""}
         ${j.async ? `<span class="tag ok">${esc(L.async)}</span>` : ""}
         <span class="tag">${esc(c[lang])}</span>
