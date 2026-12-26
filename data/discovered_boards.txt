@@ -122,3 +122,21 @@ breezy         euler                          EULER  # 8 jobs, 2026-12-26
 breezy         insightful                     Insightful  # 1 jobs, 2026-12-26
 breezy         jibble-group                   Jibble  # 3 jobs, 2026-12-26
 breezy         laulau                         LAULAU  # 13 jobs, 2026-12-26
+breezy         park-west-gallery              Park West Gallery  # 2 jobs, 2026-12-26
+breezy         pathways                       Reliant  # 3 jobs, 2026-12-26
+breezy         prime-coalition                Prime Coalition  # 1 jobs, 2026-12-26
+breezy         proper-expression              ProperExpression  # 2 jobs, 2026-12-26
+breezy         reliant-intl                   Reliant Mission  # 2 jobs, 2026-12-26
+breezy         scarpel-telecom                Scarpel Telecom  # 1 jobs, 2026-12-26
+breezy         showami                        Showami  # 1 jobs, 2026-12-26
+breezy         sponsorunited                  SponsorUnited  # 1 jobs, 2026-12-26
+breezy         startupblink                   StartupBlink  # 1 jobs, 2026-12-26
+breezy         superdispatch                  Super Dispatch  # 1 jobs, 2026-12-26
+breezy         transparent-hiring             Transparent Hiring  # 1 jobs, 2026-12-26
+breezy         veta-virtual-inc               Veta Virtual  # 3 jobs, 2026-12-26
+breezy         world-renew                    World Renew  # 1 jobs, 2026-12-26
+greenhouse     84674th44metrea9999            Metrea  # 1 jobs, 2026-12-26
+greenhouse     a3c41b8b71eff8c4               Ivanti  # 1 jobs, 2026-12-26
+greenhouse     alemnafora                     Naphora Games Group  # 1 jobs, 2026-12-26
+greenhouse     amplemarket                    Amplemarket  # 1 jobs, 2026-12-26
+greenhouse     lyft                           Lyft  # 1 jobs, 2026-12-26
