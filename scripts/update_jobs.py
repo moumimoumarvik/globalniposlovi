@@ -153,6 +153,9 @@ def eligibility(location):
         return "unclear"
     if WORLDWIDE_BUT.search(loc):
         return None   # "Worldwide USA", "Global - APAC": a region, not the whole world
+    m = re.search(r"anywhere (in|within|across) (?!the world)([^/;|()]+)", loc)
+    if m and not re.search(r"\b(world|globe)\b", m.group(2)):
+        return eligibility(m.group(2))   # "Anywhere in Belgium" means Belgium, not the world
     if any(w in loc for w in ANYWHERE_WORDS):
         return "anywhere"
     if any(w in loc for w in ("serbia", "srbija", "belgrade", "beograd", "novi sad")):
@@ -386,7 +389,7 @@ def wwr_jobs():
                 "id": "wwr-" + re.sub(r"\W+", "-", link.rsplit("/", 1)[-1])[:80],
                 "title": title.strip(),
                 "company": company.strip(),
-                "location": f.get("region", ""),
+                "location": wwr_location(f.get("region", ""), title, plain_text(f.get("description"), 40000)),
                 "type": f.get("type", ""),
                 "level": "",
                 "category": categorize(title, cat_text),
@@ -401,6 +404,27 @@ def wwr_jobs():
             })
         time.sleep(1)
     return out
+
+
+# WWR tags many US-only jobs from large companies as "Anywhere in the World", so for those we read the
+# description: US/Canada signs mean not open to Serbia, a clear worldwide statement means anywhere,
+# and anything else counts as unclear (not shown).
+WWR_US = re.compile(r"\b(united states|u\.s\.|usa\b|us[- ]based|based in the us|within the us|in the us\b|us citizen|"
+                    r"us time ?zones?|u\.s\. time|401\s?\(?k\)?|eastern time|pacific time|central time|\b[ep]st\b|\bcst\b|"
+                    r"\bet\b hours|midwest|northeast|southeast|green card|authori[sz]ed to work in the (us|united states|u\.s\.)|"
+                    r"canada|canadian|\bontario\b|california|new york|texas|florida|bay area|"
+                    r"us (salary|pay|base pay|compensation)|(salary|pay) range for (this role|the us))", re.I)
+WWR_WORLD = re.compile(r"(anywhere in the world|from anywhere|work from anywhere|worldwide|globally distributed|"
+                       r"any country|any location|all countries|location[- ]independent|regardless of (your )?location)", re.I)
+
+
+def wwr_location(region, title, desc):
+    if "anywhere" not in (region or "").lower():
+        return region
+    text = f"{title} {desc}"
+    if WWR_US.search(text) and not re.search(r"anywhere in the world|work from anywhere|regardless of (your )?location", desc, re.I):
+        return "USA (from the description)"
+    return "Worldwide" if WWR_WORLD.search(desc) else "Remote (unclear)"
 
 
 SERBIA_OFFSETS = {"+1", "+2", "1", "2", "+01:00", "+02:00"}
