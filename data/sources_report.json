@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-26T00:18:17.785519+00:00",
- "shown_total": 1961,
+ "updated": "2026-12-26T00:21:56.652037+00:00",
+ "shown_total": 1108,
  "shown_real_estate_construction": 34,
  "shown_engineering": 15,
  "shown_hybrid_serbia": 24,
- "shown_from_found_companies": 304,
+ "shown_from_found_companies": 285,
  "skipped_country_in_title": [
   "Channel Partner Sales Executive, Japan (Canonical)",
   "Devices & IOT Field Engineering Manager (Americas) (Canonical)",
@@ -647,6 +647,7 @@
   "Senior Software Engineer with Accounting Experience (Brazil) (Sezzle)",
   "Communications Director, North America (Celonis)",
   "Principal AI Security Specialist, BeNeLux & Nordics (Zscaler)",
+  "New Business Account Executive - DACH (GitLab)",
   "Solution Architect - US (Stardog)",
   "Trust & Safety Legal Operations Specialist - US Remote (Hugging Face)",
   "Head of CX Sales, APAC (Zoom)",
@@ -1921,16 +1922,16 @@
    "shown": 0
   },
   "weworkremotely": {
-   "fetched": 1678,
-   "shown": 885
+   "fetched": 1679,
+   "shown": 48
   },
   "himalayas": {
    "fetched": 300,
-   "shown": 276
+   "shown": 277
   },
   "jobicy": {
    "fetched": 998,
-   "shown": 23
+   "shown": 24
   },
   "remoteok": {
    "fetched": 100,
@@ -1939,7 +1940,7 @@
   "remotive": {
    "fetched": 12,
    "mode": "reused saved jobs (fetches only at the 04:17 and 16:17 UTC runs)",
-   "shown": 6
+   "shown": 7
   },
   "closed_at_company": {
    "count": 18,
