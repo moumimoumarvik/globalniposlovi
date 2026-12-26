@@ -414,7 +414,9 @@ WWR_US = re.compile(r"\b(united states|u\.s\.|usa\b|us[- ]based|based in the us|
                     r"\bet\b hours|midwest|northeast|southeast|green card|authori[sz]ed to work in the (us|united states|u\.s\.)|"
                     r"canada|canadian|\bontario\b|california|new york|texas|florida|bay area|"
                     r"us (salary|pay|base pay|compensation)|(salary|pay) range for (this role|the us))", re.I)
-WWR_WORLD = re.compile(r"(anywhere in the world|from anywhere|work from anywhere|worldwide|globally distributed|"
+# Only statements about where the person can work count ("customers worldwide" does not)
+WWR_WORLD = re.compile(r"(anywhere in the world|from anywhere|work from anywhere|(hire|hiring|work|remote|candidates|"
+                       r"open to applicants?) (from )?(world ?wide|globally|anywhere)|world ?wide remote|remote world ?wide|"
                        r"any country|any location|all countries|location[- ]independent|regardless of (your )?location)", re.I)
 
 
