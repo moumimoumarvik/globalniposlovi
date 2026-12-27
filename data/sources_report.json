@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T20:10:34.887413+00:00",
+ "updated": "2026-12-27T01:32:02.021305+00:00",
  "shown_total": 1153,
  "shown_real_estate_construction": 35,
  "shown_engineering": 14,
@@ -744,6 +744,7 @@
   "Employee Relations Advisor, EU (Monzo)",
   "Complaints Specialist, UK (Lemonade)",
   "Risk Operations Analyst, Americas (Nivoda)",
+  "Regional Partner Manager – Reseller, AMER (LastPass)",
   "Strategic Pursuits Account Executive, DACH (GitLab)",
   "Major Account Executive | Remote | Netherlands (Grafana Labs)",
   "New Business Account Executive (Benelux) (Twilio)",
@@ -760,9 +761,9 @@
   "Account Executive, Commercial - Mexico (Samsara)",
   "Senior Account Executive, APAC (Paddle)",
   "Affiliate Marketing Manager (LATAM) (Acceleration Partners)",
-  "Enterprise Account Executive, DACH (Qualtrics)",
   "Operations & Strategy Manager (Mexico) (Dandy)",
   "Transaction Manager, Canada (Anthropic)",
+  "Regional Partner Manager – Reseller, AMER (LastPass)",
   "Strategic Pursuits Account Executive, DACH (GitLab)",
   "Major Account Executive | Remote | Netherlands (Grafana Labs)",
   "New Business Account Executive (Benelux) (Twilio)",
@@ -783,7 +784,6 @@
   "Senior Manager App Dev, APAC (Reddit)",
   "Large Enterprise Sales Director, France (Semperis)",
   "Enterprise Sales Director, Germany (Semperis)",
-  "Enterprise Account Executive, US (Workera AI)",
   "AI Agent Engineer - US Remote (TRM Labs)",
   "Staff Backend Engineer - Infrastructure Access - US (Teleport)",
   "Senior Full Stack Engineer - Nest.JS/Vue.JS (Remote Brazil) (Loadsmart)",
@@ -1973,12 +1973,12 @@
   "discovered": {
    "company": "(found automatically)",
    "boards": 157,
-   "fetched": 12371,
+   "fetched": 12372,
    "errors": 0,
    "shown": 0
   },
   "weworkremotely": {
-   "fetched": 1650,
+   "fetched": 1649,
    "shown": 31
   },
   "himalayas": {
@@ -1986,16 +1986,16 @@
    "shown": 270
   },
   "jobicy": {
-   "fetched": 1080,
-   "shown": 27
+   "fetched": 1113,
+   "shown": 26
   },
   "remoteok": {
    "fetched": 100,
-   "shown": 7
+   "shown": 8
   },
   "remotive": {
    "fetched": 11,
-   "mode": "fetched",
+   "mode": "reused saved jobs (fetches only at the 04:17 and 16:17 UTC runs)",
    "shown": 7
   },
   "closed_at_company": {
@@ -2045,7 +2045,7 @@
    "shown": 0
   },
   "jobicy_too_old": {
-   "count": 153,
+   "count": 143,
    "jobs": [
     "Executive Assistant (Maven Clinic)",
     "Business Development Manager (Baden-Württemberg) (Ajax Systems)",
@@ -2077,7 +2077,6 @@
     "Technical Support Specialist , US East Coast (Nash)",
     "Database Support Engineer (Japanese Speaking) (Supabase)",
     "Technical Account Manager (ClickUp)",
-    "Enterprise Solutions Consultant, ANZ (Nash)",
     "Senior Security Engineer - Corporate Security (Ashby)",
     "Staff Security Engineer - SecOps & Threats (6sense)",
     "Senior Product Security Engineer (AlphaSense)",
@@ -2146,7 +2145,8 @@
     "Talent Management Specialist (Orion Innovation)",
     "HR Operations & Payroll Specialist (MXC) (AlertMedia)",
     "Global Financial Crime/Sanctions Legal Counsel (Binance)",
-    "Manager, Business Risk and AI Automation (Reddit)"
+    "Manager, Business Risk and AI Automation (Reddit)",
+    "Senior Contracts and Budget Associate/Assoc Contracts Manager (Precision Medicine Group)"
    ],
    "shown": 0
   }

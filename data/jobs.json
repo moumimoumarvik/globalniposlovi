@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T20:10:34.887413+00:00",
+ "updated": "2026-12-27T01:32:02.021305+00:00",
  "count": 1153,
  "jobs": [
   {
@@ -419,6 +419,26 @@
    "source": "Himalayas",
    "sourceUrl": "https://himalayas.app/companies/searadar/jobs/data-analyst",
    "excerpt": "Tasks: • Research customer data and develop specific business recommendations • Develop analytical tools for clients, such as dashboards, calculators, etc.",
+   "serbian": false,
+   "eligible": "anywhere"
+  },
+  {
+   "id": "remoteok-1139531",
+   "title": "Staff Machine Learning Scientist (R14406)",
+   "company": "Oportun",
+   "location": "Worldwide",
+   "type": "",
+   "level": "",
+   "category": "software",
+   "async": false,
+   "salaryMin": null,
+   "salaryMax": null,
+   "currency": null,
+   "published": "2026-12-26T00:00:21+00:00",
+   "url": "https://remoteOK.com/remote-jobs/remote-staff-machine-learning-scientist-r14406-oportun-1139531",
+   "source": "Remote OK",
+   "sourceUrl": "https://remoteok.com",
+   "excerpt": "Who We Are Oportun (Nasdaq: OPRT) is a mission-driven financial services company that puts its members' financial goals within reach. With intelligent borrowing, savings, and budgeting capabilities, Oportun empowers…",
    "serbian": false,
    "eligible": "anywhere"
   },
@@ -1601,26 +1621,6 @@
    "excerpt": "Du kennst DATEV aus dem Arbeitsalltag und erklärst gerne Dinge, bis sie wirklich sitzen?",
    "serbian": false,
    "eligible": "serbia"
-  },
-  {
-   "id": "jobicy-171352",
-   "title": "Account Executive - Outbound Partnership Integrations",
-   "company": "saas.group",
-   "location": "EMEA",
-   "type": "Contract",
-   "level": "Director",
-   "category": "sales",
-   "async": false,
-   "salaryMin": null,
-   "salaryMax": null,
-   "currency": null,
-   "published": "2026-12-25T02:11:20+00:00",
-   "url": "https://jobicy.com/jobs/171352-account-executive-outbound-partnership-integrations",
-   "source": "Jobicy",
-   "sourceUrl": "https://jobicy.com",
-   "excerpt": "This role is part of our Juicer team, one of our growing brands at saas.group. Juicer brings a brand's best social media content together in one place. More than 200,000 customers use Juicer's no-code social walls to…",
-   "serbian": false,
-   "eligible": "europe"
   },
   {
    "id": "himalayas-anies-g2i-inc-jobs-software-engineer-robotics-and-manufacturing-ai-task-creation",
