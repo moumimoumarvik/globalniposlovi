@@ -138,6 +138,10 @@ greenhouse     baublebar                      BaubleBar  # 1 jobs, 2026-12-28
 greenhouse     benjamin                       Benjamin  # 1 jobs, 2026-12-28
 greenhouse     bitmovin                       Bitmovin  # 2 jobs, 2026-12-28
 greenhouse     lyft                           Lyft  # 1 jobs, 2026-12-26
+greenhouse     microblink                     Microblink  # 1 jobs, 2026-12-28
+greenhouse     modenaallergyasthma            Modena Health  # 1 jobs, 2026-12-28
+greenhouse     nearai                         Near AI  # 1 jobs, 2026-12-28
+greenhouse     networkoptix                   Network Optix  # 1 jobs, 2026-12-28
 greenhouse     onebullex                      OneBullEx  # 1 jobs, 2026-12-26
 greenhouse     onestream                      OneStream  # 1 jobs, 2026-12-26
 greenhouse     operationscareers              Veo  # 1 jobs, 2026-12-26
@@ -149,20 +153,23 @@ greenhouse     pindropsecurity                pindropsecurity  # 1 jobs, 2026-12
 greenhouse     pippintitle                    Pippin Title  # 3 jobs, 2026-12-26
 greenhouse     platacard                      Plata Card  # 4 jobs, 2026-12-26
 greenhouse     plative                        Plative  # 2 jobs, 2026-12-26
-lever          actian                         Actian  # 1 jobs, 2026-12-26
-lever          alimentiv-2                    Alimentiv  # 1 jobs, 2026-12-26
-lever          aogarciaagency                 AO Globe Life  # 9 jobs, 2026-12-26
-lever          coinmarketcap                  CoinMarketCap  # 1 jobs, 2026-12-26
-lever          crosslaketech                  Crosslake  # 1 jobs, 2026-12-26
-lever          distro                         Distro  # 1 jobs, 2026-12-26
-lever          idt                            IDT  # 1 jobs, 2026-12-26
-lever          jobgether                      Jobgether  # 4 jobs, 2026-12-26
-lever          mangolanguage                  Mango Languages  # 1 jobs, 2026-12-26
-lever          massive-rocket                 Massive Rocket  # 2 jobs, 2026-12-26
-lever          provectus                      Provectus  # 4 jobs, 2026-12-26
-lever          superside                      Superside  # 1 jobs, 2026-12-26
-lever          sysdig                         Sysdig  # 2 jobs, 2026-12-26
-lever          toptal                         Toptal  # 1 jobs, 2026-12-26
+lever          actian                         Actian  # 1 jobs, 2026-12-28
+lever          aisle_and_abroad               Aisles & Abroad  # 1 jobs, 2026-12-28
+lever          alimentiv-2                    Alimentiv  # 1 jobs, 2026-12-28
+lever          aogarciaagency                 AO Globe Life  # 9 jobs, 2026-12-28
+lever          coinmarketcap                  CoinMarketCap  # 1 jobs, 2026-12-28
+lever          crosslaketech                  Crosslake  # 1 jobs, 2026-12-28
+lever          distro                         Distro  # 1 jobs, 2026-12-28
+lever          doola                          doola  # 1 jobs, 2026-12-28
+lever          idt                            IDT  # 1 jobs, 2026-12-28
+lever          jobgether                      Jobgether  # 4 jobs, 2026-12-28
+lever          lingarogroup                   Lingaro Group  # 1 jobs, 2026-12-28
+lever          mangolanguage                  Mango Languages  # 1 jobs, 2026-12-28
+lever          massive-rocket                 Massive Rocket  # 2 jobs, 2026-12-28
+lever          provectus                      Provectus  # 3 jobs, 2026-12-28
+lever          superside                      Superside  # 1 jobs, 2026-12-28
+lever          sysdig                         Sysdig  # 2 jobs, 2026-12-28
+lever          toptal                         Toptal  # 1 jobs, 2026-12-28
 recruitee      lvhglobal                      LVH Global Inc  # 3 jobs, 2026-12-27
 recruitee      mailerlite                     MailerLite  # 7 jobs, 2026-12-27
 recruitee      netconomy                      Netconomy GmbH  # 1 jobs, 2026-12-27
