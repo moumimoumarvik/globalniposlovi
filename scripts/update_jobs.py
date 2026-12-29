@@ -462,8 +462,11 @@ def himalayas_jobs(now=None):
             title, desc = j.get("title", ""), plain_text(j.get("description") or j.get("excerpt"), 5000)
             cats = as_text(j.get("categories")) + " " + as_text(j.get("parentCategories"))
             period = (j.get("salaryPeriod") or "annual").lower()
-            yearly = {"annual": 1, "monthly": 12, "weekly": 52, "fortnightly": 26, "hourly": 2080}.get(period, 1)
             lo, hi = money(j.get("minSalary")), money(j.get("maxSalary"))
+            # Hourly/monthly pay is shown as it is ("USD 40–60/h"), not turned into a misleading yearly figure
+            unit = {"hourly": "/h", "monthly": "/mes.", "weekly": "/ned.", "fortnightly": "/2 ned."}.get(period)
+            pay_text = (f"{j.get('currency') or ''} {lo:,.0f}{'–' + format(hi, ',.0f') if hi and hi != lo else ''}{unit}".strip()
+                        if lo and unit else "")
             out.append({
                 "id": "himalayas-" + re.sub(r"\W+", "-", guid)[-80:],
                 "title": html.unescape(title),
@@ -474,8 +477,9 @@ def himalayas_jobs(now=None):
                 "level": as_text(j.get("seniority")),
                 "category": categorize(title, cats),
                 "async": is_async(title, desc),
-                "salaryMin": lo * yearly if lo else None,
-                "salaryMax": hi * yearly if hi else None,
+                "salaryMin": lo if lo and not unit else None,
+                "salaryMax": hi if hi and not unit else None,
+                "salaryText": pay_text,
                 "currency": j.get("currency") if lo else None,
                 "published": parse_date(j.get("pubDate")),
                 "url": link,
