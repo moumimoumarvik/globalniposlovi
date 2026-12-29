@@ -1,0 +1,31 @@
+name: Weekly job email
+
+on:
+  schedule:
+    - cron: "13 5 * * 1"   # Mondays 05:13 UTC (06:13 in Belgrade in winter, 07:13 in summer)
+  workflow_dispatch:        # adds a "Run workflow" button
+
+permissions:
+  contents: read
+
+concurrency:
+  group: data-updates
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Create this week's email in Kit
+        env:
+          KIT_API_KEY: ${{ secrets.KIT_API_KEY }}
+          # draft = saved in Kit for you to check and send. Change to send once you trust it.
+          DIGEST_MODE: draft
+        run: python scripts/weekly_digest.py
