@@ -170,11 +170,12 @@ lever          provectus                      Provectus  # 3 jobs, 2026-12-28
 lever          superside                      Superside  # 1 jobs, 2026-12-28
 lever          sysdig                         Sysdig  # 2 jobs, 2026-12-28
 lever          toptal                         Toptal  # 1 jobs, 2026-12-28
-recruitee      lvhglobal                      LVH Global Inc  # 3 jobs, 2026-12-27
+recruitee      lvhglobal                      LVH Global Inc  # 3 jobs, 2026-12-29
 recruitee      mailerlite                     MailerLite  # 7 jobs, 2026-12-27
 recruitee      netconomy                      Netconomy GmbH  # 1 jobs, 2026-12-27
-workable       360dialog-gmbh                 360dialog GmbH  # 2 jobs, 2026-12-27
-workable       adfix                          Adfix  # 1 jobs, 2026-12-27
-workable       alex-staff-agency-careers      Alex Staff Agency  # 1 jobs, 2026-12-27
-workable       keywords-intl1                 Keywords Studios  # 1 jobs, 2026-12-27
+recruitee      novacard                       NOVACARD  # 1 jobs, 2026-12-29
+workable       360dialog-gmbh                 360dialog GmbH  # 2 jobs, 2026-12-29
+workable       adfix                          Adfix  # 1 jobs, 2026-12-29
+workable       alex-staff-agency-careers      Alex Staff Agency  # 1 jobs, 2026-12-29
+workable       keywords-intl1                 Keywords Studios  # 1 jobs, 2026-12-29
 workable       toloka-ai                      Mindrift  # 4 jobs, 2026-12-27
