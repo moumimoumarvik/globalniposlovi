@@ -6,98 +6,110 @@
 # https://github.com/elearningplugins/briansjobsearch-mcp  https://briansjobsearch.com
 # Licensed under CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/); changes: filtered to
 # six job-board systems and to boards that currently have jobs open to people in Serbia.
-ashby          GDI                            Global Development Incubator  # 3 jobs, 2026-12-27
-ashby          GR8-TECH                       GR8 TECH  # 12 jobs, 2026-12-27
+ashby          GDI                            Global Development Incubator  # 3 jobs, 2026-12-29
+ashby          GR8-TECH                       GR8 TECH  # 14 jobs, 2026-12-29
 ashby          Lido.fi                        Lido  # 1 jobs, 2026-12-27
 ashby          Luminovo                       Luminovo  # 1 jobs, 2026-12-27
-ashby          Trener-Robotics                Trener  # 1 jobs, 2026-12-27
-ashby          aaru                           Aaru  # 3 jobs, 2026-12-27
-ashby          aiand                          ai&  # 1 jobs, 2026-12-27
-ashby          andromeda                      Andromeda  # 1 jobs, 2026-12-27
-ashby          asymmetric.re                  Asymmetric Research  # 1 jobs, 2026-12-27
-ashby          attio                          Attio  # 1 jobs, 2026-12-27
-ashby          ava-labs                       Ava Labs  # 1 jobs, 2026-12-27
-ashby          axelera                        Axelera AI  # 12 jobs, 2026-12-27
-ashby          bjakcareer                     Bjak  # 6 jobs, 2026-12-27
-ashby          block-labs                     Block Labs  # 2 jobs, 2026-12-27
-ashby          bureau                         Bureau  # 1 jobs, 2026-12-27
-ashby          centreforeffectivealtruism     Centre for Effective Altruism  # 3 jobs, 2026-12-27
-ashby          circle                         Circle So  # 2 jobs, 2026-12-27
-ashby          clickhouse                     Clickhouse  # 1 jobs, 2026-12-27
-ashby          cohere                         Cohere  # 1 jobs, 2026-12-27
-ashby          constructor                    Constructor  # 2 jobs, 2026-12-27
-ashby          crackenagi                     Cracken  # 1 jobs, 2026-12-27
-ashby          dash0                          Dash0  # 1 jobs, 2026-12-27
-ashby          datafold                       Datafold  # 1 jobs, 2026-12-27
-ashby          deepgram                       Deepgram  # 1 jobs, 2026-12-27
-ashby          dourolabs.xyz                  Douro Labs  # 2 jobs, 2026-12-27
-ashby          duna                           Duna  # 2 jobs, 2026-12-27
-ashby          dune                           Dune  # 2 jobs, 2026-12-27
-ashby          eightsleep                     Eight Sleep  # 1 jobs, 2026-12-27
-ashby          elevenlabs                     ElevenLabs  # 2 jobs, 2026-12-27
-ashby          eneba                          Eneba  # 2 jobs, 2026-12-27
-ashby          engflow                        EngFlow  # 1 jobs, 2026-12-27
-ashby          fal-ai                         FAL AI  # 2 jobs, 2026-12-27
-ashby          finagra                        Finagra  # 1 jobs, 2026-12-27
-ashby          foxelligroup                   Foxelli Group  # 4 jobs, 2026-12-27
-ashby          fundamental                    Fundamental  # 1 jobs, 2026-12-27
-ashby          gorgias                        Gorgias  # 1 jobs, 2026-12-27
-ashby          gt-hq                          GT  # 1 jobs, 2026-12-27
-ashby          hauler-hero                    Hauler Hero Inc.  # 1 jobs, 2026-12-27
-ashby          heymilo                        HeyMilo  # 1 jobs, 2026-12-27
-ashby          hrs                            HRS  # 1 jobs, 2026-12-27
-ashby          ideasoft                       Ideasoft  # 1 jobs, 2026-12-27
-ashby          inbeat-agency                  inBeat  # 1 jobs, 2026-12-27
-ashby          inworld-ai                     Inworld AI  # 1 jobs, 2026-12-27
-ashby          ispeedtolead                   Ispeedtolead  # 3 jobs, 2026-12-27
-ashby          jua                            Jua  # 1 jobs, 2026-12-27
-ashby          kiddom                         Kiddom  # 1 jobs, 2026-12-27
-ashby          langchain                      LangChain  # 1 jobs, 2026-12-27
-ashby          lido.fi                        Lido  # 1 jobs, 2026-12-27
-ashby          linear                         Linear  # 1 jobs, 2026-12-27
-ashby          livekit                        LiveKit  # 2 jobs, 2026-12-27
-ashby          luminovo                       Luminovo  # 1 jobs, 2026-12-27
-ashby          makai-labs                     Makai Labs  # 1 jobs, 2026-12-27
-ashby          menlosecurity                  Menlo Security  # 2 jobs, 2026-12-27
-ashby          mimica                         Mimica  # 4 jobs, 2026-12-27
-ashby          n8n                            n8n  # 14 jobs, 2026-12-27
-ashby          nebuly                         Nebuly  # 2 jobs, 2026-12-27
-ashby          nevis                          Nevis  # 1 jobs, 2026-12-27
-ashby          oktoberagency                  OKTOBER  # 4 jobs, 2026-12-27
-ashby          opsmill                        OpsMill  # 2 jobs, 2026-12-27
-ashby          oyster                         Oyster  # 1 jobs, 2026-12-27
-ashby          pebl                           Pebl  # 1 jobs, 2026-12-27
-ashby          pencil                         Pencil  # 2 jobs, 2026-12-27
-ashby          percona                        Percona  # 6 jobs, 2026-12-27
-ashby          perplexity                     Perplexity  # 3 jobs, 2026-12-27
-ashby          polygon-labs                   Polygon Labs  # 1 jobs, 2026-12-27
-ashby          poolside                       Poolside  # 1 jobs, 2026-12-27
-ashby          pragmatike                     Pragmatike  # 5 jobs, 2026-12-27
-ashby          prevail-fund                   Prevail Fund  # 2 jobs, 2026-12-27
-ashby          qdrant.tech                    Qdrant  # 1 jobs, 2026-12-27
-ashby          realitydefender                Reality Defender  # 1 jobs, 2026-12-27
-ashby          resend                         Resend  # 4 jobs, 2026-12-27
-ashby          revenuecat                     RevenueCat  # 3 jobs, 2026-12-27
-ashby          rewind                         Rewind  # 1 jobs, 2026-12-27
-ashby          rho                            Rho  # 2 jobs, 2026-12-27
-ashby          rime                           Rime Labs  # 1 jobs, 2026-12-27
-ashby          rivianvw.tech                  Rivian and Volkswagen Group Technologies  # 5 jobs, 2026-12-27
-ashby          robco                          RobCo  # 1 jobs, 2026-12-27
-ashby          rwazi                          Rwazi, Inc.  # 14 jobs, 2026-12-27
-ashby          salmon-group                   Salmon Group  # 2 jobs, 2026-12-27
-ashby          sanity                         Sanity  # 2 jobs, 2026-12-27
-ashby          scribe                         Scribe  # 1 jobs, 2026-12-27
-ashby          siena                          Siena  # 1 jobs, 2026-12-27
-ashby          solanalabs                     Solana Labs  # 1 jobs, 2026-12-27
-ashby          solidgate                      Solidgate  # 2 jobs, 2026-12-27
-ashby          splitmetrics                   SplitMetrics  # 2 jobs, 2026-12-27
-ashby          squads                         Squads  # 1 jobs, 2026-12-27
-ashby          sunrise                        Sunrise Robotics  # 1 jobs, 2026-12-27
-ashby          synthesia                      Synthesia  # 2 jobs, 2026-12-27
-ashby          terra                          TERRA  # 3 jobs, 2026-12-27
-ashby          testgorilla                    TestGorilla  # 1 jobs, 2026-12-27
-ashby          the-studio                     The Utopia Venture Platform  # 1 jobs, 2026-12-27
-ashby          toogeza                        Toogeza  # 5 jobs, 2026-12-27
+ashby          Trener-Robotics                Trener  # 1 jobs, 2026-12-29
+ashby          aaru                           Aaru  # 3 jobs, 2026-12-29
+ashby          aiand                          ai&  # 1 jobs, 2026-12-29
+ashby          andromeda                      Andromeda  # 1 jobs, 2026-12-29
+ashby          asymmetric.re                  Asymmetric Research  # 1 jobs, 2026-12-29
+ashby          attio                          Attio  # 1 jobs, 2026-12-29
+ashby          ava-labs                       Ava Labs  # 1 jobs, 2026-12-29
+ashby          axelera                        Axelera AI  # 12 jobs, 2026-12-29
+ashby          bjakcareer                     Bjak  # 6 jobs, 2026-12-29
+ashby          block-labs                     Block Labs  # 2 jobs, 2026-12-29
+ashby          breakmark                      Breakmark  # 1 jobs, 2026-12-29
+ashby          bureau                         Bureau  # 1 jobs, 2026-12-29
+ashby          burga                          BURGA  # 1 jobs, 2026-12-29
+ashby          centreforeffectivealtruism     Centre for Effective Altruism  # 3 jobs, 2026-12-29
+ashby          circle                         Circle So  # 2 jobs, 2026-12-29
+ashby          clickhouse                     Clickhouse  # 1 jobs, 2026-12-29
+ashby          cohere                         Cohere  # 1 jobs, 2026-12-29
+ashby          constructor                    Constructor  # 3 jobs, 2026-12-29
+ashby          crackenagi                     Cracken  # 1 jobs, 2026-12-29
+ashby          datafold                       Datafold  # 1 jobs, 2026-12-29
+ashby          deepgram                       Deepgram  # 1 jobs, 2026-12-29
+ashby          doit                           Doit  # 1 jobs, 2026-12-29
+ashby          dourolabs.xyz                  Douro Labs  # 2 jobs, 2026-12-29
+ashby          duna                           Duna  # 2 jobs, 2026-12-29
+ashby          dune                           Dune  # 2 jobs, 2026-12-29
+ashby          eightsleep                     Eight Sleep  # 1 jobs, 2026-12-29
+ashby          elevenlabs                     ElevenLabs  # 2 jobs, 2026-12-29
+ashby          eneba                          Eneba  # 2 jobs, 2026-12-29
+ashby          engflow                        EngFlow  # 1 jobs, 2026-12-29
+ashby          fal-ai                         FAL AI  # 2 jobs, 2026-12-29
+ashby          finagra                        Finagra  # 1 jobs, 2026-12-29
+ashby          fmjobs                         FirstMate  # 3 jobs, 2026-12-29
+ashby          foxelligroup                   Foxelli Group  # 4 jobs, 2026-12-29
+ashby          fundamental                    Fundamental  # 1 jobs, 2026-12-29
+ashby          fundingo                       Fundingo  # 1 jobs, 2026-12-29
+ashby          futuremedia                    Future Media  # 2 jobs, 2026-12-29
+ashby          gorgias                        Gorgias  # 1 jobs, 2026-12-29
+ashby          gt-hq                          GT  # 1 jobs, 2026-12-29
+ashby          hauler-hero                    Hauler Hero Inc.  # 1 jobs, 2026-12-29
+ashby          heymilo                        HeyMilo  # 1 jobs, 2026-12-29
+ashby          hightouch-inc                  Hightouch  # 1 jobs, 2026-12-29
+ashby          hrs                            HRS  # 1 jobs, 2026-12-29
+ashby          ideasoft                       Ideasoft  # 1 jobs, 2026-12-29
+ashby          inbeat-agency                  inBeat  # 1 jobs, 2026-12-29
+ashby          inworld-ai                     Inworld AI  # 1 jobs, 2026-12-29
+ashby          ispeedtolead                   Ispeedtolead  # 3 jobs, 2026-12-29
+ashby          jua                            Jua  # 1 jobs, 2026-12-29
+ashby          kiddom                         Kiddom  # 1 jobs, 2026-12-29
+ashby          kissmyapps                     Kiss My Apps  # 1 jobs, 2026-12-29
+ashby          langchain                      LangChain  # 2 jobs, 2026-12-29
+ashby          lemon-io                       Lemon.io  # 1 jobs, 2026-12-29
+ashby          lido.fi                        Lido  # 1 jobs, 2026-12-29
+ashby          linear                         Linear  # 1 jobs, 2026-12-29
+ashby          livekit                        LiveKit  # 2 jobs, 2026-12-29
+ashby          luminovo                       Luminovo  # 1 jobs, 2026-12-29
+ashby          makai-labs                     Makai Labs  # 1 jobs, 2026-12-29
+ashby          menlosecurity                  Menlo Security  # 2 jobs, 2026-12-29
+ashby          mimica                         Mimica  # 4 jobs, 2026-12-29
+ashby          n8n                            n8n  # 15 jobs, 2026-12-29
+ashby          nebuly                         Nebuly  # 2 jobs, 2026-12-29
+ashby          nevis                          Nevis  # 1 jobs, 2026-12-29
+ashby          oktoberagency                  OKTOBER  # 4 jobs, 2026-12-29
+ashby          opsmill                        OpsMill  # 2 jobs, 2026-12-29
+ashby          ouster                         Ouster  # 1 jobs, 2026-12-29
+ashby          oyster                         Oyster  # 2 jobs, 2026-12-29
+ashby          paymentology                   Paymentology  # 1 jobs, 2026-12-29
+ashby          pebl                           Pebl  # 1 jobs, 2026-12-29
+ashby          pencil                         Pencil  # 2 jobs, 2026-12-29
+ashby          percona                        Percona  # 6 jobs, 2026-12-29
+ashby          perplexity                     Perplexity  # 3 jobs, 2026-12-29
+ashby          pocket                         Pocket (YC W26)  # 1 jobs, 2026-12-29
+ashby          poolside                       Poolside  # 1 jobs, 2026-12-29
+ashby          pragmatike                     Pragmatike  # 5 jobs, 2026-12-29
+ashby          prevail-fund                   Prevail Fund  # 2 jobs, 2026-12-29
+ashby          qdrant.tech                    Qdrant  # 1 jobs, 2026-12-29
+ashby          qonto                          Qonto  # 2 jobs, 2026-12-29
+ashby          realitydefender                Reality Defender  # 1 jobs, 2026-12-29
+ashby          resend                         Resend  # 4 jobs, 2026-12-29
+ashby          revenuecat                     RevenueCat  # 3 jobs, 2026-12-29
+ashby          rewind                         Rewind  # 1 jobs, 2026-12-29
+ashby          rho                            Rho  # 2 jobs, 2026-12-29
+ashby          rime                           Rime Labs  # 1 jobs, 2026-12-29
+ashby          rivianvw.tech                  Rivian and Volkswagen Group Technologies  # 5 jobs, 2026-12-29
+ashby          robco                          RobCo  # 1 jobs, 2026-12-29
+ashby          rwazi                          Rwazi, Inc.  # 14 jobs, 2026-12-29
+ashby          salmon-group                   Salmon Group  # 2 jobs, 2026-12-29
+ashby          sanity                         Sanity  # 2 jobs, 2026-12-29
+ashby          scribe                         Scribe  # 1 jobs, 2026-12-29
+ashby          secfix                         Secfix  # 1 jobs, 2026-12-29
+ashby          siena                          Siena  # 1 jobs, 2026-12-29
+ashby          solanalabs                     Solana Labs  # 1 jobs, 2026-12-29
+ashby          solidgate                      Solidgate  # 2 jobs, 2026-12-29
+ashby          splitmetrics                   SplitMetrics  # 2 jobs, 2026-12-29
+ashby          squads                         Squads  # 1 jobs, 2026-12-29
+ashby          sunrise                        Sunrise Robotics  # 1 jobs, 2026-12-29
+ashby          synthesia                      Synthesia  # 2 jobs, 2026-12-29
+ashby          terra                          TERRA  # 3 jobs, 2026-12-29
+ashby          testgorilla                    TestGorilla  # 1 jobs, 2026-12-29
+ashby          the-studio                     The Utopia Venture Platform  # 1 jobs, 2026-12-29
+ashby          toogeza                        Toogeza  # 5 jobs, 2026-12-29
 ashby          trm-labs                       TRM Labs  # 4 jobs, 2026-12-27
 ashby          unicornpro                     Unicorn Pro  # 1 jobs, 2026-12-27
 ashby          vClusterLabs                   vCluster Labs  # 3 jobs, 2026-12-27
@@ -178,4 +190,6 @@ workable       360dialog-gmbh                 360dialog GmbH  # 2 jobs, 2026-12-
 workable       adfix                          Adfix  # 1 jobs, 2026-12-29
 workable       alex-staff-agency-careers      Alex Staff Agency  # 1 jobs, 2026-12-29
 workable       keywords-intl1                 Keywords Studios  # 1 jobs, 2026-12-29
+workable       meanpug                        MeanPug Digital  # 1 jobs, 2026-12-29
+workable       mmdsmart-ltd                   MMDSmart Ltd  # 1 jobs, 2026-12-29
 workable       toloka-ai                      Mindrift  # 4 jobs, 2026-12-27
