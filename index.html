@@ -76,6 +76,8 @@ h3{font-size:1.08rem;font-weight:700;line-height:1.3}
 .al-status.err{color:var(--ochre);font-weight:600}
 .alerts-inline{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;border:1px dashed var(--danube);border-radius:12px;padding:14px 16px}
 .alerts-inline p{margin:0;font-weight:600}
+.job-title{color:inherit;text-decoration:none}
+.job-title:hover,.job-title:focus-visible{color:var(--danube);text-decoration:underline;text-underline-offset:3px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:.88rem;color:var(--muted)}
 .facts b{color:var(--ink);font-weight:600}
@@ -328,7 +330,7 @@ const T = {
   count:n=>`${n} oglasa`,updated:d=>`Ažurirano ${d}`,more:"Prikaži još",
   empty:"Nema oglasa za ove filtere. Probajte drugu kategoriju ili lokaciju.",
   loading:"Učitavanje oglasa…",noData:"Oglasi će se pojaviti posle prvog ažuriranja.",
-  okAnywhere:"Ceo svet",okEurope:"Evropa – proverite uslove",okSerbia:"Otvoreno za Srbiju",async:"Asinhrono",via:"Izvor",apply:"Prijavi se",
+  okAnywhere:"Ceo svet",okEurope:"Evropa – proverite uslove",okSerbia:"Otvoreno za Srbiju",async:"Asinhrono",via:"Izvor",apply:"Detalji i prijava",
   hours:h=>h<1?"pre manje od sat vremena":h===1?"pre 1 sat":h%10>=2&&h%10<=4&&(h<12||h>14)?`pre ${h} sata`:h%10===1&&h!==11?`pre ${h} sat`:`pre ${h} sati`,days:d=>d<=0?"danas":d===1?"pre 1 dan":`pre ${d} dana`,noSal:"Plata nije navedena",perYear:"/god.",
   aboutTitle:"Kako platforma radi",aboutText:"Oglase prikupljamo iz javnih feedova koji dozvoljavaju ponovno objavljivanje, uz navođenje izvora. Ne objavljujemo tuđe oglase kao svoje. Na posao se uvek prijavljujete direktno na originalnom oglasu.",
   artTitle:"Kako radi severnoamerička kompanija",artLede:"Praktični saveti o CV-u, intervjuima i komunikaciji, za kandidate koji se prvi put prijavljuju za posao u stranoj kompaniji.",
@@ -362,7 +364,7 @@ const T = {
   count:n=>`${n} ${n===1?"job":"jobs"}`,updated:d=>`Updated ${d}`,more:"Show more",
   empty:"No jobs match these filters. Try another category or location.",
   loading:"Loading jobs…",noData:"Jobs will appear after the first update.",
-  okAnywhere:"Work from anywhere",okEurope:"Europe – check requirements",okSerbia:"Open to Serbia",async:"Async",via:"Source",apply:"Apply",
+  okAnywhere:"Work from anywhere",okEurope:"Europe – check requirements",okSerbia:"Open to Serbia",async:"Async",via:"Source",apply:"Details & apply",
   hours:h=>h<1?"less than an hour ago":h===1?"1 hour ago":`${h} hours ago`,days:d=>d<=0?"today":d===1?"1 day ago":`${d} days ago`,noSal:"Salary not listed",perYear:"/yr",
   aboutTitle:"How the platform works",aboutText:"Listings come from public feeds that allow republishing with credit to the source. We never present anyone else's listing as our own. You always apply directly on the original posting.",
   artTitle:"How North American companies work",artLede:"Practical guidance on resumes, interviews and communication for candidates applying to a foreign company for the first time.",
@@ -491,7 +493,32 @@ const ARTS = [
          "<b>4. The stories we tell ourselves.</b> A short reply from your manager doesn’t mean they’re angry. Silence after an interview doesn’t mean you’ve been rejected. A task without details doesn’t mean you should guess. When you don’t know something, don’t fill the gap with assumptions. Ask.",
          "Example: “Just to make sure I understood: you’d like the first draft by Thursday, and it’s for the internal team, not the client. Is that right?”",
          "<b>Why this matters even more remotely.</b> In an office, someone sees you struggling and walks over. When you work remotely, people only see what you write. Whoever follows up, asks and confirms comes across as engaged and reliable. Whoever stays quiet comes across as absent, even when they’re working harder than everyone else.",
-         "<b>A simple rule:</b> if you’re wondering whether to reach out, reach out. Keep it short, friendly and specific. In this context, that’s what polite looks like."]}}
+         "<b>A simple rule:</b> if you’re wondering whether to reach out, reach out. Keep it short, friendly and specific. In this context, that’s what polite looks like."]}},
+ {k:{sr:"Traženje posla",en:"Job search"},m:4,
+  t:{sr:"Napravite sebi priliku: kako da dođete do ljudi koji zapošljavaju",en:"Make your own opportunities: how to reach the people who hire"},
+  s:{sr:"Kako da pronađete osobu koja zapošljava, napišete joj poruku i ne stanete kada vas upute dalje.",en:"How to find the person who’s hiring, write to them, and keep going when they point you elsewhere."},
+  b:{sr:["Oglasi nisu jedini put do posla. Iza svakog oglasa stoje ljudi: menadžer kome treba pomoć, regruter koji traži kandidate, osnivač koji gradi tim. Kada im se obratite direktno, više niste jedna od mnogo prijava. Postajete osoba sa imenom i konkretnim pitanjem. Evo jednog načina da to uradite, korak po korak.",
+         "<b>1. Pronađite ko zapošljava.</b> U LinkedIn pretragu upišite „hiring“ ili „we’re hiring“ zajedno sa oblašću koja vas zanima, na primer „hiring customer success“ ili „hiring remote marketing“. Izaberite filter <b>Posts</b> (Objave) i sortirajte po najnovijim. Tako vidite ljude koji su sami javno napisali da nekoga traže, a to je poziv da im se javite.",
+         "<b>2. Napišite kratku poruku osobi koja je objavila.</b> Tri do pet rečenica: ko ste, zašto vas zanima baš njihov tim, šta konkretno donosite i jedno jasno pitanje. Ne šaljite ceo CV u prvoj poruci i ne pišite opšte rečenice koje bi mogle da idu bilo kome.",
+         "Primer: „Hi [Name], I saw your post about growing the [team] at [Company]. I’ve spent four years in customer support for software companies, most recently [one concrete result]. Would you be open to a short chat, or could you point me to the right person?“",
+         "<b>3. Kada vas upute dalje, nemojte da čekate.</b> Često ćete čuti nešto kao „ovo više odgovara drugom timu, povezaću vas sa njihovim šefom“. To je dobra vest, ali tu ne treba da stanete. Ljudi su zauzeti i takva obećanja se lako zaborave, bez ikakve loše namere. Zahvalite se, a onda sami pronađite tu osobu: na LinkedIn stranici kompanije otvorite <b>People</b> (Zaposleni) i pretražite po nazivu tima ili funkcije, ili pogledajte sajt kompanije.",
+         "<b>4. Pišite toj osobi i pomenite ko vas je uputio.</b> Ime osobe koja vas je preporučila otvara vrata. Primer: „Hi [Name], [First person] mentioned that your team handles [area] and suggested we connect. I’m a [role] with [X] years of experience in [specific strength], and I’d love to learn whether you’re growing the team. Would you have 15 minutes in the next week or two?“",
+         "<b>5. Zatvorite krug.</b> Javite prvoj osobi da ste se obratili: „Thanks again for pointing me to [Name]. I reached out to them directly, so no need to make the introduction.“ Tako joj olakšavate posao, pokazujete inicijativu, a ona ostaje vaš saveznik u kompaniji.",
+         "<b>6. Javite se ponovo, ali s merom.</b> Ako nema odgovora u roku od 3 do 7 dana, pošaljite kratak podsetnik. Ako ni tada nema odgovora, javite se još jednom posle nedelju ili dve, ali sa nečim novim: kratkim primerom svog rada, idejom za njihov tim ili pitanjem na drugu temu. Ako je zgodno, probajte drugi kanal, na primer email umesto LinkedIna. Posle toga pređite na sledeću kompaniju. Ne shvatajte tišinu lično: ljudi su zauzeti, a poruka koju ste poslali i dalje može da ostavi dobar utisak.",
+         "<b>Da li je ovo nametanje?</b> U Severnoj Americi i u velikom delu Evrope kratka, ljubazna i konkretna poruka osobi koja odlučuje uglavnom se doživljava kao inicijativa, ne kao drskost. Važan je ton: pitajte, ne zahtevajte, i pokažite da ste se potrudili da saznate nešto o njihovom poslu.",
+         "<b>Zašto ovo radi.</b> Ne čekate da vas neko primeti među prijavama, niti da vas neko preporuči. Vezu stvarate sami, na osnovu onoga što znate i možete. Takve prilike ne zavise od toga koga poznajete, već od toga koliko ste spremni da napravite sledeći korak.",
+         "<b>Iz lične prakse:</b> i sama sam na ovaj način dolazila do poslova. Jedan je počeo baš ovako: pretragom „hiring“ na LinkedInu, porukom osobi koja je objavila oglas i, kada me je uputio na šefa drugog odeljenja, porukom tom šefu, umesto da čekam da nas on poveže. Završio se ponudom koju sam prihvatila. — Maja"],
+     en:["Job ads aren’t the only way into a job. Behind every ad there are people: a manager who needs help, a recruiter looking for candidates, a founder building a team. When you contact them directly, you’re no longer one application among many. You become a person with a name and a specific question. Here’s one way to do it, step by step.",
+         "<b>1. Find who’s hiring.</b> In LinkedIn search, type “hiring” or “we’re hiring” together with your field, for example “hiring customer success” or “hiring remote marketing”. Choose the <b>Posts</b> filter and sort by latest. You’ll see people who have said publicly that they’re looking for someone, which is an invitation to get in touch.",
+         "<b>2. Write a short message to the person who posted.</b> Three to five sentences: who you are, why their team in particular interests you, what you specifically bring, and one clear question. Don’t send your whole resume in the first message, and don’t write generic lines that could go to anyone.",
+         "Example: “Hi [Name], I saw your post about growing the [team] at [Company]. I’ve spent four years in customer support for software companies, most recently [one concrete result]. Would you be open to a short chat, or could you point me to the right person?”",
+         "<b>3. When they point you elsewhere, don’t wait.</b> You’ll often hear something like “this sounds more like another team, I’ll connect you with their head”. That’s good news, but don’t stop there. People are busy, and promises like that are easily forgotten, with no bad intent. Thank them, then find that person yourself: on the company’s LinkedIn page, open <b>People</b> and search by team or job title, or check the company’s website.",
+         "<b>4. Write to that person and mention who sent you.</b> The name of the person who referred you opens the door. Example: “Hi [Name], [First person] mentioned that your team handles [area] and suggested we connect. I’m a [role] with [X] years of experience in [specific strength], and I’d love to learn whether you’re growing the team. Would you have 15 minutes in the next week or two?”",
+         "<b>5. Close the loop.</b> Let the first person know you reached out: “Thanks again for pointing me to [Name]. I reached out to them directly, so no need to make the introduction.” It saves them work, shows initiative, and keeps them on your side inside the company.",
+         "<b>6. Follow up, in moderation.</b> If there’s no reply within 3–7 days, send a short reminder. If there’s still nothing, follow up once more a week or two later, but with something new: a short example of your work, an idea for their team, or a question on a different topic. If it fits, try a different channel, for example email instead of LinkedIn. After that, move on to the next company. Don’t take silence personally: people are busy, and the message you sent can still leave a good impression.",
+         "<b>Is this pushy?</b> In North America and much of Europe, a short, polite, specific message to a decision-maker is usually seen as initiative, not as overstepping. Tone is what matters: ask, don’t demand, and show that you took the time to learn something about their work.",
+         "<b>Why this works.</b> You’re not waiting to be noticed among the applications, or for someone to recommend you. You create the connection yourself, based on what you know and can do. Opportunities like these don’t depend on who you know, but on whether you’re willing to take the next step.",
+         "<b>From my own experience:</b> I’ve found jobs this way myself. One started exactly like this: a “hiring” search on LinkedIn, a message to the person who posted, and, when he pointed me to the head of another department, a message straight to that person instead of waiting for him to introduce us. It ended with an offer I accepted. — Maja"]}}
 ];
 
 const SERVICES = [
@@ -567,7 +594,7 @@ function renderJobs() {
     const when = d === null ? "" : h < 24 && hasTime(j.published) ? L.hours(h) : L.days(d);
     const url = String(j.url || "").startsWith("https://") ? j.url : "#";
     return `<div class="job${j.featured ? " featured" : ""}"><div>
-      <h3>${esc(j.title)}</h3>
+      <h3><a class="job-title" href="${esc(url)}" target="_blank" rel="noopener" data-track-cat="${esc(j.category || "")}" data-track-src="${esc(j.source || "")}">${esc(j.title)}</a></h3>
       <div class="co">${esc(j.company)}${when ? " · " + esc(when) : ""}</div>
       ${j.excerpt ? `<p class="ex">${esc(j.excerpt)}</p>` : ""}
       <div class="tags">
@@ -749,8 +776,9 @@ $("ck-no").addEventListener("click", () => {
 $("ck-open").addEventListener("click", () => { $("cookie").hidden = false; });
 // What we count: apply clicks (with category and source), filters, newsletter and contact form
 document.addEventListener("click", e => {
-  const ap = e.target.closest("a.apply");
-  if (ap) return track("prijavi_se", {apply_category: ap.dataset.trackCat, apply_source: ap.dataset.trackSrc});
+  const ap = e.target.closest("a.apply, a.job-title");
+  if (ap) return track("prijavi_se", {apply_category: ap.dataset.trackCat, apply_source: ap.dataset.trackSrc,
+                                      apply_via: ap.classList.contains("job-title") ? "naslov" : "dugme"});
   const ch = e.target.closest("[data-cat]"); if (ch) return track("filter_kategorija", {filter_category: ch.dataset.cat});
   const g = e.target.closest("[data-geo]"); if (g) return track("filter_lokacija", {filter_geo: g.dataset.geo});
   const nl = e.target.closest(`a[href="${NEWSLETTER_URL}"]`); if (nl) return track("newsletter");
