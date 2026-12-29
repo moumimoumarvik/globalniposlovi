@@ -120,3 +120,12 @@ The "Pošaljite utisak" and "Dobili ste posao?" buttons open this form with the 
 **Credit:** the board catalog used by `discover_boards.py` is derived from [Brian's Job Search MCP](https://github.com/elearningplugins/briansjobsearch-mcp) by Brian Batt ([briansjobsearch.com](https://briansjobsearch.com)), licensed under [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/). Changes: filtered to six job-board systems and to boards that currently have jobs open to people in Serbia.
 
 The Europe label reads "check requirements" because some European roles still require residence in specific countries that the feed doesn't state.
+
+
+## Weekly job email ("Novi poslovi za Srbiju")
+
+- **Sign-up:** the box above the job list (and a reminder card after the 3rd job) adds people to Kit with the job categories they tick, saved in the Kit custom field `kategorije` (for example `,software,marketing,`; empty = all categories). Set `KIT_FORM_ID` in `index.html` to your Kit form's number (from the form's HTML embed code: `https://app.kit.com/forms/NUMBER/subscriptions`). Until then the button opens the Kit sign-up page, without categories.
+- **Email:** `scripts/weekly_digest.py`, run by the "Weekly job email" workflow every Monday at 05:13 UTC. It picks the best jobs from the last 7 days (up to 6 per category, 2 per company) and creates one broadcast in Kit. Each category section is wrapped in Kit Liquid (`{% if subscriber.kategorije ... %}`), so every subscriber sees only their categories; everyone also gets the week's top 5. The first run creates the `kategorije` custom field if it doesn't exist.
+- **Setup:** create a Kit V4 API key (Kit → Settings → Developer) and save it in GitHub as the secret `KIT_API_KEY` (Settings → Secrets and variables → Actions → New repository secret).
+- **Draft or send:** with `DIGEST_MODE: draft` (default) the email waits in Kit → Send → Broadcasts for you to check and send. Change it to `send` in `.github/workflows/weekly-digest.yml` to send automatically.
+- Optional `KIT_TAG_ID`: send only to subscribers with that tag.
