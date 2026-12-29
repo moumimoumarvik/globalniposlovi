@@ -56,6 +56,27 @@ h2{font-size:1.45rem;font-weight:700}
 h3{font-size:1.08rem;font-weight:700;line-height:1.3}
 .lede{color:var(--muted);max-width:62ch;margin:10px 0 0}
 .intro{display:grid;gap:6px;margin-bottom:22px}
+.alerts{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;background:var(--danube-soft);
+  border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:22px}
+.alerts h2{margin:0 0 2px;font-size:1.05rem}
+.alerts p{margin:0;font-size:.9rem;color:var(--muted);max-width:60ch}
+.al-text{flex:1 1 300px;min-width:0}
+.al-row{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 260px;min-width:0;max-width:460px}
+.al-row input[type=email]{flex:1 1 180px;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+.al-row .book{margin-top:0;white-space:nowrap}
+.al-status{flex-basis:100%;font-size:.88rem}
+.al-cats{flex-basis:100%;border:0;margin:0;padding:0;min-width:0}
+.al-cats legend{font-size:.85rem;font-weight:600;margin-bottom:6px;padding:0}
+#al-cats{display:flex;flex-wrap:wrap;gap:6px}
+.al-cat{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 11px;font-size:.84rem;cursor:pointer}
+.al-cat:has(input:checked){border-color:var(--danube);color:var(--danube);font-weight:600}
+.al-cat input{accent-color:var(--danube);margin:0}
+.al-status:empty{display:none}
+.al-status.ok{color:var(--danube);font-weight:600}
+.al-status.err{color:var(--ochre);font-weight:600}
+.alerts-inline{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;border:1px dashed var(--danube);border-radius:12px;padding:14px 16px}
+.alerts-inline p{margin:0;font-weight:600}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:.88rem;color:var(--muted)}
 .facts b{color:var(--ink);font-weight:600}
 .geo-tabs{display:flex;flex-wrap:wrap;gap:0;margin-bottom:14px;border-bottom:1px solid var(--line)}
@@ -171,6 +192,17 @@ footer p{margin:0 0 6px;max-width:75ch}
       <p class="lede" data-i18n="heroLede"></p>
       <div class="facts"><span data-i18n-html="fact1"></span><span data-i18n-html="fact2"></span><span data-i18n-html="fact3"></span></div>
     </div>
+    <form class="alerts" id="alerts" novalidate>
+      <div class="al-text"><h2 data-i18n="alTitle"></h2><p data-i18n="alText"></p></div>
+      <fieldset class="al-cats"><legend data-i18n="alPick"></legend><div id="al-cats"></div></fieldset>
+      <div class="al-row">
+        <label class="sr-only" for="al-email" data-i18n="alPh"></label>
+        <input id="al-email" type="email" autocomplete="email" required data-i18n-ph="alPh">
+        <input id="al-bot" type="checkbox" tabindex="-1" aria-hidden="true" class="sr-only">
+        <button class="book" id="al-send" type="submit" data-i18n="alBtn"></button>
+      </div>
+      <p class="al-status" id="al-status" aria-live="polite"></p>
+    </form>
     <div class="geo-tabs" role="group" aria-label="Location">
       <button data-geo="all" aria-pressed="true" data-i18n="geoAll"></button>
       <button data-geo="anywhere" aria-pressed="false" data-i18n="geoAnywhere"></button>
@@ -311,7 +343,7 @@ const T = {
   fbTitle:"Pošaljite utisak",fbText:"Šta vam koristi, šta nedostaje, koji poslovi bi vam trebali? Svaki komentar pomaže da platforma bude bolja.",fbBtn:"Pošalji utisak",
   hiredTitle:"Dobili ste posao?",hiredText:"Ako ste našli posao preko Globalnih Poslova, javite mi. Vaša priča može da ohrabri nekog drugog da se prijavi.",hiredBtn:"Podelite svoju priču",
   pick:"★ Preporuka Globalnih Poslova",
-  newsTitle:"Bilten Globalnih Poslova",newsText:"Prijavite se i saznajte prvi za nove ponude, savete za karijeru i strategije traženja posla. Otprilike jednom mesečno. Bez spama, odjava jednim klikom.",newsBtn:"Prijavi se na bilten",newsSoon:"Prijava na bilten uskoro.",
+  newsTitle:"Bilten Globalnih Poslova",newsText:"Svakog ponedeljka: najbolji novi poslovi na daljinu za Srbiju, uz povremene savete za karijeru i traženje posla. Bez spama, odjava jednim klikom.",alTitle:"Novi poslovi za Srbiju, jednom nedeljno",alText:"Svakog ponedeljka vam šaljemo najbolje nove poslove na daljinu za koje mogu da se prijave ljudi iz Srbije, iz kategorija koje izaberete. Besplatno, odjava jednim klikom.",alPh:"Vaša email adresa",alBtn:"Prijavi me",alOk:"Skoro gotovo: proverite mejl (i folder za neželjenu poštu) i potvrdite prijavu.",alInvalid:"Upišite ispravnu email adresu.",alErr:"Prijava nije uspela. Pokušajte ponovo za minut.",alPick:"Koje kategorije vas zanimaju? Izaberite jednu ili više (ništa izabrano = sve kategorije).",alInline:"Ne propustite nove poslove: stižu vam mejlom svakog ponedeljka, samo iz kategorija koje izaberete.",alInlineBtn:"Prijavi se",newsBtn:"Prijavi se na bilten",newsSoon:"Prijava na bilten uskoro.",
   ctTitle:"Javite se",ctLede:"Pitanje, predlog, posao koji želite da podelite ili priča o novom poslu? Pišite mi, odgovaram lično.",
   ctName:"Ime",ctEmail:"Email",ctTopic:"Tema",ctMsg:"Poruka",ctSend:"Pošalji poruku",
   ctTopics:{question:"Pitanje",feedback:"Utisak o sajtu",hired:"Dobio/la sam posao",coaching:"Coaching i podrška",job:"Imam posao za oglas",other:"Nešto drugo"},
@@ -345,7 +377,7 @@ const T = {
   fbTitle:"Share your feedback",fbText:"What's useful, what's missing, what jobs would you like to see? Every comment helps make the platform better.",fbBtn:"Send feedback",
   hiredTitle:"Got a job?",hiredText:"If you found a job through Globalni Poslovi, let me know. Your story can encourage someone else to apply.",hiredBtn:"Share your story",
   pick:"★ Recommended by Globalni Poslovi",
-  newsTitle:"The Globalni Poslovi newsletter",newsText:"Sign up to be the first to find out about new offers, career tips and job search strategies. About once a month. No spam, unsubscribe in one click.",newsBtn:"Subscribe",newsSoon:"Newsletter signup coming soon.",
+  newsTitle:"The Globalni Poslovi newsletter",newsText:"Every Monday: the best new remote jobs open to Serbia, plus occasional career and job search tips. No spam, unsubscribe in one click.",alTitle:"New jobs for Serbia, once a week",alText:"Every Monday we email you the best new remote jobs that people in Serbia can apply for, from the categories you pick. Free, unsubscribe in one click.",alPh:"Your email address",alBtn:"Sign me up",alOk:"Almost done: check your email (and spam folder) and confirm your sign-up.",alInvalid:"Enter a valid email address.",alErr:"Sign-up didn't go through. Try again in a minute.",alPick:"Which categories interest you? Pick one or more (none picked = all categories).",alInline:"Don't miss new jobs: get them by email every Monday, only from the categories you pick.",alInlineBtn:"Sign up",newsBtn:"Subscribe",newsSoon:"Newsletter signup coming soon.",
   ctTitle:"Get in touch",ctLede:"A question, a suggestion, a job you'd like to share, or news about a new job? Write to me. I reply personally.",
   ctName:"Name",ctEmail:"Email",ctTopic:"Topic",ctMsg:"Message",ctSend:"Send message",
   ctTopics:{question:"Question",feedback:"Feedback on the site",hired:"I got a job",coaching:"Coaching and support",job:"I have a job to post",other:"Something else"},
@@ -527,7 +559,7 @@ function renderJobs() {
   if (sort === "pay") list = [...list].sort((a, b) => (b.salaryMax || b.salaryMin || 0) - (a.salaryMax || a.salaryMin || 0));
   $("count").textContent = L.count(list.length);
   if (!list.length) { $("jobs").innerHTML = `<div class="empty">${esc(L.empty)}</div>`; $("more").hidden = true; return; }
-  $("jobs").innerHTML = list.slice(0, shown).map(j => {
+  $("jobs").innerHTML = list.slice(0, shown).map((j, i) => (i === 3 ? `<div class="alerts-inline"><p>${esc(L.alInline)}</p><button type="button" class="book" data-alerts>${esc(L.alInlineBtn)}</button></div>` : "") + (() => {
     const c = CATS.find(x => x.id === j.category) || CATS[CATS.length - 1];
     const cur = j.currency ? j.currency + " " : "";
     const sal = j.salaryText ? j.salaryText : j.salaryMin ? `${cur}${fmt(j.salaryMin)}${j.salaryMax && j.salaryMax !== j.salaryMin ? "–" + fmt(j.salaryMax) : ""}${L.perYear}` : L.noSal;
@@ -551,7 +583,7 @@ function renderJobs() {
       <div class="side"><span class="sal">${esc(sal)}</span>
         <a class="apply" href="${esc(url)}" target="_blank" rel="noopener" data-track-cat="${esc(j.category || "")}" data-track-src="${esc(j.source || "")}">${esc(L.apply)} ↗</a>
         <span class="src">${esc(L.via)}: ${j.sourceUrl ? `<a href="${esc(j.sourceUrl)}" target="_blank" rel="noopener">${esc(j.source)}</a>` : esc(j.source)}</span></div></div>`;
-  }).join("");
+  })()).join("");
   $("more").hidden = list.length <= shown;
 }
 
@@ -655,6 +687,40 @@ $("contact-form").addEventListener("submit", async e => {
 });
 $("more").addEventListener("click", () => { shown += PAGE; renderJobs(); });
 window.addEventListener("hashchange", route);
+
+/* Weekly job alerts: Kit form. KIT_FORM_ID is the number in your Kit form's embed code
+   (action="https://app.kit.com/forms/1234567/subscriptions"). Until it's set, the button opens the Kit sign-up page. */
+const KIT_FORM_ID = "10397794";
+function renderAlertCats() {
+  const picked = new Set([...document.querySelectorAll("#al-cats input:checked")].map(x => x.value));
+  $("al-cats").innerHTML = CATS.filter(c => c.id !== "all").map(c =>
+    `<label class="al-cat"><input type="checkbox" value="${c.id}"${picked.has(c.id) ? " checked" : ""}> ${esc(c[lang])}</label>`).join("");
+}
+document.addEventListener("click", e => { if (e.target.closest("[data-lang]")) setTimeout(renderAlertCats, 0); });
+renderAlertCats();
+$("alerts").addEventListener("submit", async e => {
+  e.preventDefault();
+  const L = T[lang], st = $("al-status"), email = $("al-email").value.trim();
+  st.className = "al-status"; st.textContent = "";
+  if ($("al-bot").checked) return;
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { st.className = "al-status err"; st.textContent = L.alInvalid; return; }
+  if (!KIT_FORM_ID) { window.open(NEWSLETTER_URL, "_blank", "noopener"); return; }
+  $("al-send").disabled = true;
+  try {
+    const cats = [...document.querySelectorAll("#al-cats input:checked")].map(x => x.value);
+    const fd = new FormData(); fd.append("email_address", email);
+    // Saved in the Kit custom field "kategorije" as ",software,marketing," (empty = all categories)
+    fd.append("fields[kategorije]", cats.length ? "," + cats.join(",") + "," : "");
+    await fetch(`https://app.kit.com/forms/${encodeURIComponent(KIT_FORM_ID)}/subscriptions`, {method: "POST", mode: "no-cors", body: fd});
+    st.className = "al-status ok"; st.textContent = L.alOk; $("al-email").value = "";
+    track("job_alerts_signup", {alert_categories: cats.join(",") || "sve"});
+  } catch (_) { st.className = "al-status err"; st.textContent = L.alErr; }
+  finally { $("al-send").disabled = false; }
+});
+document.addEventListener("click", e => {
+  if (!e.target.closest("[data-alerts]")) return;
+  $("alerts").scrollIntoView({behavior: "smooth", block: "center"}); $("al-email").focus({preventScroll: true});
+});
 
 /* Microsoft Clarity: loads only after the visitor clicks "Prihvatam" (choice is remembered in this browser) */
 const CLARITY_ID = "100dvkq4s9q";
