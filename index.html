@@ -767,7 +767,10 @@ const track = (name, tags) => {
 };
 let ckChoice = null; try { ckChoice = localStorage.getItem("gp-cookies"); } catch (_) {}
 if (ckChoice === "yes") loadClarity(); else if (ckChoice !== "no") $("cookie").hidden = false;
-$("ck-yes").addEventListener("click", () => { try { localStorage.setItem("gp-cookies", "yes"); } catch (_) {} $("cookie").hidden = true; loadClarity(); });
+$("ck-yes").addEventListener("click", () => { try { localStorage.setItem("gp-cookies", "yes"); } catch (_) {} $("cookie").hidden = true; loadClarity(); lastView = null; trackView(); });
+let lastView = null;
+function trackView() { const v = location.hash.slice(1); if (v === "saveti" && lastView !== "saveti") track("saveti_stranica"); lastView = v; }
+window.addEventListener("hashchange", trackView); trackView();
 $("ck-no").addEventListener("click", () => {
   try { localStorage.setItem("gp-cookies", "no"); } catch (_) {}
   $("cookie").hidden = true;
@@ -782,7 +785,7 @@ document.addEventListener("click", e => {
   const ch = e.target.closest("[data-cat]"); if (ch) return track("filter_kategorija", {filter_category: ch.dataset.cat});
   const g = e.target.closest("[data-geo]"); if (g) return track("filter_lokacija", {filter_geo: g.dataset.geo});
   const nl = e.target.closest(`a[href="${NEWSLETTER_URL}"]`); if (nl) return track("newsletter");
-  const ar = e.target.closest("[data-art]"); if (ar) return track("saveti_clanak");
+  const ar = e.target.closest("[data-art]"); if (ar) return track("saveti_clanak", {saveti_naslov: (ARTS[+ar.dataset.art] || {t: {}}).t.en});
   const l = e.target.closest("[data-lang]"); if (l) return track("jezik", {language: l.dataset.lang});
   if (e.target.closest("#more")) return track("prikazi_vise");
 }, true);
