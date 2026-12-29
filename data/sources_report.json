@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-29T00:39:32.949278+00:00",
- "shown_total": 1154,
- "shown_real_estate_construction": 37,
+ "updated": "2026-12-29T12:36:36.101710+00:00",
+ "shown_total": 1164,
+ "shown_real_estate_construction": 38,
  "shown_engineering": 14,
  "shown_hybrid_serbia": 25,
- "shown_from_found_companies": 375,
+ "shown_from_found_companies": 377,
  "skipped_country_in_title": [
   "Channel Partner Sales Executive, Japan (Canonical)",
   "Devices & IOT Field Engineering Manager (Americas) (Canonical)",
@@ -343,8 +343,6 @@
   "AI Graphic Designer for a Marketing Agency (US-based/Remote) (Paired)",
   "Creative Strategist for a DTC Brand (US-based/Remote) (Paired)",
   "Creative Strategist for a DTC Brand (US-based/Remote) (Paired)",
-  "Creator Operations Associate for a DTC Brand (US-based/Remote) (Paired)",
-  "Creator Operations Associate for a DTC Brand (US-based/Remote) (Paired)",
   "CRO Shopify Expert for DTC Brand (US Based/Remote) (Paired)",
   "CRO Shopify Expert for DTC Brand (US Based/Remote) (Paired)",
   "Data Scientist (Python) for an E-commerce company (US-based/Remote) (Paired)",
@@ -356,7 +354,6 @@
   "Document Processor for Payment Solutions (US-Based, Remote) (Paired)",
   "Executive Assistant for Attorney (US/Remote) (Paired)",
   "Google Ads Media Buyer for an Agency - (US-based/Remote) (Paired)",
-  "Graphic Designer for a DTC Brand (US-based/Remote) (Paired)",
   "Head of TikTok Shop for a DTC Brand (Remote, US) (Paired)",
   "Media Buyer | Meta & Google Ads for a U.S. DTC Company (US-Based / Remote) (Paired)",
   "Project Manager - Packaging Industry (US-Based, Remote) (Paired)",
@@ -370,9 +367,6 @@
   "TikTok Shop Account Manager (Creator & Affiliate Growth) - (US/Remote) (Paired)",
   "Video Editor for a B2C Company (US-Based, Remote) (Paired)",
   "Video Editor for a B2C Company (US-Based, Remote) (Paired)",
-  "Video Editor for a DTC Brand (US-based/Remote) (Paired)",
-  "Video Editor for a DTC Brand (US-based/Remote) (Paired)",
-  "Video Editor for a DTC Brand (US-based/Remote) (Paired)",
   "Web Developer for Payment Solutions (US-Based, Remote) (Paired)",
   "Web Developer for Payment Solutions (US-Based, Remote) (Paired)",
   "Account Manager - USA (GoGlobal)",
@@ -588,14 +582,19 @@
   "Sr. Clinical Research Associate (Poland) (Alimentiv)",
   "Senior Data Engineer (India) (IDT)",
   "Senior Product Manager, Fraud – BOSS Money (Latam) (IDT)",
+  "[Job - 33183] Senior iOS Mobile Developer, Brazil (Jobgether)",
   "#21 Machine Learning Engineer Lead - Databricks - Eng - Latam (Jobgether)",
   "AI UGC Video Ads Creator - LATAM (Jobgether)",
   "AI UGC Video Ads Creator - LATAM (Jobgether)",
   "AML Customer Excellence Lead, EU (Jobgether)",
   "AML Customer Excellence Lead, EU (Jobgether)",
   "AML Customer Excellence Lead, EU (Jobgether)",
+  "Business Development Executive - IT (Remote - India) (Jobgether)",
   "Commercial Account Executive - Benelux (Jobgether)",
   "Customer Success Engineer – UK or Ireland (Jobgether)",
+  "Customer Success Manager - Remote, Portugal (Jobgether)",
+  "Customer Success Manager - Remote, United Kingdom (Jobgether)",
+  "Customer Support Representative - Dublin, Ireland (Jobgether)",
   "Customer Support Technician - LATAM (Jobgether)",
   "Customer Support Technician - LATAM (Jobgether)",
   "Director, Strategic Partnerships (DACH) (Jobgether)",
@@ -606,6 +605,7 @@
   "Finance Specialist (20–24h) | Scale-up Agency | Remote EU (Jobgether)",
   "HR Business Partner, Germany, Austria & Switzerland (Jobgether)",
   "HR Business Partner, Germany, Austria & Switzerland (Jobgether)",
+  "Market Operations Manager (UK) (Jobgether)",
   "Marketing & Communications Manager, UK & Canada (Jobgether)",
   "Marketing & Communications Manager, UK & Canada (Jobgether)",
   "People Analytics Lead, Latin America (Jobgether)",
@@ -615,6 +615,7 @@
   "Senior Enterprise Account Executive (DACH) (Jobgether)",
   "Senior Enterprise Account Executive (DACH) (Jobgether)",
   "Senior Key Account Manager (Financial Institutions) – North America (Jobgether)",
+  "Staff DevOps Engineer I - Poland (Jobgether)",
   "Technical Support Engineer, APAC (Jobgether)",
   "Transaction Coordinator - 1605 - Brazil (Jobgether)",
   "Vice President of SEO & Content (Remote Canada) (Jobgether)",
@@ -878,7 +879,6 @@
   "Account Executive, Latin America (Snowflake)",
   "Major Account Executive | Remote | Netherlands (Grafana Labs)",
   "Account Executive, Product Sales Specialist (Unstructured Data) - DACH (Rubrik Job Board)",
-  "Senior Business Development Manager, Germany (OKX)",
   "DTC Lead Video Editor (LATAM) (Elavate)",
   "Brand Manager, Social Commerce : Remote - Australia (RocketAMS)",
   "ICT Designer, Remote (US) (AECOM)",
@@ -902,14 +902,18 @@
   "Head of CX Sales, APAC (Zoom)",
   "Renewal Specialist - North America (Graylog)",
   "Solutions Architect - Israel (ClickHouse)",
+  "Head of Business Development, LATAM (OpenAI)",
+  "Manager, Business Development - Poland (Banyan Software)",
   "Community Field Strategist - Ireland (Huntress)",
   "Business Development Representative, Australia (GitLab)",
   "Affiliate Marketing Manager (LATAM) (Acceleration Partners)",
   "Business Development Representative, Mexico (Palmstreet)",
   "Firefox Enterprise Partnership Lead (France) (Mozilla)",
   "Director of Growth, APAC (Neros Technologies)",
+  "Graphic Designer, Creative Services - Brazil (JumpCloud)",
   "Design Engineer - UK (Ashby)",
   "Design Engineer - EU (Ashby)",
+  "Technical Manager – Customer Success (AI Field Services | AI & ML) | USA (Neuron7.ai)",
   "Senior Solution Architect - United States (JumpCloud)",
   "Database Support Engineer (APAC) (Supabase)",
   "Support Specialist - Tier 1 - US Remote (PerfectServe)",
@@ -946,12 +950,19 @@
   "Sr. Clinical Research Associate (Brazil) (Alimentiv)",
   "Supervising Psychotherapist (UK) (Limbic)",
   "In-House CRA II (Mexico) (Precision Medicine Group)",
-  "Sr. Clinical Research Associate (Poland) (Alimentiv)",
   "Candidate Experience Specialist, Contractor (AMER) (GitLab)",
   "Community Lead & Talent Acquisition Advisor - DACH (Ashby)",
-  "Employee Relations Advisor, EU (Monzo)",
   "Complaints Specialist, UK (Lemonade)",
-  "Risk Operations Analyst, Americas (Nivoda)",
+  "Field Marketing Manager - UK & Ireland (Five9)",
+  "Country Manager - France (Ajax Systems)",
+  "Senior Sales Engineer - UK (Samsara)",
+  "Mid-Market Account Executive - Mexico (Samsara)",
+  "Head of Business Development, LATAM (OpenAI)",
+  "Enterprise Core Sales Engineer - France (Samsara)",
+  "Enterprise Core Sales Engineer - DACH (Samsara)",
+  "Manager, Business Development - Poland (Banyan Software)",
+  "Regional Vice President (RVP) of Sales - US (Quantum Metric)",
+  "Marketing Director, APAC (Echodyne)",
   "Marketing Manager, Brazil (Ahrefs)",
   "Lifecycle & CRM - LATAM (Binance)",
   "Events & Community Intern(Brazil) (Binance)",
@@ -959,13 +970,14 @@
   "Account Executive, Growth (APAC) (FullStory)",
   "Enterprise Account Executive - EU (GoDaddy)",
   "Enterprise Account Executive, Acquisition | Tokyo, Japan (Grafana Labs)",
-  "Enterprise Sales Engineer - Germany (Datadog)",
-  "Enterprise Account Executive - DACH (Ashby)",
-  "Regional Marketing Manager, ANZ (Cloudbeds)",
-  "Enterprise Sales Engineer - UK (Chainguard)",
-  "Country Manager, Japan (UpGuard)",
   "Business Unit Head, Japan (BJAK)",
   "Transaction Manager, Canada (Anthropic)",
+  "Country Manager - France (Ajax Systems)",
+  "Senior Sales Engineer - UK (Samsara)",
+  "Mid-Market Account Executive - Mexico (Samsara)",
+  "Enterprise Core Sales Engineer - France (Samsara)",
+  "Enterprise Core Sales Engineer - DACH (Samsara)",
+  "Regional Vice President (RVP) of Sales - US (Quantum Metric)",
   "Partner Sales Manager - United States (JumpCloud)",
   "Account Executive, Growth (APAC) (FullStory)",
   "Enterprise Account Executive - EU (GoDaddy)",
@@ -976,14 +988,11 @@
   "Country Manager, Japan (UpGuard)",
   "Account Executive - US, Remote (Eleos Health)",
   "Strategic Account Executive, Iberia (Cresta)",
-  "Strategic Account Executive (DACH) (Datadog)",
-  "Regional Sales Director, DACH (Keyfactor, Inc.)",
-  "Regional Partner Manager – Reseller, AMER (LastPass)",
+  "Vice President of Engineering | US (Neuron7.ai)",
   "Engineering Leader - UK (Ashby)",
   "Solution Architect - US (Stardog)",
   "Lead Engineer (US) (BJAK)",
   "GTM Systems Architect - APAC (Elevenlabs)",
-  "AI Agent Engineer - US Remote (TRM Labs)",
   "Senior Solution Architect - United States (JumpCloud)",
   "Database Support Engineer (APAC) (Supabase)",
   "Support Specialist - Tier 1 - US Remote (PerfectServe)",
@@ -995,8 +1004,6 @@
   "Senior Field Engineer - UK (Teleport)",
   "Support Engineer (APAC) (Supabase)",
   "Field Service Engineer - UK Remote (Formlabs)",
-  "Solutions Engineer (DACH) (infisical)",
-  "Solutions Engineer (ANZ) (infisical)",
   "Design Engineer - UK (Ashby)",
   "Design Engineer - EU (Ashby)"
  ],
@@ -1287,11 +1294,11 @@
   },
   "ashby/ruby-labs": {
    "company": "Ruby Labs",
-   "fetched": 26,
+   "fetched": 27,
    "skipped_location": 9,
    "top_locations": {
+    "European Union / Moldova / Latvia / Albania / North Macedonia / Slovakia / Malta / Croatia / Czech Republic / Slovenia / Romania / Spain / Bulgaria / Kazakhstan / Poland / Hungary / Montenegro / Estonia / Ukraine / Cyprus / Lithuania / Greece / Serbia / Bosnia / Georgia": 4,
     "European Union": 4,
-    "European Union / Moldova / Latvia / Albania / North Macedonia / Slovakia / Malta / Croatia / Czech Republic / Slovenia / Romania / Spain / Bulgaria / Kazakhstan / Poland / Hungary / Montenegro / Estonia / Ukraine / Cyprus / Lithuania / Greece / Serbia / Bosnia / Georgia": 3,
     "Ukraine / Albania / North Macedonia / Turkey / European Union / Serbia / Georgia": 3,
     "Ukraine / Moldova / Latvia / Albania / North Macedonia / Slovakia / Malta / Croatia / Czech Republic / Slovenia / Romania / Spain / Bulgaria / Kazakhstan / Poland / Hungary / Montenegro / Estonia / European Union / Cyprus / Lithuania / Greece / Serbia / Bosnia / Georgia": 1,
     "Serbia / Latvia / Czech Republic / Spain / Poland / Montenegro / European Union / Ukraine / Cyprus / Georgia": 1,
@@ -1306,7 +1313,7 @@
     "Ukraine / Moldova / North Macedonia / Turkey / Kazakhstan / European Union / Serbia / Bosnia / Georgia": 1,
     "Serbia / Moldova / Latvia / Croatia / Czech Republic / Slovenia / Romania / Spain / Bulgaria / Kazakhstan / Poland / Hungary / Montenegro / Estonia / Ukraine / Cyprus / Lithuania / Georgia": 1
    },
-   "shown": 16
+   "shown": 17
   },
   "ashby/lilt-production": {
    "company": "LILT",
@@ -1374,23 +1381,22 @@
   },
   "ashby/progress-partners": {
    "company": "Progress Partners",
-   "fetched": 8,
-   "skipped_location": 2,
+   "fetched": 7,
+   "skipped_location": 1,
    "top_locations": {
     "European Union / Georgia / Ukraine / Serbia / Turkey": 2,
     "European Union / Serbia / Turkey": 1,
     "Canada": 1,
     "European Union / Ukraine / Sri Lanka / Serbia / Turkey / South Africa / United Kingdom": 1,
     "European Union / Ukraine / Serbia / Turkey": 1,
-    "United Kingdom / France / Portugal / Netherlands / Canada / Belgium / South Africa / Spain / Ireland": 1,
     "European Union / Georgia / Ukraine / Serbia / Turkey / Moldova": 1
    },
    "shown": 6
   },
   "workable/supportyourapp": {
    "company": "SupportYourApp",
-   "fetched": 353,
-   "skipped_location": 247,
+   "fetched": 359,
+   "skipped_location": 253,
    "skipped_country_in_title": 95,
    "skipped_office": 3,
    "top_locations": {
@@ -1399,16 +1405,16 @@
     "Santiago, Chile (Remote)": 8,
     "Bogotá, Colombia (Remote)": 8,
     "Italy (Remote)": 7,
-    "São Paulo, Brazil (Remote)": 5,
+    "São Paulo, Brazil (Remote)": 6,
+    "Tunis, Tunisia (Remote)": 6,
     "Belgrade, Serbia (Remote)": 5,
-    "Tunis, Tunisia (Remote)": 5,
     "Casablanca, Morocco (Remote)": 5,
+    "Rabat, Morocco (Remote)": 5,
     "Bucharest, Romania (Remote)": 5,
     "Mexico City, Mexico (Remote)": 4,
+    "Quito, Ecuador (Remote)": 4,
     "Mexico (Remote)": 4,
-    "San Salvador, El Salvador (Remote)": 4,
-    "Yerevan, Armenia (Remote)": 4,
-    "Rabat, Morocco (Remote)": 4
+    "San Salvador, El Salvador (Remote)": 4
    },
    "shown": 4
   },
@@ -1575,13 +1581,13 @@
   },
   "greenhouse/nebius": {
    "company": "Nebius",
-   "fetched": 315,
-   "skipped_location": 232,
+   "fetched": 312,
+   "skipped_location": 230,
    "skipped_country_in_title": 12,
    "top_locations": {
-    "Amsterdam, Netherlands": 38,
+    "Amsterdam, Netherlands": 36,
     "United States": 31,
-    "Remote - Europe": 26,
+    "Remote - Europe": 25,
     "Amsterdam, Netherlands; Remote - Europe": 24,
     "Remote - United States": 18,
     "Singapore": 14,
@@ -1641,10 +1647,10 @@
   },
   "workable/lago-1": {
    "company": "Lago",
-   "fetched": 380,
-   "skipped_location": 225,
+   "fetched": 379,
+   "skipped_location": 224,
    "top_locations": {
-    "Philippines (Remote)": 70,
+    "Philippines (Remote)": 69,
     "Argentina (Remote)": 31,
     "Serbia (Remote)": 30,
     "Colombia (Remote)": 26,
@@ -1684,7 +1690,7 @@
   },
   "workable/remofirst": {
    "company": "RemoFirst",
-   "fetched": 71,
+   "fetched": 72,
    "skipped_location": 51,
    "skipped_country_in_title": 13,
    "top_locations": {
@@ -1696,15 +1702,15 @@
     "Colombia (Remote)": 3,
     "Brazil (Remote)": 3,
     "Bulgaria (Remote)": 3,
+    "United Arab Emirates (Remote)": 3,
     "Spain (Remote)": 3,
-    "Kazakhstan (Remote)": 3,
     "Philippines (Remote)": 2,
     "Mexico (Remote)": 2,
     "Argentina (Remote)": 2,
     "Chile (Remote)": 2,
     "North Macedonia (Remote)": 2
    },
-   "shown": 1
+   "shown": 2
   },
   "workable/bestserviceteam": {
    "company": "Best Service Team",
@@ -1879,11 +1885,11 @@
   },
   "ashby/trust-wallet": {
    "company": "Trust Wallet",
-   "fetched": 8,
+   "fetched": 7,
    "top_locations": {
-    "Remote - Global": 8
+    "Remote - Global": 7
    },
-   "shown": 8
+   "shown": 7
   },
   "ashby/creator-match": {
    "company": "Creator Match",
@@ -1919,12 +1925,14 @@
   },
   "workable/cloudlinux-1": {
    "company": "CloudLinux",
-   "fetched": 19,
-   "skipped_location": 15,
+   "fetched": 25,
+   "skipped_location": 20,
    "skipped_country_in_title": 3,
    "top_locations": {
     "Warsaw, Poland (Remote)": 2,
     "Madrid, Spain (Remote)": 2,
+    "Sofia, Bulgaria (Remote)": 2,
+    "Podgorica, Montenegro (Remote)": 2,
     "Georgia (Remote)": 1,
     "Armenia (Remote)": 1,
     "Serbia (Remote)": 1,
@@ -1934,12 +1942,10 @@
     "South Korea (Remote)": 1,
     "Singapore (Remote)": 1,
     "Tbilisi, Georgia (Remote)": 1,
-    "Sofia, Bulgaria (Remote)": 1,
     "Yerevan, Armenia (Remote)": 1,
-    "Podgorica, Montenegro (Remote)": 1,
     "Prague, Czechia (Remote)": 1
    },
-   "shown": 1
+   "shown": 2
   },
   "workable/openborder": {
    "company": "OpenBorder",
@@ -1952,25 +1958,25 @@
   },
   "workable/pairedrecruiting": {
    "company": "Paired",
-   "fetched": 154,
-   "skipped_location": 112,
-   "skipped_country_in_title": 36,
+   "fetched": 147,
+   "skipped_location": 111,
+   "skipped_country_in_title": 30,
    "skipped_office": 2,
    "top_locations": {
     "Brazil (Remote)": 20,
     "Mexico (Remote)": 16,
-    "Colombia (Remote)": 16,
-    "Philippines (Remote)": 12,
+    "Colombia (Remote)": 14,
     "Argentina (Remote)": 10,
+    "Philippines (Remote)": 10,
     "Portugal (Remote)": 9,
-    "Poland (Remote)": 8,
+    "Poland (Remote)": 7,
     "Spain (Remote)": 7,
     "Ukraine (Remote)": 7,
     "Ecuador (Remote)": 7,
     "Peru (Remote)": 6,
     "Venezuela, Bolivarian Republic of (Remote)": 6,
-    "Indonesia (Remote)": 6,
     "United States (Remote)": 4,
+    "Indonesia (Remote)": 4,
     "Serbia (Remote)": 3
    },
    "shown": 4
@@ -1989,10 +1995,10 @@
   },
   "workable/goglobal": {
    "company": "GoGlobal",
-   "fetched": 52,
+   "fetched": 51,
    "skipped_country_in_title": 13,
    "skipped_location": 31,
-   "skipped_office": 5,
+   "skipped_office": 4,
    "top_locations": {
     "Romania (Remote)": 7,
     "Colombia (Remote)": 5,
@@ -2061,13 +2067,12 @@
   },
   "lever/weloglobal": {
    "company": "Welo Global",
-   "fetched": 396,
-   "serbian_language_jobs": 12,
+   "fetched": 386,
+   "serbian_language_jobs": 11,
    "skipped_country_in_title": 2,
    "skipped_office": 3,
    "top_locations": {
     "Zagreb, Croatia": 1,
-    "Sarajevo / Remote, Worldwide / Remote - Europe / Remote": 1,
     "Croatia / Remote - Europe / Remote, Worldwide": 1,
     "Serbia / Remote, Worldwide / Remote - Europe": 1,
     "California / Sunnyvale, CA / San Francisco Bay Area, CA / Seattle, WA / Redmond, Washington / Burlingame, CA / New York City Metropolitan Area / Austin, TX / Washington, D.C. / Los Angeles, CA / Chicago, IL / Boston, MA": 1,
@@ -2079,7 +2084,7 @@
     "Serbia / Remote - Europe": 1,
     "Croatia": 1
    },
-   "shown": 7
+   "shown": 6
   },
   "greenhouse/agency": {
    "company": "Invisible",
@@ -2105,7 +2110,7 @@
   },
   "greenhouse/prolific": {
    "company": "Prolific",
-   "fetched": 37,
+   "fetched": 38,
    "serbian_language_jobs": 0,
    "shown": 0
   },
@@ -2128,8 +2133,8 @@
     "Belgrade, Serbia": 3,
     "Riyadh, Saudi Arabia": 3,
     "Hong Kong": 3,
-    "Ciudad de México, Mexico": 2,
-    "Johannesburg, South Africa": 2
+    "Mumbai, India": 3,
+    "Ciudad de México, Mexico": 2
    },
    "shown": 3
   },
@@ -2173,22 +2178,22 @@
   },
   "discovered": {
    "company": "(found automatically)",
-   "boards": 170,
-   "fetched": 16975,
+   "boards": 171,
+   "fetched": 17088,
    "errors": 0,
    "shown": 0
   },
   "weworkremotely": {
-   "fetched": 1416,
+   "fetched": 1377,
    "shown": 27
   },
   "himalayas": {
    "fetched": 300,
-   "shown": 262
+   "shown": 267
   },
   "jobicy": {
-   "fetched": 1241,
-   "shown": 17
+   "fetched": 1245,
+   "shown": 19
   },
   "remoteok": {
    "fetched": 100,
@@ -2200,7 +2205,7 @@
    "shown": 7
   },
   "closed_at_company": {
-   "count": 34,
+   "count": 28,
    "jobs": [
     "English to Slovak UI & Marketing Linguist (Welo Global, Jobicy)",
     "English to Romanian Automotive Linguist (Welo Global, Jobicy)",
@@ -2219,12 +2224,6 @@
     "English to Belarusian Review Lead for UI, Marketing & Product Content (Welo Global, Jobicy)",
     "*Scout Junior Quality Coordinator - Spanish (Mexico) (Welo Global, Jobicy)",
     "*Scout Junior Quality Coordinator - Portuguese (Brazil) (Welo Global, Jobicy)",
-    "Project Beid - Korean E-commerce Product Matching Annotation Reviewer (Welo Global, Jobicy)",
-    "MSR Project - Spanish (Spain) Quality Control (Welo Global, Jobicy)",
-    "MSR Project - Portuguese (Brazil) Quality Control (Welo Global, Jobicy)",
-    "MSR Project - Korean Quality Control (Welo Global, Jobicy)",
-    "MSR Project - Japanese Quality Control (Welo Global, Jobicy)",
-    "Ads Quality Rater - Farsi (Turkey) (Welo Global, Jobicy)",
     "(Senior) Behavioral Researcher & Strategist (Appleseed, We Work Remotely)",
     "Senior Product Manager, Data Product & Integrations (TRM Labs, We Work Remotely)",
     "Senior AI Automation Engineer - Talent (TRM Labs, We Work Remotely)",
@@ -2234,59 +2233,24 @@
     "Entry Level Sales Associate -- Work From Home (AO Globe Life, We Work Remotely)",
     "Regional Sales Director (West) (Sysdig, We Work Remotely)",
     "Lead Strategic Engagement Manager, Mexico (Duolingo, We Work Remotely)",
-    "Product Manager (MailerLite, Himalayas)",
+    "Record POV videos at home, flexible schedule (Mindrift, Himalayas)",
     "Unified Support Engineer (remote work) (CloudLinux, Himalayas)"
    ],
    "shown": 0
   },
   "jobicy_too_old": {
-   "count": 45,
+   "count": 10,
    "jobs": [
-    "Business Development Manager (Baden-Württemberg) (Ajax Systems)",
-    "Account Manager - Speech & AI Technologies (Side)",
-    "Alliances & Channels Leader (Canonical)",
-    "English to German Austria Medical Devices Linguist (Welo Global)",
     "Architect II (CannonDesign)",
-    "Senior Product Design Manager (LastPass)",
-    "Senior Product Designer II, Revenue Experimentation (Life360)",
     "Senior Account Manager (IMA Financial Group)",
-    "Senior Security Engineer - Corporate Security (Ashby)",
-    "Staff Security Engineer - SecOps & Threats (6sense)",
-    "Senior Product Security Engineer (AlphaSense)",
-    "Security Engineer (Roboflow)",
-    "Analytics Engineer - Campaign Intelligence (VTEX)",
-    "Senior Data Scientist (Applied ML) (NerdWallet)",
-    "Sr. Data Scientist, Forward-Deployed (6sense)",
-    "Senior Data Scientist (Applied ML) - Canada (NerdWallet)",
-    "Applied AI Data Scientist (AE Studio)",
-    "Alignment Scientist/Engineer (AE Studio)",
-    "Lead Data Scientist (Monzo)",
-    "Director, Text-to-Speech Synthesis Research (Deepgram)",
-    "Staff ML/AI Platform Engineer (BetterHelp)",
-    "Senior Platform Engineer - US Remote (PerfectServe)",
-    "Devices & IOT Field Engineering Manager (Americas) (Canonical)",
-    "Senior Corporate Accounting & Compliance Analyst II (NerdWallet)",
-    "Director, Revenue Accounting (6sense)",
+    "Manager, Government Pricing (Model N)",
+    "Dispatch Specialist (Solari, Inc.)",
     "Crisis Specialist I (Solari, Inc.)",
     "APP - Oscar Virtual Care (Part-time) (Oscar)",
-    "Part Time Remote Licensed Talk Therapist - Fee For Service (Thriveworks)",
-    "Part Time Remote Psychiatric Nurse Practitioner - Fee For Service (Thriveworks)",
-    "Technical Recruiter (Roboflow)",
-    "Global Financial Crime/Sanctions Legal Counsel (Binance)",
+    "Electrical Assessor II (CannonDesign)",
+    "Senior Product Manager – Agentic Platform (PointClickCare)",
     "Principal Product Manager, Revenue Cycle Management (PointClickCare)",
-    "Alignment Research Manager (AE Studio)",
-    "Localisation Project Manager (Smartling)",
-    "Technical Program Manager (Phaidra)",
-    "508 Compliance Specialist (Oddball)",
-    "Finnish Tech Linguistic Tester (Welo Global)",
-    "Distributed Systems Testing Software Engineer, Python / Go (Canonical)",
-    "SEO Strategist - Canada (Brafton)",
-    "Technical Support Specialist , US East Coast (Nash)",
-    "Database Support Engineer (Japanese Speaking) (Supabase)",
-    "Associate Linux Support Engineer (Canonical)",
-    "Named Technical Support Engineer (Roboflow)",
-    "Senior Product Design Manager (LastPass)",
-    "Senior Product Designer II, Revenue Experimentation (Life360)"
+    "Implementation Support Specialist (SmithRx)"
    ],
    "shown": 0
   }
