@@ -136,6 +136,15 @@ article.read h2{margin-top:6px}
 .contact b{color:var(--ink);user-select:all}
 footer{border-top:1px solid var(--line);padding-block:20px;color:var(--muted);font-size:.82rem}
 footer p{margin:0 0 6px;max-width:75ch}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+.cookie{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--surface);border-top:1px solid var(--line);
+  box-shadow:0 -4px 16px rgba(0,0,0,.08);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:center;
+  padding:12px max(16px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px))}
+.cookie[hidden]{display:none}
+.cookie p{margin:0;max-width:70ch;font-size:.88rem;color:var(--ink)}
+.ck-btns{display:flex;gap:8px}
+.ck-btns .book{margin-top:0}
+.ck-no{background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer}
 @media (prefers-reduced-motion:no-preference){.job,.card{transition:border-color .15s}.job:hover,.card:hover{border-color:color-mix(in srgb,var(--danube) 45%,var(--line))}}
 </style>
 </head>
@@ -249,9 +258,15 @@ footer p{margin:0 0 6px;max-width:75ch}
 
 <footer><div class="wrap">
   <p data-i18n-html="foot1"></p>
-  <p><a href="#o-meni" data-contact="question" data-i18n="footContact"></a></p>
+  <p><a href="#o-meni" data-contact="question" data-i18n="footContact"></a> · <button type="button" class="linkbtn" id="ck-open" data-i18n="ckSettings"></button></p>
   <p data-i18n="foot2"></p>
 </div></footer>
+
+<div class="cookie" id="cookie" role="dialog" aria-labelledby="ck-text" hidden>
+  <p id="ck-text" data-i18n="ckText"></p>
+  <div class="ck-btns"><button type="button" class="ck-no" id="ck-no" data-i18n="ckNo"></button>
+  <button type="button" class="book" id="ck-yes" data-i18n="ckYes"></button></div>
+</div>
 
 <script>
 /* ================= EDIT HERE =================
@@ -304,7 +319,8 @@ const T = {
   ctInvalid:"Popunite ime, ispravan email i poruku.",ctPrivacy:"Vaš email koristim samo da vam odgovorim.",ctSoon:"Kontakt forma uskoro.",
   formSoon:"Obrazac uskoro.",emailLabel:"Ili pišite na:",
   book:"Zakaži termin",contactMe:"Javite se",svcAsk:"Zanima me: ",bookNote:"Zakazivanje uskoro.",priceTbd:"Cena uskoro",
-  foot1:'Oglasi: <a href="https://jobicy.com" target="_blank" rel="noopener">Jobicy</a>, <a href="https://remoteok.com" target="_blank" rel="noopener">Remote OK</a> i stranice za zapošljavanje samih kompanija. Svaki oglas vodi na originalni izvor.',foot2:"© 2026 Globalni Poslovi",footContact:"Kontakt"},
+  foot1:'Oglasi: <a href="https://jobicy.com" target="_blank" rel="noopener">Jobicy</a>, <a href="https://remoteok.com" target="_blank" rel="noopener">Remote OK</a>, <a href="https://remotive.com" target="_blank" rel="noopener">Remotive</a>, <a href="https://weworkremotely.com" target="_blank" rel="noopener">We Work Remotely</a>, <a href="https://himalayas.app" target="_blank" rel="noopener">Himalayas</a> i stranice za zapošljavanje samih kompanija. Svaki oglas vodi na originalni izvor.',foot2:"© 2026 Globalni Poslovi",footContact:"Kontakt",
+  ckText:"Koristimo Microsoft Clarity da vidimo kako se sajt koristi (klikovi, skrolovanje), kako bismo ga poboljšali. Clarity postavlja kolačiće. Ne vidimo i ne čuvamo ono što upisujete u polja.",ckYes:"Prihvatam",ckNo:"Ne hvala",ckSettings:"Kolačići"},
  en:{navJobs:"Jobs",navArticles:"Guides",navCoaching:"Support",navAbout:"About",
   heroTitle:"Jobs you can do from Serbia",
   heroLede:"Remote, asynchronous roles at international companies, filtered so you only see the ones that accept candidates in Serbia. Searching is free, always.",
@@ -337,7 +353,8 @@ const T = {
   ctInvalid:"Please fill in your name, a valid email and a message.",ctPrivacy:"I use your email only to reply to you.",ctSoon:"Contact form coming soon.",
   formSoon:"Form coming soon.",emailLabel:"Or write to:",
   book:"Book a session",contactMe:"Contact me",svcAsk:"I'm interested in: ",bookNote:"Booking coming soon.",priceTbd:"Price coming soon",
-  foot1:'Listings: <a href="https://jobicy.com" target="_blank" rel="noopener">Jobicy</a>, <a href="https://remoteok.com" target="_blank" rel="noopener">Remote OK</a> and companies\' own career pages. Every listing links to its original source.',foot2:"© 2026 Globalni Poslovi",footContact:"Contact"}
+  foot1:'Listings: <a href="https://jobicy.com" target="_blank" rel="noopener">Jobicy</a>, <a href="https://remoteok.com" target="_blank" rel="noopener">Remote OK</a>, <a href="https://remotive.com" target="_blank" rel="noopener">Remotive</a>, <a href="https://weworkremotely.com" target="_blank" rel="noopener">We Work Remotely</a>, <a href="https://himalayas.app" target="_blank" rel="noopener">Himalayas</a> and companies\' own career pages. Every listing links to its original source.',foot2:"© 2026 Globalni Poslovi",footContact:"Contact",
+  ckText:"We use Microsoft Clarity to see how the site is used (clicks, scrolling) so we can improve it. Clarity sets cookies. We don't see or store what you type into fields.",ckYes:"Accept",ckNo:"No thanks",ckSettings:"Cookies"}
 };
 
 const CATS = [
@@ -532,7 +549,7 @@ function renderJobs() {
         ${j.type ? `<span class="tag">${esc(j.type)}</span>` : ""}${j.level ? `<span class="tag">${esc(j.level)}</span>` : ""}
       </div></div>
       <div class="side"><span class="sal">${esc(sal)}</span>
-        <a class="apply" href="${esc(url)}" target="_blank" rel="noopener">${esc(L.apply)} ↗</a>
+        <a class="apply" href="${esc(url)}" target="_blank" rel="noopener" data-track-cat="${esc(j.category || "")}" data-track-src="${esc(j.source || "")}">${esc(L.apply)} ↗</a>
         <span class="src">${esc(L.via)}: ${j.sourceUrl ? `<a href="${esc(j.sourceUrl)}" target="_blank" rel="noopener">${esc(j.source)}</a>` : esc(j.source)}</span></div></div>`;
   }).join("");
   $("more").hidden = list.length <= shown;
@@ -638,6 +655,48 @@ $("contact-form").addEventListener("submit", async e => {
 });
 $("more").addEventListener("click", () => { shown += PAGE; renderJobs(); });
 window.addEventListener("hashchange", route);
+
+/* Microsoft Clarity: loads only after the visitor clicks "Prihvatam" (choice is remembered in this browser) */
+const CLARITY_ID = "100dvkq4s9q";
+let clarityOn = false;
+function loadClarity() {
+  if (clarityOn || !CLARITY_ID) return; clarityOn = true;
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", CLARITY_ID);
+  window.clarity("consent");
+}
+const track = (name, tags) => {
+  if (!clarityOn || !window.clarity) return;
+  try { Object.entries(tags || {}).forEach(([k, v]) => v && window.clarity("set", k, String(v))); window.clarity("event", name); } catch (_) {}
+};
+let ckChoice = null; try { ckChoice = localStorage.getItem("gp-cookies"); } catch (_) {}
+if (ckChoice === "yes") loadClarity(); else if (ckChoice !== "no") $("cookie").hidden = false;
+$("ck-yes").addEventListener("click", () => { try { localStorage.setItem("gp-cookies", "yes"); } catch (_) {} $("cookie").hidden = true; loadClarity(); });
+$("ck-no").addEventListener("click", () => {
+  try { localStorage.setItem("gp-cookies", "no"); } catch (_) {}
+  $("cookie").hidden = true;
+  if (clarityOn && window.clarity) { try { window.clarity("consent", false); } catch (_) {} }
+});
+$("ck-open").addEventListener("click", () => { $("cookie").hidden = false; });
+// What we count: apply clicks (with category and source), filters, newsletter and contact form
+document.addEventListener("click", e => {
+  const ap = e.target.closest("a.apply");
+  if (ap) return track("prijavi_se", {apply_category: ap.dataset.trackCat, apply_source: ap.dataset.trackSrc});
+  const ch = e.target.closest("[data-cat]"); if (ch) return track("filter_kategorija", {filter_category: ch.dataset.cat});
+  const g = e.target.closest("[data-geo]"); if (g) return track("filter_lokacija", {filter_geo: g.dataset.geo});
+  const nl = e.target.closest(`a[href="${NEWSLETTER_URL}"]`); if (nl) return track("newsletter");
+  const ar = e.target.closest("[data-art]"); if (ar) return track("saveti_clanak");
+  const l = e.target.closest("[data-lang]"); if (l) return track("jezik", {language: l.dataset.lang});
+  if (e.target.closest("#more")) return track("prikazi_vise");
+}, true);
+["age", "sort"].forEach(id => $(id).addEventListener("change", () => track("filter_" + id, {["filter_" + id]: $(id).value})));
+["async-only", "nontech-only", "serbian-only", "re-only"].forEach(id =>
+  $(id).addEventListener("change", () => $(id).checked && track("filter_" + id.replace("-only", ""))));
+$("q").addEventListener("change", () => $("q").value.trim() && track("pretraga"));
+$("contact-form").addEventListener("submit", () => track("kontakt_forma", {contact_topic: $("ct-topic").value}));
 
 applyLang(); route();
 fetch("data/jobs.json", {cache: "no-cache"})
