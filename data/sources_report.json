@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-30T01:29:16.510505+00:00",
- "shown_total": 1164,
+ "updated": "2026-12-30T02:45:38.759264+00:00",
+ "shown_total": 1162,
  "shown_real_estate_construction": 38,
  "shown_engineering": 14,
  "shown_hybrid_serbia": 27,
- "shown_from_found_companies": 396,
+ "shown_from_found_companies": 395,
  "skipped_country_in_title": [
   "Channel Partner Sales Executive, Japan (Canonical)",
   "Devices & IOT Field Engineering Manager (Americas) (Canonical)",
@@ -904,8 +904,6 @@
   "Regional Vice President (RVP) of Sales - US (Quantum Metric)",
   "Marketing Director, APAC (Echodyne)",
   "Marketing Manager, Brazil (Ahrefs)",
-  "Lifecycle & CRM - LATAM (Binance)",
-  "Events & Community Intern(Brazil) (Binance)",
   "Business Unit Head, Japan (BJAK)",
   "Transaction Manager, Canada (Anthropic)",
   "Country Manager, Canada (Tenable)",
@@ -932,7 +930,6 @@
   "Engineering Leader - UK (Ashby)",
   "Solution Architect - US (Stardog)",
   "Lead Engineer (US) (BJAK)",
-  "GTM Systems Architect - APAC (Elevenlabs)",
   "Senior Solution Architect - United States (JumpCloud)",
   "Database Support Engineer (APAC) (Supabase)",
   "Support Specialist - Tier 1 - US Remote (PerfectServe)",
@@ -2034,7 +2031,7 @@
   },
   "lever/crypto": {
    "company": "Crypto.com",
-   "fetched": 113,
+   "fetched": 114,
    "serbian_language_jobs": 0,
    "shown": 0
   },
@@ -2115,16 +2112,16 @@
   "discovered": {
    "company": "(found automatically)",
    "boards": 185,
-   "fetched": 17732,
+   "fetched": 17733,
    "errors": 0,
    "shown": 0
   },
   "himalayas": {
    "fetched": 300,
-   "shown": 271
+   "shown": 270
   },
   "jobicy": {
-   "fetched": 1298,
+   "fetched": 1299,
    "shown": 25
   },
   "remoteok": {
@@ -2137,7 +2134,7 @@
    "shown": 5
   },
   "closed_at_company": {
-   "count": 22,
+   "count": 21,
    "jobs": [
     "German to Swiss French - Life Sciences Linguist (Welo Global, Jobicy)",
     "English to Slovak UI & Marketing Linguist (Welo Global, Jobicy)",
@@ -2155,7 +2152,6 @@
     "Ads Quality Rater - Cantonese (Hong Kong) (Welo Global, Jobicy)",
     "MSR Project - French (France) Quality Control (Welo Global, Jobicy)",
     "MSR Project - Chinese Quality Control (Welo Global, Jobicy)",
-    "English to Belarusian Review Lead for UI, Marketing & Product Content (Welo Global, Jobicy)",
     "*Scout Junior Quality Coordinator - Spanish (Mexico) (Welo Global, Jobicy)",
     "*Scout Junior Quality Coordinator - Portuguese (Brazil) (Welo Global, Jobicy)",
     "English to Bulgarian Review Lead for UI, Marketing & Product Content (Welo Global, Jobicy)",
@@ -2165,10 +2161,11 @@
    "shown": 0
   },
   "jobicy_too_old": {
-   "count": 16,
+   "count": 17,
    "jobs": [
     "Architect II (CannonDesign)",
     "Senior Account Manager (IMA Financial Group)",
+    "Staff Platform Security Engineer (100% Remote within Spain) (Docplanner)",
     "Senior Platform Engineer (100% Remote within Türkiye) (Docplanner)",
     "Accounting Superheroes - Associates, Managers, Senior Managers (van den Boom &#038; Associates)",
     "Manager, Government Pricing (Model N)",
@@ -2187,8 +2184,8 @@
    "shown": 0
   },
   "descriptions": {
-   "jobs_with_description": 1086,
-   "total_kb": 5925,
+   "jobs_with_description": 1084,
+   "total_kb": 5909,
    "shown": 0
   }
  }
