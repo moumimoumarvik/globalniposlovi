@@ -17,20 +17,21 @@
 :root{
   --paper:#f5f6f3; --surface:#ffffff; --ink:#16212b; --muted:#5b6672; --line:#dde2e0;
   --danube:#1c6b86; --danube-soft:#e3f0f4; --ochre:#b57d12; --ochre-soft:#fbf1dc; --focus:#1c6b86;
+  --hero:#16212b; --strip:#1c6b86; --gold:#e7b552; --ochre-ink:#6f4c0a; --t2:#e8eef7; --t2-ink:#2f4f86; --t3:#eef3e6; --t3-ink:#47622a;
   --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){:root{
   --paper:#10171d; --surface:#18222a; --ink:#e7ecee; --muted:#9aa7b1; --line:#2a3741;
-  --danube:#6fbcd6; --danube-soft:#16323d; --ochre:#e7b552; --ochre-soft:#33280f; --focus:#6fbcd6; color-scheme:dark}}
+  --danube:#6fbcd6; --danube-soft:#16323d; --ochre:#e7b552; --ochre-soft:#33280f; --focus:#6fbcd6;
+  --hero:#1a2731; --strip:#17566c; --ochre-ink:#f0c777; --t2:#1b2740; --t2-ink:#a9c0ea; --t3:#1f2a17; --t3-ink:#b2d192; color-scheme:dark}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55}
 a{color:var(--danube)}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 [hidden]{display:none!important}
-.wrap{max-width:960px;margin:0 auto;padding-left:16px;padding-right:16px}
 header{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:12px}
 .brand{font-family:var(--display);font-weight:800;font-size:1.3rem;letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
@@ -49,68 +50,21 @@ nav a[aria-current="page"]{background:var(--danube-soft);color:var(--danube)}
   nav a[aria-current="page"]:first-child{padding-left:12px}
   nav a{padding:6px 12px;white-space:nowrap}
 }
-main{padding-block:28px 56px}
+main{padding-block:0 56px}
+main>section.wrap{padding-top:28px}
 h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;text-wrap:balance;margin:0}
 h1{font-size:clamp(1.8rem,4.6vw,2.7rem);line-height:1.08;font-weight:800}
 h2{font-size:1.45rem;font-weight:700}
 h3{font-size:1.08rem;font-weight:700;line-height:1.3}
 .lede{color:var(--muted);max-width:62ch;margin:10px 0 0}
 .intro{display:grid;gap:6px;margin-bottom:22px}
-.alerts{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;background:var(--danube-soft);
-  border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:22px}
-.alerts h2{margin:0 0 2px;font-size:1.05rem}
-.alerts p{margin:0;font-size:.9rem;color:var(--muted);max-width:60ch}
-.al-text{flex:1 1 300px;min-width:0}
-.al-row{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 260px;min-width:0;max-width:460px}
-.al-row input[type=email]{flex:1 1 180px;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
-.al-row .book{margin-top:0;white-space:nowrap}
-.al-status{flex-basis:100%;font-size:.88rem}
-.al-cats{flex-basis:100%;border:0;margin:0;padding:0;min-width:0}
-.al-cats legend{font-size:.85rem;font-weight:600;margin-bottom:6px;padding:0}
-#al-cats{display:flex;flex-wrap:wrap;gap:6px}
-.al-cat{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 11px;font-size:.84rem;cursor:pointer}
-.al-cat:has(input:checked){border-color:var(--danube);color:var(--danube);font-weight:600}
-.al-cat input{accent-color:var(--danube);margin:0}
-.al-status:empty{display:none}
-.al-status.ok{color:var(--danube);font-weight:600}
-.al-status.err{color:var(--ochre);font-weight:600}
-.alerts-inline{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;border:1px dashed var(--danube);border-radius:12px;padding:14px 16px}
-.alerts-inline p{margin:0;font-weight:600}
-.job-title{color:inherit;text-decoration:none}
-.job-title:hover,.job-title:focus-visible{color:var(--danube);text-decoration:underline;text-underline-offset:3px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:.88rem;color:var(--muted)}
 .facts b{color:var(--ink);font-weight:600}
-.geo-tabs{display:flex;flex-wrap:wrap;gap:0;margin-bottom:14px;border-bottom:1px solid var(--line)}
-.geo-tabs button{border:0;background:none;padding:10px 14px;margin-bottom:-1px;cursor:pointer;font-weight:600;color:var(--muted);border-bottom:2px solid transparent}
-.geo-tabs button[aria-pressed="true"]{color:var(--danube);border-bottom-color:var(--danube)}
-.filters{display:grid;grid-template-columns:1fr auto auto;gap:10px;margin-bottom:12px}
-@media (max-width:560px){.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}}
-.filters input,.filters select{width:100%;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 12px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;cursor:pointer;font-size:.85rem;color:var(--muted)}
-.chip[aria-pressed="true"]{border-color:var(--danube);background:var(--danube-soft);color:var(--danube);font-weight:600}
-.toggles{display:flex;flex-wrap:wrap;gap:4px 20px;margin-bottom:14px}
-.toggles .toggle{margin-bottom:0}
-.chip .n{font-size:.75rem;opacity:.7;font-variant-numeric:tabular-nums;margin-left:2px}
-.toggle{display:inline-flex;align-items:center;gap:8px;font-size:.88rem;color:var(--muted);margin-bottom:14px;cursor:pointer}
-.toggle input{accent-color:var(--danube);width:16px;height:16px}
-.count{font-size:.85rem;color:var(--muted);margin-bottom:8px;font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;gap:4px 14px}
-.jobs{display:grid;gap:10px}
-.job{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:start}
-.job>div{min-width:0}
-.job .co{color:var(--muted);font-size:.9rem}
-.job .ex{color:var(--muted);font-size:.85rem;margin:6px 0 0;overflow-wrap:anywhere}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .tag{font-size:.75rem;padding:2px 8px;border-radius:6px;background:var(--paper);color:var(--muted);border:1px solid var(--line)}
 .tag.new{background:var(--danube);color:var(--surface);border-color:transparent;font-weight:700}
-.toggle.strong{border:1.5px solid var(--danube);border-radius:999px;padding:5px 12px;color:var(--danube);font-weight:600}
 .tag.ok{background:var(--danube-soft);color:var(--danube);border-color:transparent;font-weight:600}
-.side{text-align:right;display:grid;gap:6px;justify-items:end}
-.sal{font-weight:600;font-variant-numeric:tabular-nums;font-size:.9rem;white-space:nowrap}
-.src{font-size:.75rem;color:var(--muted)}
-.apply{display:inline-block;border-radius:8px;padding:6px 12px;font-size:.85rem;font-weight:600;background:var(--ink);color:var(--paper);text-decoration:none;white-space:nowrap}
-@media (max-width:560px){.job{grid-template-columns:1fr}.side{text-align:left;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}}
 .empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
 .more{margin:16px auto 0;display:block;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 18px;font-weight:600;cursor:pointer}
 .ad-slot{margin:20px 0;min-height:90px;border:1px dashed var(--line);border-radius:12px}
@@ -131,7 +85,6 @@ article.read h2{margin-top:6px}
 .about p{margin:0;max-width:65ch}
 .tag.sr{background:var(--ink);color:var(--paper);border-color:transparent;font-weight:600}
 .tag.pick{background:var(--ochre-soft);color:var(--ochre);border-color:transparent;font-weight:600}
-.job.featured{border-color:color-mix(in srgb,var(--ochre) 45%,var(--line))}
 .news{margin-top:28px;padding:20px;border-radius:12px;background:var(--surface);border:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
 .news>div{min-width:0;flex:1 1 300px;display:grid;gap:4px}
 .news p{margin:0;color:var(--muted);font-size:.92rem;max-width:60ch}
@@ -168,7 +121,200 @@ footer p{margin:0 0 6px;max-width:75ch}
 .ck-btns{display:flex;gap:8px}
 .ck-btns .book{margin-top:0}
 .ck-no{background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer}
-@media (prefers-reduced-motion:no-preference){.job,.card{transition:border-color .15s}.job:hover,.card:hover{border-color:color-mix(in srgb,var(--danube) 45%,var(--line))}}
+
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+/* ---------- Home: dark header with search, category chips and the weekly email strip ---------- */
+.hero{background:var(--hero);color:#f5f6f3}
+.hero-in{padding-block:56px 40px;display:grid;gap:20px}
+.eyebrow{margin:0;font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8fd0e6;font-variant-numeric:tabular-nums}
+.hero h1{font-size:clamp(2.3rem,6.4vw,4.4rem);line-height:1.02;letter-spacing:-.025em;color:#f5f6f3}
+.hero-lede{margin:0;max-width:600px;font-size:1.1rem;line-height:1.6;color:#c9d3d9}
+.search{display:flex;flex-wrap:wrap;gap:8px;background:#ffffff;border-radius:14px;padding:8px;max-width:780px;color:#16212b}
+.search-q{flex:999 1 260px;display:flex;align-items:center;gap:10px;padding:0 10px;min-width:0;color:#5b6672}
+.search-q input{border:0;outline:0;font:inherit;font-size:16px;color:#16212b;width:100%;min-width:0;padding:12px 0;background:transparent}
+.search-q:focus-within{box-shadow:0 0 0 2px #1c6b86;border-radius:9px}
+.search-cats{flex:1 1 200px;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px;border:0;border-left:1px solid #dde2e0;background:transparent;font:inherit;font-size:15px;color:#16212b;padding:12px 8px 12px 16px;cursor:pointer;text-align:left}
+.search-cats span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.search-cats svg{flex:none;color:#5b6672;transition:transform .15s}
+.search-cats[aria-expanded="true"] svg{transform:rotate(180deg)}
+.search-go{flex:1 1 120px;border:0;border-radius:10px;background:#1c6b86;color:#ffffff;font:inherit;font-size:16px;font-weight:700;padding:14px 22px;cursor:pointer}
+.search-go:hover{background:#175a71}
+@media (max-width:560px){.search-cats{border-left:0;border-top:1px solid #dde2e0;padding-left:10px}}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.chips-label{font-size:.88rem;color:#c9d3d9;margin-right:4px}
+.chip-list{display:contents}
+.chip{font:inherit;font-size:.88rem;font-weight:600;padding:8px 14px;border-radius:999px;cursor:pointer;border:1px solid rgba(255,255,255,.35);background:transparent;color:#ffffff;min-height:38px}
+.chip span{font-weight:500;opacity:.75}
+.chip:hover{border-color:#ffffff}
+.chip[aria-pressed="true"]{background:#ffffff;color:#16212b;border-color:#ffffff}
+.chip-clear{font:inherit;font-size:.88rem;font-weight:600;padding:8px 6px;border:0;background:transparent;color:#8fd0e6;cursor:pointer;text-decoration:underline}
+.strip{background:var(--strip)}
+.strip-in{padding-block:20px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+.al-badge{flex:none;width:46px;height:46px;border-radius:50%;background:var(--gold);color:#16212b;display:grid;place-items:center}
+.al-badge svg{width:22px;height:22px}
+.al-copy{flex:999 1 340px;min-width:0;display:grid;gap:3px}
+.al-copy b{font-family:var(--display);font-size:1.3rem;line-height:1.25;color:#ffffff}
+.al-copy span{font-size:.94rem;color:#d3ebf3}
+.al-pill{flex:1 1 420px;min-width:0;display:flex;align-items:center;gap:6px;background:#ffffff;border-radius:999px;padding:5px 5px 5px 20px}
+.al-pill input[type=email]{flex:1 1 auto;min-width:0;font:inherit;font-size:16px;padding:11px 0;border:0;outline:0;background:transparent;color:#16212b}
+.al-pill:focus-within{box-shadow:0 0 0 3px var(--gold)}
+.al-pill button{flex:none;border:0;border-radius:999px;background:#16212b;color:#ffffff;font:inherit;font-size:15px;font-weight:700;padding:13px 22px;cursor:pointer}
+.al-pill button:disabled{opacity:.6;cursor:wait}
+.al-foot{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:flex-end;font-size:.85rem;margin:-6px 0 0}
+.strip .al-foot{color:#d3ebf3}
+.al-status{margin:0;font-weight:600}
+.al-status:empty{display:none}
+.strip .al-status.ok{color:#ffffff}
+.strip .al-status.err{color:var(--gold)}
+@media (max-width:560px){.al-pill{padding-left:16px}.al-pill button{padding:12px 16px}.al-foot{justify-content:flex-start}}
+/* Sections under the header */
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:16px}
+.sec-head h2{font-size:1.6rem}
+.sec-head p{margin:0;font-size:.94rem;color:var(--muted)}
+.areas{padding-top:40px}
+.areas .sec-head h2{font-size:1.4rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.tile{display:flex;align-items:center;gap:12px;padding:10px 16px 10px 10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:inherit;text-align:left;cursor:pointer;min-height:52px}
+.tile:hover{border-color:var(--danube)}
+.tile .mk{flex:none;width:32px;height:32px;border-radius:8px;background:var(--danube-soft);color:var(--danube);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:.8rem}
+.tile .nm{flex:1 1 auto;min-width:0;font-weight:600;font-size:.94rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .ct{flex:none;font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.latest{padding-top:44px}
+.latest-head{align-items:center}
+.qf{display:flex;flex-wrap:wrap;gap:8px}
+.qf-btn{font:inherit;font-size:.88rem;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:38px}
+.qf-btn:hover{border-color:var(--danube)}
+.qf-btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.qf-saved{color:var(--danube)}
+.qf-btn svg{transition:transform .15s}
+#more-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.f-active{background:var(--danube);color:var(--surface);border-radius:999px;font-size:.72rem;padding:1px 7px}
+.f-active:empty{display:none}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.more-filters{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:flex-end;padding:16px 18px;margin-bottom:14px}
+.f-field{display:grid;gap:5px;font-size:.82rem;font-weight:600;color:var(--muted);flex:1 1 180px;min-width:0}
+.f-field select{width:100%;min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:10px 12px;font:inherit;font-weight:500;color:var(--ink)}
+.toggle{display:flex;align-items:center;gap:9px;font-size:.9rem;color:var(--ink);cursor:pointer;padding-bottom:10px}
+.toggle input{accent-color:var(--danube);width:16px;height:16px;margin:0;flex:none}
+.f-reset{font-size:.88rem;color:var(--danube);padding-bottom:12px}
+.count{font-size:.85rem;color:var(--muted);margin:0 0 4px;font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;gap:4px 14px}
+/* Job list, grouped by day */
+.day{margin:22px 0 10px;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.rows{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.rows+.rows{margin-top:10px}
+.row{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:16px 20px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row:hover{background:color-mix(in srgb,var(--danube-soft) 35%,var(--surface))}
+.row.featured{background:var(--ochre-soft)}
+.av{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1rem}
+.av.t0{background:var(--danube-soft);color:var(--danube)}.av.t1{background:var(--ochre-soft);color:var(--ochre-ink)}
+.av.t2{background:var(--t2);color:var(--t2-ink)}.av.t3{background:var(--t3);color:var(--t3-ink)}
+.row-main{flex:999 1 300px;min-width:0;display:grid;gap:3px}
+.row h3{font-family:var(--body);font-size:1.02rem;font-weight:700;letter-spacing:0;line-height:1.35}
+.job-title{color:inherit;text-decoration:none}
+.job-title::after{content:"";position:absolute;inset:0}
+.job-title:focus-visible{outline:none}
+.row:has(.job-title:focus-visible){outline:2px solid var(--focus);outline-offset:-2px}
+.row-meta{margin:0;font-size:.86rem;color:var(--muted)}
+.row-tags{flex:1 1 240px;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.when{flex:none;min-width:64px;text-align:right;font-size:.8rem;color:var(--muted);white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;font-weight:600;padding:4px 9px;border-radius:8px;background:var(--paper);color:var(--ink);white-space:nowrap}
+.pill svg{width:13px;height:13px;flex:none}
+.pill.ok{background:var(--danube-soft);color:var(--danube)}
+.pill.pay{background:var(--ochre-soft);color:var(--ochre-ink)}
+.pill.new{background:var(--danube);color:var(--surface)}
+.pill.sr{background:var(--ink);color:var(--paper)}
+.pill.pick{background:var(--surface);color:var(--ochre-ink);border:1px solid color-mix(in srgb,var(--ochre) 45%,var(--line))}
+.pill.done{color:var(--muted)}
+.save-btn{position:relative;z-index:1;flex:none;width:44px;height:44px;border-radius:10px;border:0;background:none;color:var(--danube);cursor:pointer;display:grid;place-items:center;margin:-6px -8px -6px -10px}
+.save-btn:hover{background:var(--danube-soft)}
+.save-btn svg{width:20px;height:20px}
+.save-btn[aria-pressed="true"] svg path{fill:currentColor}
+@media (max-width:640px){.row{padding:14px 14px;gap:8px 12px}.av{width:40px;height:40px;font-size:.9rem}.row-main{flex-basis:calc(100% - 110px)}
+  .row-tags{flex:1 1 0;min-width:0;justify-content:flex-start;padding-left:52px;order:3}.when{order:4;min-width:0;align-self:center}}
+@media (max-width:640px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{padding:8px 10px 8px 8px;gap:8px}.tile .mk{width:28px;height:28px}.tile .nm{font-size:.86rem}}
+/* Email reminder inside the list */
+.remind{margin:16px 0 6px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;background:var(--ochre-soft);border-radius:28px;padding:12px 12px 12px 22px}
+.remind .al-badge{width:40px;height:40px;background:var(--surface);color:var(--ochre)}
+.remind .al-badge svg{width:20px;height:20px}
+.remind .al-copy b{color:var(--ink);font-size:1.1rem}
+.remind .al-copy span{color:var(--ochre-ink)}
+.remind .al-pill{flex-basis:360px}
+.remind .al-foot{color:var(--ochre-ink)}
+.remind .al-status.ok{color:var(--danube)}.remind .al-status.err{color:var(--ochre-ink)}
+.more-wrap{display:flex;justify-content:center;margin-top:22px}
+.more{font:inherit;font-size:.95rem;font-weight:700;padding:13px 24px;border-radius:12px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.more:hover{background:var(--ink);color:var(--paper)}
+/* Guides band */
+.band{margin-top:56px;background:var(--danube-soft);border-radius:22px;padding:36px;display:flex;flex-wrap:wrap;gap:28px}
+.band:empty{display:none}
+.band-intro{flex:1 1 260px;display:grid;align-content:start;gap:10px}
+.band-intro .kicker{color:var(--danube)}
+.band-intro h2{font-size:1.8rem;line-height:1.15}
+.band-cards{flex:999 1 560px;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.band-card{display:grid;align-content:start;gap:8px;background:var(--surface);border-radius:14px;padding:18px;border:0;font:inherit;text-align:left;color:var(--ink);cursor:pointer}
+.band-card:hover{box-shadow:0 0 0 1.5px var(--danube)}
+.band-card .kicker{font-size:.72rem}
+.band-card b{font-family:var(--display);font-size:1.12rem;line-height:1.28}
+@media (max-width:560px){.band{padding:24px 18px}}
+.about{margin-top:28px}
+/* ---------- Job page ---------- */
+.jp-band{background:var(--hero);color:#f5f6f3}
+.jp-band-in{padding-block:24px 40px;display:grid;gap:20px}
+.jp-back{color:#8fd0e6;font-weight:600;font-size:.95rem;text-decoration:none;justify-self:start}
+.jp-back:hover{color:#ffffff}
+.jp-title{display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px}
+.jp-title .av{width:64px;height:64px;border-radius:16px;font-size:1.4rem}
+.jp-title>div{flex:999 1 400px;min-width:0;display:grid;gap:6px}
+.jp-title h1{font-size:clamp(1.8rem,4.4vw,3rem);line-height:1.05;color:#f5f6f3}
+.jp-title p{margin:0;font-size:1.05rem;color:#c9d3d9}
+.jp-pills{display:flex;flex-wrap:wrap;gap:8px}
+.jp-pills span{font-size:.88rem;padding:6px 12px;border-radius:9px;border:1px solid #3b4a56;color:#f5f6f3}
+.jp-pills .ok{background:var(--strip);border-color:transparent;font-weight:600}
+.jp-pills .pay{background:var(--gold);color:#16212b;border-color:transparent;font-weight:700}
+.jp-pills .pick{border-color:var(--gold);color:var(--gold);font-weight:700}
+.jp-body{padding-block:32px 24px;display:flex;flex-direction:row-reverse;flex-wrap:wrap;gap:28px;align-items:flex-start;justify-content:flex-end}
+.jp-desc{flex:999 1 560px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:36px 40px}
+@media (max-width:640px){.jp-desc{padding:22px 18px}}
+.jp-side{flex:1 1 320px;min-width:0;max-width:390px;display:grid;gap:14px}
+@media (max-width:760px){.jp-side{max-width:none}}
+@media (min-width:900px){.jp-side{position:sticky;top:76px}}
+.jp-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:14px}
+.apply-big{display:block;text-align:center;background:var(--danube);color:var(--surface);border-radius:12px;padding:15px 16px;font-weight:700;font-size:1.05rem;text-decoration:none}
+.apply-big:hover{filter:brightness(1.08)}
+.jp-via{margin:-6px 0 0;font-size:.8rem;color:var(--muted);text-align:center}
+.jp-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.jp-btn{display:flex;justify-content:center;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 8px;font:inherit;font-weight:600;font-size:.88rem;cursor:pointer;color:var(--ink);min-height:48px}
+.jp-btn svg{width:18px;height:18px;flex:none;color:var(--muted)}
+.jp-btn[aria-pressed="true"]{border-color:var(--danube);background:var(--danube-soft);color:var(--danube)}
+.jp-btn[aria-pressed="true"] svg{color:var(--danube)}
+.jp-btn[aria-pressed="true"] svg path.fillable{fill:currentColor}
+.jp-note{margin:-4px 0 0;font-size:.78rem;color:var(--muted);text-align:center}
+.jp-facts{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;font-size:.92rem;border-top:1px solid var(--line);padding-top:16px}
+.jp-facts dt{color:var(--muted)}
+.jp-facts dd{margin:0;font-weight:600;min-width:0;overflow-wrap:anywhere}
+.jp-facts small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+.jp-tags{display:flex;flex-wrap:wrap;gap:6px}
+.jp-tags span{font-size:.8rem;padding:4px 10px;border-radius:8px;background:var(--paper)}
+.locs{display:inline}
+.locs summary{display:inline;cursor:pointer;color:var(--danube);font-weight:600;font-size:.8rem}
+.jp-alerts{background:var(--ochre-soft);border-radius:18px;padding:22px;display:grid;gap:10px}
+.jp-alerts b{font-family:var(--display);font-size:1.15rem;line-height:1.25}
+.jp-alerts p{margin:0;font-size:.88rem;line-height:1.5;color:var(--ochre-ink)}
+.jp-alerts .al-pill{flex:none;padding-left:16px;border:1px solid color-mix(in srgb,var(--ochre) 35%,var(--line))}
+.jp-alerts .al-pill button{padding:12px 16px}
+.jp-alerts .al-status.ok{color:var(--danube)}.jp-alerts .al-status.err{color:var(--ochre-ink)}
+.desc{max-width:72ch;line-height:1.7;overflow-wrap:anywhere}
+.desc h3{font-size:1.25rem;margin:1.4em 0 .4em}
+.desc h3:first-child{margin-top:0}
+.desc h4{font-size:1.05rem;margin:1.2em 0 .3em}
+.desc p{margin:.6em 0}
+.desc ul,.desc ol{padding-left:1.3em;margin:.5em 0}
+.desc li{margin:.25em 0}
+.desc-note{color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);padding-top:14px;margin-top:22px}
+.jp-bottom{margin-top:26px}
+.jp-bottom .apply-big{display:inline-block}
+.jp-missing{padding:40px 0;display:grid;gap:14px;justify-items:start}
 </style>
 </head>
 <body>
@@ -187,65 +333,76 @@ footer p{margin:0 0 6px;max-width:75ch}
   </div>
 </div></header>
 
-<main class="wrap">
+<main>
   <section id="view-poslovi">
-    <div class="intro">
-      <h1 data-i18n="heroTitle">Poslovi koje možete raditi iz Srbije</h1>
-      <p class="lede" data-i18n="heroLede"></p>
-      <div class="facts"><span data-i18n-html="fact1"></span><span data-i18n-html="fact2"></span><span data-i18n-html="fact3"></span></div>
-    </div>
-    <form class="alerts" id="alerts" novalidate>
-      <div class="al-text"><h2 data-i18n="alTitle"></h2><p data-i18n="alText"></p></div>
-      <fieldset class="al-cats"><legend data-i18n="alPick"></legend><div id="al-cats"></div></fieldset>
-      <div class="al-row">
-        <label class="sr-only" for="al-email" data-i18n="alPh"></label>
-        <input id="al-email" type="email" autocomplete="email" required data-i18n-ph="alPh">
-        <input id="al-bot" type="checkbox" tabindex="-1" aria-hidden="true" class="sr-only">
-        <button class="book" id="al-send" type="submit" data-i18n="alBtn"></button>
+    <div class="hero">
+      <div class="wrap hero-in">
+        <p class="eyebrow" id="hero-count"></p>
+        <h1 data-i18n="heroTitle"></h1>
+        <p class="hero-lede" data-i18n="heroLede"></p>
+        <form class="search" id="search" role="search">
+          <label class="search-q"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span class="sr-only" data-i18n="fSearch"></span><input id="q" type="search" data-i18n-ph="searchPh"></label>
+          <button type="button" class="search-cats" id="cat-summary" aria-expanded="false" aria-controls="cat-chips"><span id="cat-summary-text"></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+          <button type="submit" class="search-go" data-i18n="searchBtn"></button>
+        </form>
+        <div class="chips" id="cat-chips" role="group" aria-labelledby="chips-label"><span class="chips-label" id="chips-label" data-i18n="pickCats"></span><span class="chip-list" id="cat-chip-list"></span></div>
       </div>
-      <p class="al-status" id="al-status" aria-live="polite"></p>
-    </form>
-    <div class="geo-tabs" role="group" aria-label="Location">
-      <button data-geo="all" aria-pressed="true" data-i18n="geoAll"></button>
-      <button data-geo="anywhere" aria-pressed="false" data-i18n="geoAnywhere"></button>
-      <button data-geo="europe" aria-pressed="false" data-i18n="geoEurope"></button>
+      <div class="strip"><form class="wrap strip-in alerts" id="alerts" novalidate></form></div>
     </div>
-    <div class="filters">
-      <input id="q" type="search" data-i18n-ph="searchPh" aria-label="Search">
-      <select id="age" aria-label="Posted">
-        <option value="0" data-i18n="ageAny"></option>
-        <option value="24" data-i18n="age24"></option>
-        <option value="72" data-i18n="age72"></option>
-        <option value="168" data-i18n="age168"></option>
-        <option value="720" data-i18n="age720"></option>
-      </select>
-      <select id="sort" aria-label="Sort">
-        <option value="new" data-i18n="sortNew"></option>
-        <option value="best" data-i18n="sortBest"></option>
-        <option value="pay" data-i18n="sortPay"></option>
-      </select>
-    </div>
-    <div class="chips" id="cats" role="group" aria-label="Categories"></div>
-    <div class="toggles">
-      <label class="toggle"><input type="checkbox" id="serbian-only"> <span data-i18n="serbianOnly"></span></label>
-      <label class="toggle"><input type="checkbox" id="nontech-only"> <span data-i18n="nontechOnly"></span></label>
-      <label class="toggle" id="re-toggle" hidden><input type="checkbox" id="re-only"> <span data-i18n="reOnly"></span></label>
-      <label class="toggle strong"><input type="checkbox" id="async-only"> <span data-i18n="asyncOnly"></span></label>
-    </div>
-    <div class="count" aria-live="polite"><span id="count"></span><span id="updated"></span></div>
-    <div class="jobs" id="jobs"></div>
-    <button class="more" id="more" hidden data-i18n="more"></button>
-    <!-- Ad slot: paste an ad code here later and remove "hidden" -->
-    <div class="ad-slot" id="ad-slot" hidden></div>
-    <p class="hired-line"><span data-i18n="hiredLine"></span> <a href="#o-meni" data-contact="hired" data-i18n="hiredLink"></a></p>
-    <div class="news" data-news></div>
-    <div class="about">
-      <h3 data-i18n="aboutTitle"></h3>
-      <p data-i18n="aboutText"></p>
+    <div class="wrap">
+      <section class="areas" aria-labelledby="areas-title">
+        <div class="sec-head"><h2 id="areas-title" data-i18n="areasTitle"></h2><p></p></div>
+        <div class="tiles" id="tiles"></div>
+      </section>
+      <section class="latest" id="latest" aria-labelledby="latest-title">
+        <div class="sec-head latest-head"><h2 id="latest-title" data-i18n="latestTitle"></h2>
+          <div class="qf" role="group" aria-label="Filters" id="qf">
+            <button type="button" class="qf-btn" data-qf="all" data-i18n="qfAll"></button>
+            <button type="button" class="qf-btn" data-qf="nontech" data-i18n="nontechOnly"></button>
+            <button type="button" class="qf-btn" data-qf="serbian" data-i18n="srTag"></button>
+            <button type="button" class="qf-btn" data-qf="async" data-i18n="async"></button>
+            <button type="button" class="qf-btn qf-saved" data-qf="saved" id="saved-label"></button>
+            <button type="button" class="qf-btn" id="more-btn" aria-expanded="false" aria-controls="more-filters"><span data-i18n="moreFilters"></span> <span class="f-active" id="f-active"></span> <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+          </div>
+        </div>
+        <div class="panel more-filters" id="more-filters" hidden>
+          <label class="f-field"><span data-i18n="fLocation"></span><select id="geo">
+            <option value="all" data-i18n="geoAll"></option>
+            <option value="anywhere" data-i18n="geoAnywhere"></option>
+            <option value="europe" data-i18n="geoEurope"></option></select></label>
+          <label class="f-field"><span data-i18n="fPosted"></span><select id="age">
+            <option value="0" data-i18n="ageAny"></option>
+            <option value="24" data-i18n="age24"></option>
+            <option value="72" data-i18n="age72"></option>
+            <option value="168" data-i18n="age168"></option>
+            <option value="720" data-i18n="age720"></option></select></label>
+          <label class="f-field"><span data-i18n="fSort"></span><select id="sort">
+            <option value="new" data-i18n="sortNew"></option>
+            <option value="best" data-i18n="sortBest"></option>
+            <option value="pay" data-i18n="sortPay"></option></select></label>
+          <label class="toggle" id="re-toggle" hidden><input type="checkbox" id="re-only"> <span data-i18n="reOnly"></span></label>
+          <button type="button" class="linkbtn f-reset" id="f-reset" data-i18n="fReset"></button>
+        </div>
+        <div class="count" aria-live="polite"><span id="count"></span><span id="updated"></span></div>
+        <div id="jobs"></div>
+        <div class="more-wrap"><button class="more" id="more" hidden></button></div>
+      </section>
+      <section class="band" id="band" aria-labelledby="band-title"></section>
+      <!-- Ad slot: paste an ad code here later and remove "hidden" -->
+      <div class="ad-slot" id="ad-slot" hidden></div>
+      <p class="hired-line"><span data-i18n="hiredLine"></span> <a href="#o-meni" data-contact="hired" data-i18n="hiredLink"></a></p>
+      <div class="about">
+        <h3 data-i18n="aboutTitle"></h3>
+        <p data-i18n="aboutText"></p>
+      </div>
     </div>
   </section>
 
-  <section id="view-saveti" hidden>
+  <section id="view-posao" hidden>
+    <div class="job-page" id="job-page"></div>
+  </section>
+
+  <section id="view-saveti" class="wrap" hidden>
     <div id="article-list">
       <div class="intro">
         <h1 data-i18n="artTitle"></h1>
@@ -256,14 +413,14 @@ footer p{margin:0 0 6px;max-width:75ch}
     <article class="read" id="article-full" hidden></article>
   </section>
 
-  <section id="view-podrska" hidden>
+  <section id="view-podrska" class="wrap" hidden>
     <div class="intro">
       <h1 data-i18n="coachTitle"></h1>
       <p class="lede" data-i18n="coachLede"></p>
     </div>
     <div class="grid" id="services"></div>
   </section>
-  <section id="view-o-meni" hidden>
+  <section id="view-o-meni" class="wrap" hidden>
     <article class="read story">
       <span class="kicker" data-i18n="storyKicker"></span>
       <h1 data-i18n="storyTitle"></h1>
@@ -322,8 +479,16 @@ const WEB3FORMS_KEY = "059675d5-5b79-40b6-ae19-bcd393ea589d";
 
 const T = {
  sr:{navJobs:"Poslovi",navArticles:"Saveti",navCoaching:"Podrška",navAbout:"O meni",
-  heroTitle:"Poslovi koje možete raditi iz Srbije",
-  heroLede:"Remote i asinhroni poslovi iz međunarodnih kompanija, filtrirani tako da vidite samo one koji primaju kandidate iz Srbije. Pretraga je besplatna, zauvek.",
+  heroTitle:"Radite za svet, iz Srbije.",
+  heroLede:"Remote poslovi iz međunarodnih kompanija, filtrirani tako da vidite samo one za koje zaista možete da se prijavite. Besplatno, zauvek.",
+  heroCount:(n,u)=>`Otvoreno za Srbiju: ${n} oglasa${u ? " · ažurirano " + u : ""}`,searchBtn:"Pretraži",pickCats:"Izaberite jednu ili više oblasti:",
+  catsPicked:n=>n===1?"1 kategorija izabrana":`${n} ${[2,3,4].includes(n%10)&&(n<12||n>14)?"kategorije izabrane":"kategorija izabrano"}`,moreCats:n=>`+ još ${n}`,lessCats:"Manje",clearCats:"Poništi",
+  areasTitle:"Pretražite po oblasti",areasNote:p=>`${p}% oglasa ne traži programiranje.`,latestTitle:"Najnoviji poslovi",qfAll:"Svi",moreFilters:"Još filtera",savedBtn:n=>`Sačuvani (${n})`,
+  dayToday:"Danas",dayYesterday:"Juče",dayWeek:"Pre 2–6 dana",dayOlder:"Ranije",
+  stripTitle:"Nemate vremena da proveravate svaki dan?",stripText:"Svakog ponedeljka vam šaljemo nove poslove iz kategorija koje izaberete. Besplatno.",
+  alCatsAll:"Šaljemo sve kategorije. Izaberite oblasti iznad da suzite izbor.",alCatsSome:x=>`Šaljemo vam: ${x}`,
+  remindTitle:"Ne propustite nove poslove",remindText:"Svakog ponedeljka mejlom, samo iz kategorija koje izaberete. Besplatno.",
+  bandTitle:"Kako da vas primete na međunarodnom tržištu",bandAll:"Svi saveti →",factType:"Vrsta",factLevel:"Nivo",factSalary:"Plata",
   fact1:"<b>Besplatno</b> za sve kandidate",fact2:"Novi poslovi <b>4 puta dnevno</b>",fact3:"Prijava na <b>originalnom</b> oglasu",
   searchPh:"Pretraži naziv posla ili kompaniju",geoAll:"Svi poslovi za Srbiju",geoAnywhere:"Ceo svet",geoEurope:"Evropa / EMEA",
   ageAny:"Objavljeno bilo kada",age24:"Poslednja 24 sata",age72:"Poslednja 3 dana",age168:"Poslednjih 7 dana",age720:"Poslednjih 30 dana",sortNew:"Najnovije",sortBest:"Najbolji izbor",newTag:"Novo",sortPay:"Najviša plata",all:"Sve",other:"Ostalo",asyncOnly:"Samo asinhroni poslovi",nontechOnly:"Bez programiranja",serbianOnly:"Na srpskom jeziku",reOnly:"Nekretnine, arhitektura i građevina",srTag:"Na srpskom",hybridTag:"Hibridno, kancelarija u Srbiji",
@@ -353,11 +518,32 @@ const T = {
   ctInvalid:"Popunite ime, ispravan email i poruku.",ctPrivacy:"Vaš email koristim samo da vam odgovorim.",ctSoon:"Kontakt forma uskoro.",
   formSoon:"Obrazac uskoro.",emailLabel:"Ili pišite na:",
   book:"Zakaži termin",contactMe:"Javite se",svcAsk:"Zanima me: ",bookNote:"Zakazivanje uskoro.",priceTbd:"Cena uskoro",
-  foot1:'Oglasi: <a href="https://jobicy.com" target="_blank" rel="noopener">Jobicy</a>, <a href="https://remoteok.com" target="_blank" rel="noopener">Remote OK</a>, <a href="https://remotive.com" target="_blank" rel="noopener">Remotive</a>, <a href="https://weworkremotely.com" target="_blank" rel="noopener">We Work Remotely</a>, <a href="https://himalayas.app" target="_blank" rel="noopener">Himalayas</a> i stranice za zapošljavanje samih kompanija. Svaki oglas vodi na originalni izvor.',foot2:"© 2026 Globalni Poslovi",footContact:"Kontakt",
+  foot1:'Oglasi: <a href="https://jobicy.com" target="_blank" rel="noopener">Jobicy</a>, <a href="https://remoteok.com" target="_blank" rel="noopener">Remote OK</a>, <a href="https://remotive.com" target="_blank" rel="noopener">Remotive</a>, <a href="https://himalayas.app" target="_blank" rel="noopener">Himalayas</a> i stranice za zapošljavanje samih kompanija. Svaki oglas vodi na originalni izvor.',foot2:"© 2026 Globalni Poslovi",footContact:"Kontakt",
+  fTitle:"Filteri",fSearch:"Pretraga",fLocation:"Lokacija",fCategory:"Kategorija",fPosted:"Objavljeno",fSort:"Redosled",fReset:"Poništi filtere",allCats:"Sve kategorije",
+  savedOnly:n=>`Samo sačuvani poslovi (${n})`,savedEmpty:"Još niste sačuvali nijedan posao. Kliknite na ikonicu zastavice pored oglasa da ga sačuvate.",
+  saveAria:"Sačuvaj posao",unsaveAria:"Ukloni iz sačuvanih",
+  jobBack:"← Svi poslovi",aboutJob:"O poslu",applyBig:"Prijavi se na ovaj posao →",applyNote:"Otvara se originalni oglas.",viaLine:"Izvor oglasa:",
+  save:"Sačuvaj",saved:"Sačuvano",markApplied:"Prijavio/la sam se",applied:"Prijavljeno ✓",appliedTag:"Prijavljeno",
+  privacyNote:"Sačuvani poslovi i prijave ostaju samo u ovom pregledaču.",
+  postedOn:d=>`Objavljeno ${d}`,postedUnknown:"Datum objave nije naveden",typeUnknown:"Vrsta angažmana nije navedena",
+  descLoading:"Učitavanje opisa posla…",descMissing:"Pun opis posla nalazi se na originalnom oglasu.",
+  descNote:"Opis je preuzet sa originalnog oglasa. Pre prijave proverite detalje na sajtu kompanije.",
+  jobGone:"Ovaj oglas više nije na sajtu. Verovatno je istekao ili je pozicija popunjena.",jobGoneBtn:"Pogledaj ostale poslove",
+  alSideTitle:"Nedeljni email sa novim poslovima",alSideText:"Svakog ponedeljka šaljemo najbolje nove poslove za koje mogu da se prijave ljudi iz Srbije. Besplatno, odjava jednim klikom.",
+  alJobTitle:"Ovakvi poslovi, svakog ponedeljka",alJobText:c=>`Šaljemo vam nove poslove iz kategorije „${c}“ za koje mogu da se prijave ljudi iz Srbije. Besplatno, odjava jednim klikom.`,
+  alMore:"Izaberite kategorije (nije obavezno)",
   ckText:"Koristimo Microsoft Clarity da vidimo kako se sajt koristi (klikovi, skrolovanje), kako bismo ga poboljšali. Clarity postavlja kolačiće. Ne vidimo i ne čuvamo ono što upisujete u polja.",ckYes:"Prihvatam",ckNo:"Ne hvala",ckSettings:"Kolačići"},
  en:{navJobs:"Jobs",navArticles:"Guides",navCoaching:"Support",navAbout:"About",
-  heroTitle:"Jobs you can do from Serbia",
-  heroLede:"Remote, asynchronous roles at international companies, filtered so you only see the ones that accept candidates in Serbia. Searching is free, always.",
+  heroTitle:"Work for the world, from Serbia.",
+  heroLede:"Remote jobs at international companies, filtered so you only see the ones you can actually apply for. Free, always.",
+  heroCount:(n,u)=>`Open to Serbia: ${n} jobs${u ? " · updated " + u : ""}`,searchBtn:"Search",pickCats:"Pick one or more areas:",
+  catsPicked:n=>`${n} ${n===1?"category":"categories"} picked`,moreCats:n=>`+ ${n} more`,lessCats:"Fewer",clearCats:"Clear",
+  areasTitle:"Browse by area",areasNote:p=>`${p}% of jobs don't require coding.`,latestTitle:"Latest jobs",qfAll:"All",moreFilters:"More filters",savedBtn:n=>`Saved (${n})`,
+  dayToday:"Today",dayYesterday:"Yesterday",dayWeek:"2–6 days ago",dayOlder:"Earlier",
+  stripTitle:"No time to check every day?",stripText:"Every Monday we email you new jobs from the categories you pick. Free.",
+  alCatsAll:"You'll get all categories. Pick areas above to narrow it down.",alCatsSome:x=>`You'll get: ${x}`,
+  remindTitle:"Don't miss new jobs",remindText:"Every Monday by email, only from the categories you pick. Free.",
+  bandTitle:"How to get noticed by international employers",bandAll:"All guides →",factType:"Type",factLevel:"Level",factSalary:"Salary",
   fact1:"<b>Free</b> for every candidate",fact2:"New jobs <b>4 times a day</b>",fact3:"Apply on the <b>original</b> listing",
   searchPh:"Search job title or company",geoAll:"All jobs for Serbia",geoAnywhere:"Work from anywhere",geoEurope:"Europe / EMEA",
   ageAny:"Posted any time",age24:"Last 24 hours",age72:"Last 3 days",age168:"Last 7 days",age720:"Last 30 days",sortNew:"Newest",sortBest:"Best matches",newTag:"New",sortPay:"Highest pay",all:"All",other:"Other",asyncOnly:"Async jobs only",nontechOnly:"Non-tech jobs only",serbianOnly:"Serbian-language jobs",reOnly:"Real estate, architecture & construction",srTag:"Serbian-language",hybridTag:"Hybrid, office in Serbia",
@@ -387,7 +573,20 @@ const T = {
   ctInvalid:"Please fill in your name, a valid email and a message.",ctPrivacy:"I use your email only to reply to you.",ctSoon:"Contact form coming soon.",
   formSoon:"Form coming soon.",emailLabel:"Or write to:",
   book:"Book a session",contactMe:"Contact me",svcAsk:"I'm interested in: ",bookNote:"Booking coming soon.",priceTbd:"Price coming soon",
-  foot1:'Listings: <a href="https://jobicy.com" target="_blank" rel="noopener">Jobicy</a>, <a href="https://remoteok.com" target="_blank" rel="noopener">Remote OK</a>, <a href="https://remotive.com" target="_blank" rel="noopener">Remotive</a>, <a href="https://weworkremotely.com" target="_blank" rel="noopener">We Work Remotely</a>, <a href="https://himalayas.app" target="_blank" rel="noopener">Himalayas</a> and companies\' own career pages. Every listing links to its original source.',foot2:"© 2026 Globalni Poslovi",footContact:"Contact",
+  foot1:'Listings: <a href="https://jobicy.com" target="_blank" rel="noopener">Jobicy</a>, <a href="https://remoteok.com" target="_blank" rel="noopener">Remote OK</a>, <a href="https://remotive.com" target="_blank" rel="noopener">Remotive</a>, <a href="https://himalayas.app" target="_blank" rel="noopener">Himalayas</a> and companies\' own career pages. Every listing links to its original source.',foot2:"© 2026 Globalni Poslovi",footContact:"Contact",
+  fTitle:"Filters",fSearch:"Search",fLocation:"Location",fCategory:"Category",fPosted:"Posted",fSort:"Sort by",fReset:"Clear filters",allCats:"All categories",
+  savedOnly:n=>`Saved jobs only (${n})`,savedEmpty:"You haven't saved any jobs yet. Click the bookmark icon next to a job to save it.",
+  saveAria:"Save job",unsaveAria:"Remove from saved",
+  jobBack:"← All jobs",aboutJob:"About the job",applyBig:"Apply for this job →",applyNote:"Opens the original listing.",viaLine:"Listing source:",
+  save:"Save",saved:"Saved",markApplied:"Mark as applied",applied:"Applied ✓",appliedTag:"Applied",
+  privacyNote:"Saved jobs and applications stay in this browser only.",
+  postedOn:d=>`Posted ${d}`,postedUnknown:"Posting date not listed",typeUnknown:"Job type not listed",
+  descLoading:"Loading the job description…",descMissing:"The full job description is on the original listing.",
+  descNote:"This description comes from the original listing. Check the details on the company's site before you apply.",
+  jobGone:"This listing is no longer on the site. It has probably expired or the role has been filled.",jobGoneBtn:"See other jobs",
+  alSideTitle:"Weekly email with new jobs",alSideText:"Every Monday we send the best new jobs that people in Serbia can apply for. Free, unsubscribe in one click.",
+  alJobTitle:"Jobs like this, every Monday",alJobText:c=>`We'll email you new jobs in "${c}" that people in Serbia can apply for. Free, unsubscribe in one click.`,
+  alMore:"Pick categories (optional)",
   ckText:"We use Microsoft Clarity to see how the site is used (clicks, scrolling) so we can improve it. Clarity sets cookies. We don't see or store what you type into fields.",ckYes:"Accept",ckNo:"No thanks",ckSettings:"Cookies"}
 };
 
@@ -527,8 +726,46 @@ const SERVICES = [
  {id:"coaching",k:{sr:"Coaching",en:"Coaching"},t:{sr:"Karijerni coaching",en:"Career coaching"},d:{sr:"Rad na pravcu karijere, samopouzdanju i strategiji pretrage, po Erickson metodi.",en:"Work on career direction, confidence and search strategy, using the Erickson coaching method."},u:{sr:"60 min",en:"60 min"}}
 ];
 
-const PAGE = 40;
-let lang = "sr", cat = "all", geo = "all", shown = PAGE, DATA = null;
+const PAGE = 25;
+let lang = "sr", geo = "all", shown = PAGE, DATA = null, showAllCats = false;
+const PICKED = new Set();   // categories picked in the header (none = all)
+const QF = {nontech: false, serbian: false, async: false, saved: false};   // quick filters above the list
+const BASE_TITLE = document.title;
+// Saved and applied jobs live only in this browser (no accounts)
+const store = k => { try { const v = JSON.parse(localStorage.getItem(k) || "[]"); return new Set(Array.isArray(v) ? v : []); } catch (_) { return new Set(); } };
+const persist = (k, set) => { try { localStorage.setItem(k, JSON.stringify([...set])); } catch (_) {} };
+const SAVED = store("gp-saved"), APPLIED = store("gp-applied");
+const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const IC = {
+  pin: svg('<path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'),
+  clock: svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+  brief: svg('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>'),
+  money: svg('<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M7 10v4M17 10v4"/>'),
+  cal: svg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>'),
+  grid: svg('<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>'),
+  mark: svg('<path class="fillable" d="M6 3h12v18l-6-4.5L6 21z"/>'),
+  check: svg('<path d="M4 12.5l5 5L20 6.5"/>'),
+  building: svg('<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/>'),
+  mail: svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/>')
+};
+const jobHref = j => "#posao-" + encodeURIComponent(j.id);
+const catOf = j => CATS.find(x => x.id === j.category) || CATS[CATS.length - 1];
+const eligLabel = j => { const L = T[lang]; return j.eligible === "anywhere" ? L.okAnywhere : j.eligible === "serbia" ? L.okSerbia : L.okEurope; };
+const salaryOf = j => { const cur = j.currency ? j.currency + " " : "";
+  return j.salaryText ? j.salaryText : j.salaryMin ? `${cur}${fmt(j.salaryMin)}${j.salaryMax && j.salaryMax !== j.salaryMin ? "–" + fmt(j.salaryMax) : ""}${T[lang].perYear}` : ""; };
+const whenOf = j => { const L = T[lang], d = daysAgo(j.published), h = hoursAgo(j.published);
+  return d === null ? "" : h < 24 && hasTime(j.published) ? L.hours(h) : L.days(d); };
+const TYPE_NAMES = {fulltime: ["Puno radno vreme", "Full-time"], parttime: ["Skraćeno radno vreme", "Part-time"],
+  contract: ["Ugovor (contract)", "Contract"], contractor: ["Ugovor (contract)", "Contract"], freelance: ["Honorarno", "Freelance"],
+  internship: ["Praksa", "Internship"], intern: ["Praksa", "Internship"], temporary: ["Privremeno", "Temporary"]};
+const typeOf = j => { const raw = String(j.type || "").trim(); if (!raw || /^any$/i.test(raw)) return "";
+  const k = raw.toLowerCase().replace(/[^a-z]/g, ""), hit = Object.keys(TYPE_NAMES).find(x => k.startsWith(x));
+  return hit ? TYPE_NAMES[hit][lang === "sr" ? 0 : 1] : raw; };
+// Long country lists: first five, the rest behind "+N"
+const locHTML = loc => { const parts = String(loc || "").split(/,\s*/).filter(Boolean);
+  if (parts.length <= 6) return esc(loc);
+  return `${esc(parts.slice(0, 5).join(", "))} <details class="locs"><summary>+${parts.length - 5}</summary>${esc(parts.slice(5).join(", "))}</details>`; };
+const safeUrl = u => String(u || "").startsWith("https://") ? u : "";
 try { const s = localStorage.getItem("gp-lang"); if (s === "en" || s === "sr") lang = s; } catch (e) {}
 
 const $ = id => document.getElementById(id);
@@ -552,66 +789,236 @@ function applyLang() {
   document.querySelectorAll("[data-i18n-html]").forEach(el => el.innerHTML = T[lang][el.dataset.i18nHtml]);
   document.querySelectorAll("[data-i18n-ph]").forEach(el => el.placeholder = T[lang][el.dataset.i18nPh]);
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
-  renderCats(); renderJobs(); renderArticles(); renderServices(); renderAbout(); renderNews();
+  renderStrip(); renderCats(); renderJobs(); renderArticles(); renderServices(); renderAbout(); renderNews(); renderBand();
+  if (!$("view-posao").hidden && openedJob) renderJobPage(openedJob, false);
   const full = $("article-full"); if (!full.hidden) openArticle(+full.dataset.idx);
 }
 
+const catCounts = () => { const c = {}; (DATA && DATA.jobs || []).forEach(j => c[j.category] = (c[j.category] || 0) + 1); return c; };
+// Most jobs first; "Ostalo" (other) always last
+const catsByCount = () => { const c = catCounts(); return CATS.filter(x => c[x.id]).sort((a, b) => (a.id === "other") - (b.id === "other") || c[b.id] - c[a.id]).map(x => ({...x, n: c[x.id]})); };
+const initials = name => String(name || "?").replace(/[^\p{L}\p{N}\s]/gu, " ").trim().split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase() || "?";
+const tintOf = name => { let h = 0; for (const ch of String(name || "")) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return "t" + (h % 4); };
+const pickedNames = () => CATS.filter(c => PICKED.has(c.id)).map(c => c[lang]);
+
+// Header: category summary, chips (top 8, "+ N more" for the rest) and the area tiles
 function renderCats() {
-  const jobs = DATA && DATA.jobs ? DATA.jobs : [];
-  const counts = {}; jobs.forEach(j => counts[j.category] = (counts[j.category] || 0) + 1);
-  const all = [{id:"all", sr:T.sr.all, en:T.en.all}, ...CATS.filter(c => !jobs.length || counts[c.id] || c.id === cat)];
-  $("cats").innerHTML = all.map(c => {
-    const n = c.id === "all" ? jobs.length : (counts[c.id] || 0);
-    return `<button class="chip" data-cat="${c.id}" aria-pressed="${c.id === cat}">${esc(c[lang])}${jobs.length ? ` <span class="n">${n}</span>` : ""}</button>`;
-  }).join("");
+  const L = T[lang], list = catsByCount(), jobs = DATA && DATA.jobs ? DATA.jobs : [];
+  $("cat-summary-text").textContent = PICKED.size === 0 ? L.allCats : PICKED.size === 1 ? pickedNames()[0] : L.catsPicked(PICKED.size);
+  $("cat-summary").setAttribute("aria-expanded", showAllCats);
+  const shownCats = showAllCats ? list : list.slice(0, 8).concat(list.slice(8).filter(c => PICKED.has(c.id)));
+  $("cat-chip-list").innerHTML = shownCats.map(c => `<button type="button" class="chip" data-chip="${c.id}" aria-pressed="${PICKED.has(c.id)}">${PICKED.has(c.id) ? "✓ " : ""}${esc(c[lang])} <span>${c.n}</span></button>`).join("") +
+    (list.length > 8 ? `<button type="button" class="chip-clear" data-chips-toggle>${esc(showAllCats ? L.lessCats : L.moreCats(list.length - 8))}</button>` : "") +
+    (PICKED.size ? `<button type="button" class="chip-clear" data-chips-clear>${esc(L.clearCats)}</button>` : "");
+  $("tiles").innerHTML = list.slice(0, 8).map(c => `<button type="button" class="tile" data-tile="${c.id}"><span class="mk" aria-hidden="true">${esc(initials(c[lang]))}</span><span class="nm">${esc(c[lang])}</span><span class="ct">${c.n}</span></button>`).join("");
+  const soft = jobs.filter(j => j.category !== "software").length;
+  document.querySelector(".areas .sec-head p").textContent = jobs.length ? L.areasNote(Math.round(soft / jobs.length * 100)) : "";
+  const upd = DATA && DATA.updated ? hoursAgo(DATA.updated) : null;
+  $("hero-count").textContent = jobs.length ? L.heroCount(jobs.length.toLocaleString(loc()), upd === null ? "" : L.hours(upd)) : "";
+  renderAlertsNote();
+}
+
+function savedCount() { return DATA && DATA.jobs ? DATA.jobs.filter(j => SAVED.has(j.id)).length : SAVED.size; }
+
+function jobRow(j) {
+  const L = T[lang], c = catOf(j), sal = salaryOf(j), when = whenOf(j), h = hoursAgo(j.published), on = SAVED.has(j.id);
+  const meta = [j.company, c[lang], typeOf(j), j.level].filter(Boolean).map(esc).join(" · ");
+  return `<article class="row${j.featured ? " featured" : ""}">
+    <span class="av ${tintOf(j.company)}" aria-hidden="true">${esc(initials(j.company))}</span>
+    <div class="row-main"><h3><a class="job-title" href="${jobHref(j)}">${esc(j.title)}</a></h3><p class="row-meta">${meta}</p></div>
+    <div class="row-tags">
+      ${j.featured ? `<span class="pill pick">${esc(L.pick)}</span>` : ""}
+      ${h !== null && h < 48 ? `<span class="pill new">${esc(L.newTag)}</span>` : ""}
+      <span class="pill ok">${esc(eligLabel(j))}</span>
+      ${sal ? `<span class="pill pay">${esc(sal)}</span>` : ""}
+      ${j.serbian ? `<span class="pill sr">${esc(L.srTag)}</span>` : ""}
+      ${j.hybrid ? `<span class="pill">${esc(L.hybridTag)}</span>` : ""}
+      ${j.async ? `<span class="pill ok">${esc(L.async)}</span>` : ""}
+      ${APPLIED.has(j.id) ? `<span class="pill done">${IC.check}${esc(L.appliedTag)}</span>` : ""}
+    </div>
+    <span class="when">${esc(when)}</span>
+    <button type="button" class="save-btn" data-save="${esc(j.id)}" aria-pressed="${on}" aria-label="${esc(on ? L.unsaveAria : L.saveAria)}" title="${esc(on ? L.unsaveAria : L.saveAria)}">${IC.mark}</button>
+  </article>`;
+}
+
+// Weekly email form markup: kind "strip" (header) or "remind" (inside the list)
+function alertForm(id, kind) {
+  const L = T[lang];
+  return `<span class="al-badge" aria-hidden="true">${IC.mail}</span>
+    <label class="al-copy" for="${id}-email"><b>${esc(kind === "strip" ? L.stripTitle : L.remindTitle)}</b><span>${esc(kind === "strip" ? L.stripText : L.remindText)}</span></label>
+    <div class="al-pill"><input id="${id}-email" class="al-email" type="email" autocomplete="email" required placeholder="${esc(L.alPh)}">
+      <input class="al-bot sr-only" type="checkbox" tabindex="-1" aria-hidden="true"><button class="al-send" type="submit">${esc(L.alBtn)}</button></div>
+    <p class="al-foot"><span class="al-status" aria-live="polite"></span><span class="al-cats-note"></span></p>`;
+}
+function renderAlertsNote() {
+  const L = T[lang], names = pickedNames();
+  document.querySelectorAll(".al-cats-note").forEach(n => n.textContent = names.length ? L.alCatsSome(names.join(", ")) : L.alCatsAll);
+}
+function renderStrip() {
+  const f = $("alerts"), keep = f.querySelector(".al-email") ? f.querySelector(".al-email").value : "";
+  f.innerHTML = alertForm("alerts", "strip"); f.querySelector(".al-email").value = keep; renderAlertsNote();
+}
+
+function dayKey(iso) {
+  if (!iso) return "older";
+  const d = new Date(iso), now = new Date(), start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const diff = Math.floor((start - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 86400000);
+  return diff <= 0 ? "today" : diff === 1 ? "yesterday" : diff <= 6 ? "week" : "older";
 }
 
 function renderJobs() {
   const L = T[lang];
+  $("saved-label").textContent = L.savedBtn(savedCount());
+  document.querySelectorAll("[data-qf]").forEach(b => b.setAttribute("aria-pressed", b.dataset.qf === "all" ? !Object.values(QF).some(Boolean) : !!QF[b.dataset.qf]));
   if (DATA === null) { $("jobs").innerHTML = `<div class="empty">${esc(L.loading)}</div>`; return; }
   if (DATA.updated) $("updated").textContent = L.updated(new Date(DATA.updated).toLocaleDateString(loc()));
   if (!DATA.jobs.length) { $("count").textContent = ""; $("jobs").innerHTML = `<div class="empty">${esc(L.noData)}</div>`; $("more").hidden = true; return; }
-  const q = $("q").value.trim().toLowerCase(), sort = $("sort").value, asyncOnly = $("async-only").checked, nontech = $("nontech-only").checked, srOnly = $("serbian-only").checked, reOnly = $("re-only").checked, maxAge = +$("age").value;
+  const q = $("q").value.trim().toLowerCase(), sort = $("sort").value, reOnly = $("re-only").checked, maxAge = +$("age").value;
   $("re-toggle").hidden = !DATA.jobs.some(j => j.realEstate);
+  const extra = [geo !== "all", maxAge, sort !== "new", reOnly].filter(Boolean).length;
+  $("f-active").textContent = extra ? String(extra) : "";
   let list = DATA.jobs.filter(j =>
-    (cat === "all" || j.category === cat) &&
+    (!PICKED.size || PICKED.has(j.category)) &&
     (geo === "all" || j.eligible === geo || (geo === "europe" && j.eligible === "serbia")) &&
-    (!asyncOnly || j.async) &&
-    (!nontech || j.category !== "software") &&
-    (!srOnly || j.serbian) &&
-    (!reOnly || j.realEstate) &&
+    (!QF.async || j.async) && (!QF.nontech || j.category !== "software") && (!QF.serbian || j.serbian) &&
+    (!QF.saved || SAVED.has(j.id)) && (!reOnly || j.realEstate) &&
     (!maxAge || (j.published && hoursAgo(j.published) < maxAge)) &&
-    (!q || (j.title + " " + j.company).toLowerCase().includes(q)));
+    (!q || (j.title + " " + j.company + " " + (j.tags || []).join(" ")).toLowerCase().includes(q)));
   if (sort === "best") list = [...list].sort((a, b) => matchScore(b) - matchScore(a) || (b.published || "").localeCompare(a.published || ""));
   if (sort === "pay") list = [...list].sort((a, b) => (b.salaryMax || b.salaryMin || 0) - (a.salaryMax || a.salaryMin || 0));
   $("count").textContent = L.count(list.length);
-  if (!list.length) { $("jobs").innerHTML = `<div class="empty">${esc(L.empty)}</div>`; $("more").hidden = true; return; }
-  $("jobs").innerHTML = list.slice(0, shown).map((j, i) => (i === 3 ? `<div class="alerts-inline"><p>${esc(L.alInline)}</p><button type="button" class="book" data-alerts>${esc(L.alInlineBtn)}</button></div>` : "") + (() => {
-    const c = CATS.find(x => x.id === j.category) || CATS[CATS.length - 1];
-    const cur = j.currency ? j.currency + " " : "";
-    const sal = j.salaryText ? j.salaryText : j.salaryMin ? `${cur}${fmt(j.salaryMin)}${j.salaryMax && j.salaryMax !== j.salaryMin ? "–" + fmt(j.salaryMax) : ""}${L.perYear}` : L.noSal;
-    const d = daysAgo(j.published), h = hoursAgo(j.published);
-    const when = d === null ? "" : h < 24 && hasTime(j.published) ? L.hours(h) : L.days(d);
-    const url = String(j.url || "").startsWith("https://") ? j.url : "#";
-    return `<div class="job${j.featured ? " featured" : ""}"><div>
-      <h3><a class="job-title" href="${esc(url)}" target="_blank" rel="noopener" data-track-cat="${esc(j.category || "")}" data-track-src="${esc(j.source || "")}">${esc(j.title)}</a></h3>
-      <div class="co">${esc(j.company)}${when ? " · " + esc(when) : ""}</div>
-      ${j.excerpt ? `<p class="ex">${esc(j.excerpt)}</p>` : ""}
-      <div class="tags">
-        ${j.featured ? `<span class="tag pick">${esc(L.pick)}</span>` : ""}
-        ${j.serbian ? `<span class="tag sr">${esc(L.srTag)}</span>` : ""}
-        <span class="tag ok">✓ ${esc(j.eligible === "anywhere" ? L.okAnywhere : j.eligible === "serbia" ? L.okSerbia : L.okEurope)}</span>
-        ${h !== null && h < 48 ? `<span class="tag new">${esc(L.newTag)}</span>` : ""}
-        ${j.hybrid ? `<span class="tag">${esc(L.hybridTag)}</span>` : ""}
-        ${j.async ? `<span class="tag ok">${esc(L.async)}</span>` : ""}
-        <span class="tag">${esc(c[lang])}</span>
-        ${j.type ? `<span class="tag">${esc(j.type)}</span>` : ""}${j.level ? `<span class="tag">${esc(j.level)}</span>` : ""}
-      </div></div>
-      <div class="side"><span class="sal">${esc(sal)}</span>
-        <a class="apply" href="${esc(url)}" target="_blank" rel="noopener" data-track-cat="${esc(j.category || "")}" data-track-src="${esc(j.source || "")}">${esc(L.apply)} ↗</a>
-        <span class="src">${esc(L.via)}: ${j.sourceUrl ? `<a href="${esc(j.sourceUrl)}" target="_blank" rel="noopener">${esc(j.source)}</a>` : esc(j.source)}</span></div></div>`;
-  })()).join("");
+  const keep = $("alerts2-email") ? $("alerts2-email").value : "";
+  if (!list.length) { $("jobs").innerHTML = `<div class="empty">${esc(QF.saved && !savedCount() ? L.savedEmpty : L.empty)}</div>`; $("more").hidden = true; return; }
+  // Groups by day when sorted by newest; the email reminder goes after the first group, at most after 5 jobs
+  const page = list.slice(0, shown), groups = [];
+  page.forEach(j => {
+    const key = sort === "new" ? dayKey(j.published) : "all", last = groups[groups.length - 1];
+    if (last && last.key === key) last.jobs.push(j); else groups.push({key, jobs: [j]});
+  });
+  if (groups[0].jobs.length > 5) groups.splice(1, 0, {key: groups[0].key, cont: true, jobs: groups[0].jobs.splice(5)});
+  const label = {today: L.dayToday, yesterday: L.dayYesterday, week: L.dayWeek, older: L.dayOlder};
+  $("jobs").innerHTML = groups.map((g, i) =>
+    (g.key !== "all" && !g.cont ? `<p class="day">${esc(label[g.key])}</p>` : "") +
+    `<div class="rows">${g.jobs.map(jobRow).join("")}</div>` +
+    (i === 0 && list.length > 3 && !QF.saved ? `<form class="remind alerts" id="alerts2" novalidate>${alertForm("alerts2", "remind")}</form>` : "")).join("");
+  if ($("alerts2-email")) $("alerts2-email").value = keep;
+  renderAlertsNote();
   $("more").hidden = list.length <= shown;
+  $("more").textContent = L.more + ` (${(list.length - shown).toLocaleString(loc())})`;
+}
+
+function renderBand() {
+  const L = T[lang], latest = ARTS.map((a, i) => ({a, i})).slice(-3).reverse();
+  $("band").innerHTML = `<div class="band-intro"><span class="kicker">${esc(L.navArticles)}</span><h2 id="band-title">${esc(L.bandTitle)}</h2>
+    <a href="#saveti">${esc(L.bandAll)}</a></div>
+    <div class="band-cards">${latest.map(({a, i}) => `<button type="button" class="band-card" data-band-art="${i}"><span class="kicker">${esc(a.k[lang])} · ${a.m} min</span><b>${esc(a.t[lang])}</b></button>`).join("")}</div>`;
+}
+
+/* ---------- Job page: #posao-<id> ---------- */
+const DETAILS = {};
+const loadDetails = n => DETAILS[n] || (DETAILS[n] = fetch(`data/details/${n}.json`, {cache: "no-cache"})
+  .then(r => r.ok ? r.json() : {}).catch(() => { delete DETAILS[n]; return {}; }));
+// Descriptions are cleaned when saved; this second pass rebuilds them from allowed tags only
+const DESC_TAGS = {P:"p", BR:"br", UL:"ul", OL:"ol", LI:"li", STRONG:"strong", B:"strong", EM:"em", I:"em", H3:"h3", H4:"h4", BLOCKQUOTE:"blockquote", A:"a"};
+function safeDesc(htmlStr) {
+  const doc = new DOMParser().parseFromString(String(htmlStr || ""), "text/html"), out = document.createDocumentFragment();
+  const walk = (src, dst) => src.childNodes.forEach(n => {
+    if (n.nodeType === 3) { dst.appendChild(document.createTextNode(n.nodeValue)); return; }
+    if (n.nodeType !== 1 || /^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|TEMPLATE|NOSCRIPT|svg|SVG|MATH)$/.test(n.tagName)) return;
+    const tag = DESC_TAGS[n.tagName];
+    if (!tag) { walk(n, dst); return; }
+    if (tag === "a") {
+      const href = n.getAttribute("href") || "";
+      if (!/^https:\/\//i.test(href)) { walk(n, dst); return; }
+      const a = document.createElement("a"); a.href = href; a.target = "_blank"; a.rel = "noopener nofollow"; walk(n, a); dst.appendChild(a); return;
+    }
+    const el = document.createElement(tag); walk(n, el); dst.appendChild(el);
+  });
+  walk(doc.body, out);
+  return out;
+}
+
+let openedJob = null;
+function renderJobPage(id, fresh) {
+  const L = T[lang], box = $("job-page");
+  if (DATA === null) { box.innerHTML = `<div class="wrap"><div class="empty" style="margin-top:28px">${esc(L.loading)}</div></div>`; return; }
+  const j = DATA.jobs.find(x => x.id === id);
+  if (!j) {
+    document.title = BASE_TITLE;
+    box.innerHTML = `<div class="wrap jp-missing"><a class="jp-back" style="color:var(--danube)" href="#poslovi" id="job-back">${esc(L.jobBack)}</a><p>${esc(L.jobGone)}</p><a class="book" href="#poslovi">${esc(L.jobGoneBtn)}</a></div>`;
+    return;
+  }
+  document.title = `${j.title} – ${j.company} | Globalni Poslovi`;
+  const c = catOf(j), sal = salaryOf(j), url = safeUrl(j.url), on = SAVED.has(j.id), done = APPLIED.has(j.id);
+  const posted = j.published ? new Date(j.published).toLocaleDateString(loc(), {day: "numeric", month: "long", year: "numeric"}) : "";
+  const trk = `data-track-cat="${esc(j.category || "")}" data-track-src="${esc(j.source || "")}"`;
+  const src = j.sourceUrl && safeUrl(j.sourceUrl) ? `<a href="${esc(safeUrl(j.sourceUrl))}" target="_blank" rel="noopener">${esc(j.source)}</a>` : esc(j.source);
+  const keepEmail = !fresh && $("jalerts-email") ? $("jalerts-email").value : "";
+  const pills = [j.featured && `<span class="pick">${esc(L.pick)}</span>`, `<span class="ok">${esc(eligLabel(j))}</span>`,
+    sal && `<span class="pay">${esc(sal)}</span>`, typeOf(j) && `<span>${esc(typeOf(j))}</span>`, j.level && `<span>${esc(j.level)}</span>`,
+    `<span>${esc(c[lang])}</span>`, j.serbian && `<span>${esc(L.srTag)}</span>`, j.hybrid && `<span>${esc(L.hybridTag)}</span>`,
+    j.async && `<span>${esc(L.async)}</span>`].filter(Boolean).join("");
+  box.innerHTML = `
+    <div class="jp-band"><div class="wrap jp-band-in">
+      <a class="jp-back" href="#poslovi" id="job-back">${esc(L.jobBack)}</a>
+      <div class="jp-title"><span class="av ${tintOf(j.company)}" aria-hidden="true">${esc(initials(j.company))}</span>
+        <div><h1>${esc(j.title)}</h1><p>${esc(j.company)}${posted ? " · " + esc(L.postedOn(posted)) : ""}${whenOf(j) ? ", " + esc(whenOf(j)) : ""}</p></div></div>
+      <div class="jp-pills">${pills}</div>
+    </div></div>
+    <div class="wrap jp-body">
+      <aside class="jp-side">
+        <div class="jp-card">
+          ${url ? `<a class="apply-big" href="${esc(url)}" target="_blank" rel="noopener" data-via="stranica_gore" ${trk}>${esc(L.applyBig)}</a>` : ""}
+          <p class="jp-via">${esc(L.applyNote)} ${esc(L.viaLine)} ${src}</p>
+          <div class="jp-btns">
+            <button type="button" class="jp-btn" data-save="${esc(j.id)}" aria-pressed="${on}">${IC.mark}<span>${esc(on ? L.saved : L.save)}</span></button>
+            <button type="button" class="jp-btn" data-applied="${esc(j.id)}" aria-pressed="${done}">${IC.check}<span>${esc(done ? L.applied : L.markApplied)}</span></button>
+          </div>
+          <p class="jp-note">${esc(L.privacyNote)}</p>
+          <dl class="jp-facts">
+            <dt>${esc(L.fLocation)}</dt><dd>${esc(eligLabel(j))}${j.location ? `<small>${locHTML(j.location)}</small>` : ""}</dd>
+            <dt>${esc(L.factType)}</dt><dd>${esc(typeOf(j) || L.typeUnknown)}</dd>
+            ${j.level ? `<dt>${esc(L.factLevel)}</dt><dd>${esc(j.level)}</dd>` : ""}
+            <dt>${esc(L.factSalary)}</dt><dd>${esc(sal || L.noSal)}</dd>
+            <dt>${esc(L.fPosted)}</dt><dd>${esc(posted || L.postedUnknown)}</dd>
+            <dt>${esc(L.fCategory)}</dt><dd>${esc(c[lang])}</dd>
+          </dl>
+          ${(j.tags || []).length ? `<div class="jp-tags">${j.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
+        </div>
+        <form class="jp-alerts alerts" id="jalerts" data-cat="${esc(j.category || "")}" novalidate>
+          <label for="jalerts-email"><b>${esc(L.alJobTitle)}</b></label>
+          <p>${esc(L.alJobText(c[lang]))}</p>
+          <div class="al-pill"><input id="jalerts-email" class="al-email" type="email" autocomplete="email" required placeholder="${esc(L.alPh)}">
+            <input class="al-bot sr-only" type="checkbox" tabindex="-1" aria-hidden="true"><button class="al-send" type="submit">${esc(L.alBtn)}</button></div>
+          <p class="al-status" aria-live="polite"></p>
+        </form>
+      </aside>
+      <article class="jp-desc"><div class="desc" id="jp-body"><p class="desc-note">${esc(L.descLoading)}</p></div>
+        ${url ? `<div class="jp-bottom"><a class="apply-big" href="${esc(url)}" target="_blank" rel="noopener" data-via="stranica_dole" ${trk}>${esc(L.applyBig)}</a></div>` : ""}
+      </article>
+    </div>`;
+  $("jalerts-email").value = keepEmail;
+  const body = $("jp-body");
+  const fallback = () => { body.innerHTML = (j.excerpt ? `<p>${esc(j.excerpt)}</p>` : "") + `<p class="desc-note">${esc(L.descMissing)}</p>`; };
+  if (j.d === undefined || j.d === null) fallback();
+  else loadDetails(j.d).then(sh => {
+    if (openedJob !== j.id) return;
+    if (!sh[j.id]) { fallback(); return; }
+    body.textContent = ""; body.appendChild(safeDesc(sh[j.id]));
+    const note = document.createElement("p"); note.className = "desc-note"; note.textContent = L.descNote; body.appendChild(note);
+  });
+  if (fresh && window.trackJobOpen) window.trackJobOpen(j);
+}
+
+function updateMarks(id) {
+  const L = T[lang], on = SAVED.has(id), done = APPLIED.has(id);
+  document.querySelectorAll("[data-save]").forEach(b => { if (b.dataset.save !== id) return;
+    b.setAttribute("aria-pressed", on);
+    if (b.classList.contains("save-btn")) { b.setAttribute("aria-label", on ? L.unsaveAria : L.saveAria); b.title = on ? L.unsaveAria : L.saveAria; }
+    else b.querySelector("span").textContent = on ? L.saved : L.save; });
+  document.querySelectorAll("[data-applied]").forEach(b => { if (b.dataset.applied !== id) return;
+    b.setAttribute("aria-pressed", done); b.querySelector("span").textContent = done ? L.applied : L.markApplied; });
+  $("saved-label").textContent = L.savedBtn(savedCount());
 }
 
 function renderArticles() {
@@ -665,19 +1072,49 @@ function renderNews() {
   document.querySelectorAll("[data-news]").forEach(el => el.innerHTML = html);
 }
 
+let listScroll = 0, cameFromList = false;
 function route() {
-  const views = ["poslovi", "saveti", "podrska", "o-meni"];
-  const r = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : "poslovi";
+  const h = location.hash.slice(1), views = ["poslovi", "saveti", "podrska", "o-meni", "posao"];
+  let jobId = null;
+  if (h.startsWith("posao-")) { try { jobId = decodeURIComponent(h.slice(6)); } catch (_) { jobId = h.slice(6); } }
+  const r = jobId ? "posao" : views.includes(h) && h !== "posao" ? h : "poslovi";
+  const wasList = !$("view-poslovi").hidden, wasJob = !$("view-posao").hidden;
+  if (wasList && r === "posao") { listScroll = window.scrollY; cameFromList = true; }
   views.forEach(v => $("view-" + v).hidden = v !== r);
-  document.querySelectorAll("nav a").forEach(a => a.dataset.route === r ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  const navR = r === "posao" ? "poslovi" : r;
+  document.querySelectorAll("nav a").forEach(a => a.dataset.route === navR ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  if (r === "posao") {
+    const fresh = openedJob !== jobId || !wasJob;
+    openedJob = jobId; renderJobPage(jobId, fresh);
+    if (fresh) window.scrollTo(0, 0);
+  } else {
+    openedJob = null; document.title = BASE_TITLE;
+    if (r === "poslovi" && wasJob && cameFromList) { const y = listScroll; requestAnimationFrame(() => window.scrollTo(0, y)); }
+    if (r !== "poslovi") cameFromList = false;
+  }
 }
 
 document.addEventListener("click", e => {
   const l = e.target.closest("[data-lang]");
   if (l) { lang = l.dataset.lang; try { localStorage.setItem("gp-lang", lang); } catch (_) {} applyLang(); return; }
-  const g = e.target.closest("[data-geo]");
-  if (g) { geo = g.dataset.geo; shown = PAGE; document.querySelectorAll("[data-geo]").forEach(b => b.setAttribute("aria-pressed", b === g)); renderJobs(); return; }
-  const c = e.target.closest("[data-cat]"); if (c) { cat = c.dataset.cat; shown = PAGE; renderCats(); renderJobs(); return; }
+  const sv = e.target.closest("[data-save]");
+  if (sv) { const id = sv.dataset.save; SAVED.has(id) ? SAVED.delete(id) : SAVED.add(id); persist("gp-saved", SAVED);
+    updateMarks(id); if (QF.saved) renderJobs(); return; }
+  const ch = e.target.closest("[data-chip]");
+  if (ch) { const id = ch.dataset.chip; PICKED.has(id) ? PICKED.delete(id) : PICKED.add(id); shown = PAGE; renderCats(); renderJobs();
+    const again = document.querySelector(`[data-chip="${id}"]`); if (again) again.focus(); return; }
+  if (e.target.closest("[data-chips-clear]")) { PICKED.clear(); shown = PAGE; renderCats(); renderJobs(); $("cat-summary").focus(); return; }
+  if (e.target.closest("[data-chips-toggle]") || e.target.closest("#cat-summary")) { showAllCats = !showAllCats; renderCats(); return; }
+  const tl = e.target.closest("[data-tile]");
+  if (tl) { PICKED.clear(); PICKED.add(tl.dataset.tile); shown = PAGE; renderCats(); renderJobs(); $("latest").scrollIntoView({behavior: "smooth", block: "start"}); return; }
+  const qf = e.target.closest("[data-qf]");
+  if (qf) { const k = qf.dataset.qf; if (k === "all") Object.keys(QF).forEach(x => QF[x] = false); else QF[k] = !QF[k]; shown = PAGE; renderJobs(); return; }
+  if (e.target.closest("#more-btn")) { const open = $("more-filters").hidden; $("more-filters").hidden = !open; $("more-btn").setAttribute("aria-expanded", open); return; }
+  const ba = e.target.closest("[data-band-art]");
+  if (ba) { location.hash = "saveti"; route(); openArticle(+ba.dataset.bandArt); window.scrollTo(0, 0); return; }
+  const ap = e.target.closest("[data-applied]");
+  if (ap) { const id = ap.dataset.applied; APPLIED.has(id) ? APPLIED.delete(id) : APPLIED.add(id); persist("gp-applied", APPLIED); updateMarks(id); return; }
+  if (e.target.closest("#job-back") && cameFromList) { e.preventDefault(); history.back(); return; }
   const cl = e.target.closest("[data-contact]");
   if (cl && WEB3FORMS_KEY) {
     e.preventDefault(); if (location.hash !== "#o-meni") { location.hash = "o-meni"; route(); }
@@ -690,7 +1127,13 @@ document.addEventListener("click", e => {
   if (tb) { $("ct-topic").value = tb.dataset.topic; $("kontakt").scrollIntoView({behavior: "smooth", block: "start"}); $("ct-name").focus({preventScroll: true}); return; }
   const a = e.target.closest("[data-art]"); if (a) { openArticle(+a.dataset.art); return; }
 });
-["q", "age", "sort", "async-only", "nontech-only", "serbian-only", "re-only"].forEach(id => $(id).addEventListener("input", () => { shown = PAGE; renderJobs(); }));
+["q", "age", "sort", "re-only"].forEach(id => $(id).addEventListener("input", () => { shown = PAGE; renderJobs(); }));
+$("geo").addEventListener("change", () => { geo = $("geo").value; shown = PAGE; renderJobs(); });
+$("search").addEventListener("submit", e => { e.preventDefault(); shown = PAGE; renderJobs(); $("latest").scrollIntoView({behavior: "smooth", block: "start"}); });
+$("f-reset").addEventListener("click", () => {
+  $("age").value = "0"; $("sort").value = "new"; geo = "all"; $("geo").value = "all"; $("re-only").checked = false;
+  shown = PAGE; renderJobs();
+});
 $("contact-form").addEventListener("submit", async e => {
   e.preventDefault();
   const L = T[lang], st = $("ct-status"), btn = $("ct-send");
@@ -716,37 +1159,30 @@ $("more").addEventListener("click", () => { shown += PAGE; renderJobs(); });
 window.addEventListener("hashchange", route);
 
 /* Weekly job alerts: Kit form. KIT_FORM_ID is the number in your Kit form's embed code
-   (action="https://app.kit.com/forms/1234567/subscriptions"). Until it's set, the button opens the Kit sign-up page. */
+   (action="https://app.kit.com/forms/1234567/subscriptions"). Until it's set, the button opens the Kit sign-up page.
+   The same sign-up appears in the header (#alerts), inside the job list (#alerts2) and on every job page (#jalerts). */
 const KIT_FORM_ID = "10397794";
-function renderAlertCats() {
-  const picked = new Set([...document.querySelectorAll("#al-cats input:checked")].map(x => x.value));
-  $("al-cats").innerHTML = CATS.filter(c => c.id !== "all").map(c =>
-    `<label class="al-cat"><input type="checkbox" value="${c.id}"${picked.has(c.id) ? " checked" : ""}> ${esc(c[lang])}</label>`).join("");
-}
-document.addEventListener("click", e => { if (e.target.closest("[data-lang]")) setTimeout(renderAlertCats, 0); });
-renderAlertCats();
-$("alerts").addEventListener("submit", async e => {
+document.addEventListener("submit", async e => {
+  const form = e.target.closest("form.alerts"); if (!form) return;
   e.preventDefault();
-  const L = T[lang], st = $("al-status"), email = $("al-email").value.trim();
+  const L = T[lang], st = form.querySelector(".al-status"), input = form.querySelector(".al-email"), btn = form.querySelector(".al-send");
+  const email = input.value.trim();
   st.className = "al-status"; st.textContent = "";
-  if ($("al-bot").checked) return;
+  if (form.querySelector(".al-bot").checked) return;
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { st.className = "al-status err"; st.textContent = L.alInvalid; return; }
   if (!KIT_FORM_ID) { window.open(NEWSLETTER_URL, "_blank", "noopener"); return; }
-  $("al-send").disabled = true;
+  btn.disabled = true;
   try {
-    const cats = [...document.querySelectorAll("#al-cats input:checked")].map(x => x.value);
+    // Header and list forms use the categories picked in the header; a job page uses that job's category
+    const cats = form.id === "jalerts" ? [form.dataset.cat].filter(Boolean) : [...PICKED];
     const fd = new FormData(); fd.append("email_address", email);
     // Saved in the Kit custom field "kategorije" as ",software,marketing," (empty = all categories)
     fd.append("fields[kategorije]", cats.length ? "," + cats.join(",") + "," : "");
     await fetch(`https://app.kit.com/forms/${encodeURIComponent(KIT_FORM_ID)}/subscriptions`, {method: "POST", mode: "no-cors", body: fd});
-    st.className = "al-status ok"; st.textContent = L.alOk; $("al-email").value = "";
-    track("job_alerts_signup", {alert_categories: cats.join(",") || "sve"});
+    st.className = "al-status ok"; st.textContent = L.alOk; input.value = "";
+    track("job_alerts_signup", {alert_categories: cats.join(",") || "sve", alert_place: form.id === "jalerts" ? "stranica_posla" : form.id === "alerts2" ? "lista" : "zaglavlje"});
   } catch (_) { st.className = "al-status err"; st.textContent = L.alErr; }
-  finally { $("al-send").disabled = false; }
-});
-document.addEventListener("click", e => {
-  if (!e.target.closest("[data-alerts]")) return;
-  $("alerts").scrollIntoView({behavior: "smooth", block: "center"}); $("al-email").focus({preventScroll: true});
+  finally { btn.disabled = false; }
 });
 
 /* Microsoft Clarity: loads only after the visitor clicks "Prihvatam" (choice is remembered in this browser) */
@@ -779,27 +1215,36 @@ $("ck-no").addEventListener("click", () => {
 $("ck-open").addEventListener("click", () => { $("cookie").hidden = false; });
 // What we count: apply clicks (with category and source), filters, newsletter and contact form
 document.addEventListener("click", e => {
-  const ap = e.target.closest("a.apply, a.job-title");
-  if (ap) return track("prijavi_se", {apply_category: ap.dataset.trackCat, apply_source: ap.dataset.trackSrc,
-                                      apply_via: ap.classList.contains("job-title") ? "naslov" : "dugme"});
-  const ch = e.target.closest("[data-cat]"); if (ch) return track("filter_kategorija", {filter_category: ch.dataset.cat});
-  const g = e.target.closest("[data-geo]"); if (g) return track("filter_lokacija", {filter_geo: g.dataset.geo});
+  const ap = e.target.closest("a.apply-big");
+  if (ap) return track("prijavi_se", {apply_category: ap.dataset.trackCat, apply_source: ap.dataset.trackSrc, apply_via: ap.dataset.via});
+  const sv = e.target.closest("[data-save]");
+  // This runs before the click handler flips the state, so "not saved yet" means this click saves it
+  if (sv) return !SAVED.has(sv.dataset.save) && track("posao_sacuvan", {job_id: sv.dataset.save});
+  const done = e.target.closest("[data-applied]");
+  if (done) { const j = DATA && DATA.jobs.find(x => x.id === done.dataset.applied);
+    return !APPLIED.has(done.dataset.applied) && track("prijavljen", {job_category: j && j.category, job_source: j && j.source, job_id: done.dataset.applied}); }
   const nl = e.target.closest(`a[href="${NEWSLETTER_URL}"]`); if (nl) return track("newsletter");
   const ar = e.target.closest("[data-art]"); if (ar) return track("saveti_clanak", {saveti_naslov: (ARTS[+ar.dataset.art] || {t: {}}).t.en});
   const l = e.target.closest("[data-lang]"); if (l) return track("jezik", {language: l.dataset.lang});
   if (e.target.closest("#more")) return track("prikazi_vise");
+  // Runs before the click handler, so "not picked yet" means this click picks it
+  const ch = e.target.closest("[data-chip]"); if (ch) return !PICKED.has(ch.dataset.chip) && track("filter_kategorija", {filter_category: ch.dataset.chip, filter_place: "zaglavlje"});
+  const tl = e.target.closest("[data-tile]"); if (tl) return track("filter_kategorija", {filter_category: tl.dataset.tile, filter_place: "plocice"});
+  const qf = e.target.closest("[data-qf]"); if (qf && qf.dataset.qf !== "all" && !QF[qf.dataset.qf]) return track("filter_" + (qf.dataset.qf === "nontech" ? "nontech" : qf.dataset.qf));
+  const ba = e.target.closest("[data-band-art]"); if (ba) return track("saveti_clanak", {saveti_naslov: (ARTS[+ba.dataset.bandArt] || {t: {}}).t.en, saveti_place: "pocetna"});
 }, true);
 ["age", "sort"].forEach(id => $(id).addEventListener("change", () => track("filter_" + id, {["filter_" + id]: $(id).value})));
-["async-only", "nontech-only", "serbian-only", "re-only"].forEach(id =>
-  $(id).addEventListener("change", () => $(id).checked && track("filter_" + id.replace("-only", ""))));
+$("geo").addEventListener("change", () => track("filter_lokacija", {filter_geo: $("geo").value}));
+window.trackJobOpen = j => track("posao_otvoren", {job_category: j.category, job_source: j.source, job_id: j.id});
+$("re-only").addEventListener("change", () => $("re-only").checked && track("filter_re"));
 $("q").addEventListener("change", () => $("q").value.trim() && track("pretraga"));
 $("contact-form").addEventListener("submit", () => track("kontakt_forma", {contact_topic: $("ct-topic").value}));
 
 applyLang(); route();
 fetch("data/jobs.json", {cache: "no-cache"})
   .then(r => r.ok ? r.json() : {jobs: []})
-  .then(d => { DATA = {updated: d.updated, jobs: Array.isArray(d.jobs) ? d.jobs : []}; renderCats(); renderJobs(); })
-  .catch(() => { DATA = {jobs: []}; renderJobs(); });
+  .then(d => { DATA = {updated: d.updated, jobs: Array.isArray(d.jobs) ? d.jobs : []}; renderCats(); renderJobs(); if (openedJob) { const id = openedJob; openedJob = null; route(); } })
+  .catch(() => { DATA = {jobs: []}; renderJobs(); if (openedJob) { openedJob = null; route(); } });
 </script>
 </body>
 </html>
