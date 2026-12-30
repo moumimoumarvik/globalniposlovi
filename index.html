@@ -105,7 +105,7 @@ article.read h2{margin-top:6px}
 .book:disabled{opacity:.6;cursor:wait}
 .hired-line{margin:22px 0 0;font-size:.92rem;color:var(--muted)}
 .hired-line a{font-weight:600}
-.story{max-width:none}
+article.read.story{max-width:none}
 .story h1{margin:6px 0 14px}
 .story p{line-height:1.65}
 .contact{font-size:.85rem;color:var(--muted)}
@@ -315,6 +315,32 @@ footer p{margin:0 0 6px;max-width:75ch}
 .jp-bottom{margin-top:26px}
 .jp-bottom .apply-big{display:inline-block}
 .jp-missing{padding:40px 0;display:grid;gap:14px;justify-items:start}
+
+/* ---------- Other pages: same dark title band as the home page, content in rounded cards ---------- */
+.page-band{background:var(--hero);color:#f5f6f3}
+.page-band-in{padding-block:48px 44px;display:grid;gap:14px}
+.page-band h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.04;letter-spacing:-.025em;color:#f5f6f3;max-width:24ch}
+.page-body{padding-top:32px}
+.page-body>.grid,.page-body .grid{margin-top:0;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.story>:first-child{margin-top:0}.story>:last-child{margin-bottom:0}
+.card{border-radius:16px;padding:22px;gap:10px}
+.card h3{font-size:1.2rem;line-height:1.28}
+.card p{line-height:1.55}
+.card .kicker{font-size:.72rem}
+.card button.link{font:inherit;font-weight:700;font-size:.95rem}
+.card:has(button.link):hover{border-color:var(--danube)}
+.book{border-radius:10px;padding:11px 18px}
+#article-full,.story{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:36px 40px;max-width:780px}
+article.read.story{max-width:none}
+.story p{max-width:none!important}
+@media (max-width:640px){#article-full,.story{padding:22px 18px}}
+#article-full h2{font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.15;margin:6px 0 10px}
+#article-full p,.story p{line-height:1.7;max-width:68ch}
+#article-full .back{margin-bottom:18px}
+#feedback:not(:empty){margin-top:24px}
+.contact-box,.news{border-radius:18px;padding:28px}
+.news{background:var(--ochre-soft);border-color:transparent}
+.about{border-radius:16px;padding:22px}
 </style>
 </head>
 <body>
@@ -402,30 +428,22 @@ footer p{margin:0 0 6px;max-width:75ch}
     <div class="job-page" id="job-page"></div>
   </section>
 
-  <section id="view-saveti" class="wrap" hidden>
-    <div id="article-list">
-      <div class="intro">
-        <h1 data-i18n="artTitle"></h1>
-        <p class="lede" data-i18n="artLede"></p>
-      </div>
-      <div class="grid" id="articles"></div>
+  <section id="view-saveti" hidden>
+  <div class="page-band"><div class="wrap page-band-in"><p class="eyebrow" data-i18n="navArticles"></p><h1 data-i18n="artTitle"></h1><p class="hero-lede" data-i18n="artLede"></p></div></div>
+    <div class="wrap page-body">
+      <div id="article-list"><div class="grid" id="articles"></div></div>
+      <article class="read" id="article-full" hidden></article>
     </div>
-    <article class="read" id="article-full" hidden></article>
   </section>
 
-  <section id="view-podrska" class="wrap" hidden>
-    <div class="intro">
-      <h1 data-i18n="coachTitle"></h1>
-      <p class="lede" data-i18n="coachLede"></p>
-    </div>
-    <div class="grid" id="services"></div>
+  <section id="view-podrska" hidden>
+  <div class="page-band"><div class="wrap page-band-in"><p class="eyebrow" data-i18n="navCoaching"></p><h1 data-i18n="coachTitle"></h1><p class="hero-lede" data-i18n="coachLede"></p></div></div>
+    <div class="wrap page-body"><div class="grid" id="services"></div></div>
   </section>
-  <section id="view-o-meni" class="wrap" hidden>
-    <article class="read story">
-      <span class="kicker" data-i18n="storyKicker"></span>
-      <h1 data-i18n="storyTitle"></h1>
-      <div id="story-body"></div>
-    </article>
+  <section id="view-o-meni" hidden>
+  <div class="page-band"><div class="wrap page-band-in"><p class="eyebrow" data-i18n="storyKicker"></p><h1 data-i18n="storyTitle"></h1></div></div>
+    <div class="wrap page-body">
+    <article class="read story" id="story-body"></article>
     <div class="grid" id="feedback"></div>
     <section class="contact-box" id="kontakt" aria-labelledby="contact-title">
       <h2 id="contact-title" data-i18n="ctTitle"></h2>
@@ -444,6 +462,7 @@ footer p{margin:0 0 6px;max-width:75ch}
       <p class="book-note" id="ct-soon" hidden data-i18n="ctSoon"></p>
     </section>
     <div class="news" data-news></div>
+    </div>
   </section>
 </main>
 
