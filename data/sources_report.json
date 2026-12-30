@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-29T22:15:44.830797+00:00",
- "shown_total": 1193,
+ "updated": "2026-12-30T01:29:16.510505+00:00",
+ "shown_total": 1164,
  "shown_real_estate_construction": 38,
  "shown_engineering": 14,
  "shown_hybrid_serbia": 27,
@@ -320,18 +320,6 @@
   "Trading Ops Associate - APAC (Alpaca)",
   "Senior Account Executive Defense - Israel (Jiga)",
   "Customer Support Specialist (LATAM Only) (Whippy)",
-  "Enterprise Customer Success Manager (Remote LATAM or US) (Whippy)",
-  "Associate Customer Project Manager (Remote LATAM or US) (Whippy)",
-  "Customer Project Manager (Remote LATAM or US) (Whippy)",
-  "Enterprise Customer Project Manager (Remote LATAM or US) (Whippy)",
-  "Associate Solutions Engineer, Post-Sale (Remote LATAM or US) (Whippy)",
-  "Solutions Engineer, Post-Sale (Remote LATAM or US) (Whippy)",
-  "Enterprise Solutions Engineer, Post-Sale (Remote LATAM or US) (Whippy)",
-  "Implementation Specialist (Remote LATAM or US) (Whippy)",
-  "Implementation Manager (Remote LATAM or US) (Whippy)",
-  "Enterprise Implementation Manager (Remote LATAM or US) (Whippy)",
-  "Associate Customer Success Manager (Remote LATAM or US) (Whippy)",
-  "Customer Success Manager (Remote LATAM or US) (Whippy)",
   "Forward Deployed Engineer (Brazil) (Whippy)",
   "Sales Engineer (Remote, APAC) (CloudLinux)",
   "Sales Engineer (Remote, APAC) (CloudLinux)",
@@ -848,65 +836,6 @@
   "Commercial Contracts Attorney (US): AI Evaluation Expert (Mindrift)",
   "Commercial Contracts Attorney (US): AI Evaluation Expert (Mindrift)",
   "Commercial Contracts Attorney (US): Freelance AI Project (Mindrift)",
-  "Live Show Producer (Remote - Canada) (Turtles)",
-  "Intuit TurboTax, Customer Support Representative (US-REMOTE) (Working Solutions)",
-  "Customer Happiness Advocate (Remote - Canada) (Turtles)",
-  "Solutions Architect - Spain (ClickHouse)",
-  "Solutions Architect - France (ClickHouse)",
-  "Customer Success Architect, Japan (GitLab)",
-  "Customer Success Architect, Australia (GitLab)",
-  "Managing Director (North America) (Valsoft Corporation)",
-  "Principal Sales Engineer - France (Zscaler)",
-  "AI Solutions Engineer - US (M-Files)",
-  "Principal Speciality Sales Engineer - UK (Zscaler)",
-  "Payroll Manager - United States and Canada (Sonatype)",
-  "Senior Software Developer - Canada (Clover Health)",
-  "Senior Software Developer, Agentic AI - Canada (Clover Health)",
-  "Senior Software Developer (R&D) - Canada (Clover Health)",
-  "Remote Warranty Sales Executive (Work From Home - Canada) (SP Data Digital)",
-  "Remote Outbound Sales Executive - (Work From Home - Canada) (SP Data Digital)",
-  "Remote Outbound Sales Associate (Work From Home - Canada) (SP Data Digital)",
-  "Marketing Project Manager, AR & CI (UK Based) (M-Files)",
-  "Enterprise Account Executive - Spain (ClickHouse)",
-  "Commercial Account Executive - Israel (ClickHouse)",
-  "Regional Alliance Manager, Mexico (Okta)",
-  "Enterprise Account Executive, DACH (Algolia)",
-  "Director, Systems (Presales) Engineering Strategics - FSI - UK (Everpure)",
-  "Regional Sales Director, Growth (Germany) (Grafana Labs)",
-  "Sr. Product Marketing Manager, LATAM (OKX)",
-  "Regional Marketing Communications Manager - APAC (Pulse iD)",
-  "Strategic Account Executive (Spain) (Ping Identity)",
-  "Lifecycle Value Manager, Germany (Everpure)",
-  "Lifecycle Value Manager (Enterprise Customer Success/ Expansion), UK (Everpure)",
-  "Strategic Account Executive (Belgium) (Ping Identity)",
-  "Senior Account Executive - ANZ (Dropbox)",
-  "Sales Engineer (UK) (Hazelcast)",
-  "Regional Sales Director (US) (Hazelcast)",
-  "Sales Development Representative, North America (Machinio)",
-  "MSP Account Executive (SMB), ANZ (Keeper Security)",
-  "Account Executive, Sales Specialist (Cloud) - DACH (Rubrik Job Board)",
-  "Enterprise Account Executive, Growth | Remote | Netherlands (Grafana Labs)",
-  "Mid-Market Account Executive, Bilingual (German) - DACH (Keeper Security)",
-  "Account Executive, Latin America (Snowflake)",
-  "DTC Lead Video Editor (LATAM) (Elavate)",
-  "Brand Manager, Social Commerce : Remote - Australia (RocketAMS)",
-  "ICT Designer, Remote (US) (AECOM)",
-  "Senior ICT Designer, Remote (US) (AECOM)",
-  "Solutions Architect Lead, Japan (Vercel)",
-  "LLM Engineer — Post-Training (Remote - Turkey) (EverAI)",
-  "Enterprise Sales Engineer - Benelux (Datadog)",
-  "Channel Account Manager, Canada (Keeper Security)",
-  "Customer Success Manager, APAC (Driversnote)",
-  "Digital Strategist (Remote, Canada / North America) (Childcare Marketing Group)",
-  "Implementation Consultant - Eastern or Central Time Zone (USA Remote) (Turnitin, LLC)",
-  "Freelance Credit Analyst, North America (ION)",
-  "Privacy Counsel, Americas (Stripe)",
-  "Software Engineer II with Accounting Experience (Brazil) (Sezzle)",
-  "Senior Software Engineer with Accounting Experience (LATAM) (Sezzle)",
-  "Director, Enterprise Sales (Germany) (Datadog)",
-  "Senior Software Engineer with Accounting Experience (Brazil) (Sezzle)",
-  "Communications Director, North America (Celonis)",
-  "Principal AI Security Specialist, BeNeLux & Nordics (Zscaler)",
   "New Business Account Executive - DACH (GitLab)",
   "Solution Architect - US (Stardog)",
   "Trust & Safety Legal Operations Specialist - US Remote (Hugging Face)",
@@ -956,6 +885,7 @@
   "Clinical Operations Lead (Australia) (Alimentiv)",
   "Sr. Clinical Research Associate (Brazil) (Alimentiv)",
   "Supervising Psychotherapist (UK) (Limbic)",
+  "In-House CRA II (Mexico) (Precision Medicine Group)",
   "Candidate Experience Specialist, Contractor (AMER) (GitLab)",
   "Community Lead & Talent Acquisition Advisor - DACH (Ashby)",
   "Compliance Lead, Japan (Binance)",
@@ -995,6 +925,7 @@
   "Enterprise Account Executive - DACH (Ashby)",
   "Enterprise Sales Engineer - UK (Chainguard)",
   "Country Manager, Japan (UpGuard)",
+  "Sr. Product Engineer, Internal Tools - LATAM (Luxury Presence)",
   "Senior Back-End Engineer (.NET/Azure) - Creative, Media & Social (Mexico) (Truelogic)",
   "Senior Back-End Engineer (.NET/Azure) - Creative, Media & Social (Brazil) (Truelogic)",
   "Vice President of Engineering | US (Neuron7.ai)",
@@ -1195,14 +1126,14 @@
   },
   "greenhouse/dbeaver": {
    "company": "DBeaver",
-   "fetched": 5,
+   "fetched": 6,
    "skipped_location": 3,
    "top_locations": {
-    "Belgrade, Serbia": 2,
+    "Belgrade, Serbia": 3,
     "Budapest, Hungary": 2,
     "United States - Remote": 1
    },
-   "shown": 2
+   "shown": 3
   },
   "greenhouse/infuse": {
    "company": "INFUSE",
@@ -1389,22 +1320,21 @@
   },
   "ashby/progress-partners": {
    "company": "Progress Partners",
-   "fetched": 7,
+   "fetched": 5,
    "skipped_location": 1,
    "top_locations": {
-    "European Union / Georgia / Ukraine / Serbia / Turkey": 2,
     "European Union / Serbia / Turkey": 1,
     "Canada": 1,
     "European Union / Ukraine / Sri Lanka / Serbia / Turkey / South Africa / United Kingdom": 1,
     "European Union / Ukraine / Serbia / Turkey": 1,
     "European Union / Georgia / Ukraine / Serbia / Turkey / Moldova": 1
    },
-   "shown": 6
+   "shown": 4
   },
   "workable/supportyourapp": {
    "company": "SupportYourApp",
-   "fetched": 370,
-   "skipped_location": 263,
+   "fetched": 364,
+   "skipped_location": 257,
    "skipped_country_in_title": 95,
    "skipped_office": 3,
    "top_locations": {
@@ -1412,17 +1342,17 @@
     "Lima, Peru (Remote)": 8,
     "Santiago, Chile (Remote)": 8,
     "Bogotá, Colombia (Remote)": 8,
-    "São Paulo, Brazil (Remote)": 7,
     "Italy (Remote)": 7,
-    "Tunis, Tunisia (Remote)": 6,
+    "São Paulo, Brazil (Remote)": 6,
     "Belgrade, Serbia (Remote)": 6,
     "Bucharest, Romania (Remote)": 6,
-    "Rabat, Morocco (Remote)": 5,
     "Mexico City, Mexico (Remote)": 5,
+    "Tunis, Tunisia (Remote)": 5,
     "Casablanca, Morocco (Remote)": 5,
-    "Quito, Ecuador (Remote)": 4,
-    "Johannesburg, South Africa (Remote)": 4,
-    "San José, Costa Rica (Remote)": 4
+    "San José, Costa Rica (Remote)": 4,
+    "Kingston, Jamaica (Remote)": 4,
+    "Mexico (Remote)": 4,
+    "San Salvador, El Salvador (Remote)": 4
    },
    "shown": 5
   },
@@ -1589,12 +1519,12 @@
   },
   "greenhouse/nebius": {
    "company": "Nebius",
-   "fetched": 313,
-   "skipped_location": 231,
+   "fetched": 312,
+   "skipped_location": 230,
    "skipped_country_in_title": 12,
    "top_locations": {
     "Amsterdam, Netherlands": 36,
-    "United States": 31,
+    "United States": 30,
     "Remote - Europe": 25,
     "Amsterdam, Netherlands; Remote - Europe": 24,
     "Remote - United States": 18,
@@ -1796,10 +1726,10 @@
   },
   "lever/distru": {
    "company": "Distru",
-   "fetched": 4,
-   "skipped_location": 3,
+   "fetched": 3,
+   "skipped_location": 2,
    "top_locations": {
-    "Remote": 3,
+    "Remote": 2,
     "Remote, Worldwide": 1
    },
    "shown": 1
@@ -1826,7 +1756,7 @@
   },
   "greenhouse/alpaca": {
    "company": "Alpaca",
-   "fetched": 70,
+   "fetched": 69,
    "skipped_country_in_title": 6,
    "skipped_location": 40,
    "top_locations": {
@@ -1840,13 +1770,13 @@
     "Remote - Europe": 2,
     "Remote - North America - South America - Europe": 2,
     "Remote - Europe, Americas": 2,
-    "Remote - Americas, Europe": 2,
     "Remote - Europe or Remote America": 2,
     "India": 1,
     "Remote": 1,
-    "Remote - North America, Remote - Europe": 1
+    "Remote - North America, Remote - Europe": 1,
+    "Remote - Americas, Remote EU ": 1
    },
-   "shown": 23
+   "shown": 22
   },
   "greenhouse/enveritas": {
    "company": "Enveritas",
@@ -1877,17 +1807,15 @@
   },
   "ashby/whippy": {
    "company": "Whippy",
-   "fetched": 25,
+   "fetched": 12,
    "skipped_office": 4,
-   "skipped_location": 4,
-   "skipped_country_in_title": 14,
+   "skipped_country_in_title": 2,
+   "skipped_location": 3,
    "top_locations": {
-    "Remote - Latin America / Remote- United States": 12,
     "Dublin, Ireland": 4,
     "Remote - Worldwide": 3,
     "Remote- United States": 3,
-    "Remote - Latin America": 2,
-    "Buenos Aires / Remote - Latin America": 1
+    "Remote - Latin America": 2
    },
    "shown": 3
   },
@@ -2187,20 +2115,16 @@
   "discovered": {
    "company": "(found automatically)",
    "boards": 185,
-   "fetched": 17730,
+   "fetched": 17732,
    "errors": 0,
    "shown": 0
-  },
-  "weworkremotely": {
-   "fetched": 1356,
-   "shown": 27
   },
   "himalayas": {
    "fetched": 300,
    "shown": 271
   },
   "jobicy": {
-   "fetched": 1289,
+   "fetched": 1298,
    "shown": 25
   },
   "remoteok": {
@@ -2213,7 +2137,7 @@
    "shown": 5
   },
   "closed_at_company": {
-   "count": 33,
+   "count": 22,
    "jobs": [
     "German to Swiss French - Life Sciences Linguist (Welo Global, Jobicy)",
     "English to Slovak UI & Marketing Linguist (Welo Global, Jobicy)",
@@ -2236,26 +2160,16 @@
     "*Scout Junior Quality Coordinator - Portuguese (Brazil) (Welo Global, Jobicy)",
     "English to Bulgarian Review Lead for UI, Marketing & Product Content (Welo Global, Jobicy)",
     "Senior React Full-stack Developer (Lemon.io, Remotive)",
-    "Senior React Full-stack Developer (Lemon.io, We Work Remotely)",
-    "Senior .NET Developer (Lemon.io, We Work Remotely)",
-    "(Senior) Behavioral Researcher & Strategist (Appleseed, We Work Remotely)",
-    "Senior Product Manager, Data Product & Integrations (TRM Labs, We Work Remotely)",
-    "Senior AI Automation Engineer - Talent (TRM Labs, We Work Remotely)",
-    "Langfuse - Product Designer (ClickHouse, We Work Remotely)",
-    "Entry Level Sales Associate - Work From Home (AO Globe Life, We Work Remotely)",
-    "Entry Level - Inside Sales Representative - 100% Remote (AO Globe Life, We Work Remotely)",
-    "Entry Level Sales Associate -- Work From Home (AO Globe Life, We Work Remotely)",
-    "Regional Sales Director (West) (Sysdig, We Work Remotely)",
-    "Lead Strategic Engagement Manager, Mexico (Duolingo, We Work Remotely)",
     "Unified Support Engineer (remote work) (CloudLinux, Himalayas)"
    ],
    "shown": 0
   },
   "jobicy_too_old": {
-   "count": 15,
+   "count": 16,
    "jobs": [
     "Architect II (CannonDesign)",
     "Senior Account Manager (IMA Financial Group)",
+    "Senior Platform Engineer (100% Remote within Türkiye) (Docplanner)",
     "Accounting Superheroes - Associates, Managers, Senior Managers (van den Boom &#038; Associates)",
     "Manager, Government Pricing (Model N)",
     "Supervisor, Clinical Services (LPC, LCSW, PSY, LMFT) (Solari, Inc.)",
@@ -2270,6 +2184,11 @@
     "Staff Engineer (100% Remote within Spain) (Docplanner)",
     "Staff Engineer (100% Remote within Poland) (Docplanner)"
    ],
+   "shown": 0
+  },
+  "descriptions": {
+   "jobs_with_description": 1086,
+   "total_kb": 5925,
    "shown": 0
   }
  }
