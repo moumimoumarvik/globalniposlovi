@@ -110,41 +110,42 @@ ashby          terra                          TERRA  # 3 jobs, 2026-12-29
 ashby          testgorilla                    TestGorilla  # 1 jobs, 2026-12-29
 ashby          the-studio                     The Utopia Venture Platform  # 1 jobs, 2026-12-29
 ashby          toogeza                        Toogeza  # 5 jobs, 2026-12-29
-ashby          trm-labs                       TRM Labs  # 4 jobs, 2026-12-27
-ashby          unicornpro                     Unicorn Pro  # 1 jobs, 2026-12-27
-ashby          vClusterLabs                   vCluster Labs  # 3 jobs, 2026-12-27
-ashby          vinci                          Vinci  # 1 jobs, 2026-12-27
-ashby          voodoo                         Voodoo  # 4 jobs, 2026-12-27
-ashby          whisk                          Whisk  # 1 jobs, 2026-12-27
-ashby          wundergraph                    WunderGraph  # 1 jobs, 2026-12-27
-ashby          xyz-reality                    XYZ Reality  # 1 jobs, 2026-12-27
-breezy         20four7va                      20four7VA  # 15 jobs, 2026-12-27
-breezy         20four7va.test                 20four7VA  # 15 jobs, 2026-12-27
-breezy         a-hiringgroup                  A Hiring Group  # 3 jobs, 2026-12-27
-breezy         appleseed                      Appleseed  # 1 jobs, 2026-12-27
-breezy         bridger-aerospace              Bridger Aerospace  # 1 jobs, 2026-12-27
-breezy         duolingo                       Duolingo  # 2 jobs, 2026-12-27
-breezy         euler                          EULER  # 8 jobs, 2026-12-27
-breezy         insightful                     Insightful  # 1 jobs, 2026-12-28
-breezy         jibble-group                   Jibble  # 3 jobs, 2026-12-28
-breezy         laulau                         LAULAU  # 12 jobs, 2026-12-28
-breezy         park-west-gallery              Park West Gallery  # 2 jobs, 2026-12-28
-breezy         pathways                       Reliant  # 3 jobs, 2026-12-28
-breezy         prime-coalition                Prime Coalition  # 1 jobs, 2026-12-28
-breezy         proper-expression              ProperExpression  # 2 jobs, 2026-12-28
-breezy         reliant-intl                   Reliant Mission  # 2 jobs, 2026-12-28
-breezy         scarpel-telecom                Scarpel Telecom  # 1 jobs, 2026-12-28
-breezy         showami                        Showami  # 1 jobs, 2026-12-28
-breezy         sponsorunited                  SponsorUnited  # 1 jobs, 2026-12-28
-breezy         startupblink                   StartupBlink  # 1 jobs, 2026-12-28
-breezy         superdispatch                  Super Dispatch  # 1 jobs, 2026-12-28
-breezy         transparent-hiring             Transparent Hiring  # 1 jobs, 2026-12-28
-breezy         veta-virtual-inc               Veta Virtual  # 3 jobs, 2026-12-28
-breezy         world-renew                    World Renew  # 1 jobs, 2026-12-28
-greenhouse     84674th44metrea9999            Metrea  # 1 jobs, 2026-12-28
-greenhouse     a3c41b8b71eff8c4               Ivanti  # 1 jobs, 2026-12-28
-greenhouse     alemnafora                     Naphora Games Group  # 2 jobs, 2026-12-28
-greenhouse     amplemarket                    Amplemarket  # 1 jobs, 2026-12-28
+ashby          trm-labs                       TRM Labs  # 3 jobs, 2026-12-30
+ashby          unicornpro                     Unicorn Pro  # 1 jobs, 2026-12-30
+ashby          vClusterLabs                   vCluster Labs  # 3 jobs, 2026-12-30
+ashby          vinci                          Vinci  # 1 jobs, 2026-12-30
+ashby          voodoo                         Voodoo  # 3 jobs, 2026-12-30
+ashby          whisk                          Whisk  # 1 jobs, 2026-12-30
+ashby          whitecircle                    White Circle  # 1 jobs, 2026-12-30
+ashby          wundergraph                    WunderGraph  # 1 jobs, 2026-12-30
+ashby          xyz-reality                    XYZ Reality  # 1 jobs, 2026-12-30
+breezy         20four7va                      20four7VA  # 15 jobs, 2026-12-30
+breezy         20four7va.test                 20four7VA  # 15 jobs, 2026-12-30
+breezy         a-hiringgroup                  A Hiring Group  # 3 jobs, 2026-12-30
+breezy         appleseed                      Appleseed  # 1 jobs, 2026-12-30
+breezy         bridger-aerospace              Bridger Aerospace  # 1 jobs, 2026-12-30
+breezy         duolingo                       Duolingo  # 2 jobs, 2026-12-30
+breezy         euler                          EULER  # 8 jobs, 2026-12-30
+breezy         insightful                     Insightful  # 1 jobs, 2026-12-30
+breezy         jibble-group                   Jibble  # 3 jobs, 2026-12-30
+breezy         laulau                         LAULAU  # 12 jobs, 2026-12-30
+breezy         park-west-gallery              Park West Gallery  # 2 jobs, 2026-12-30
+breezy         pathways                       Reliant  # 3 jobs, 2026-12-30
+breezy         prime-coalition                Prime Coalition  # 1 jobs, 2026-12-30
+breezy         proper-expression              ProperExpression  # 2 jobs, 2026-12-30
+breezy         reliant-intl                   Reliant Mission  # 2 jobs, 2026-12-30
+breezy         sa-global                      sa.global  # 1 jobs, 2026-12-30
+breezy         showami                        Showami  # 1 jobs, 2026-12-30
+breezy         sponsorunited                  SponsorUnited  # 1 jobs, 2026-12-30
+breezy         startupblink                   StartupBlink  # 1 jobs, 2026-12-30
+breezy         superdispatch                  Super Dispatch  # 1 jobs, 2026-12-30
+breezy         transparent-hiring             Transparent Hiring  # 1 jobs, 2026-12-30
+breezy         veta-virtual-inc               Veta Virtual  # 3 jobs, 2026-12-30
+breezy         world-renew                    World Renew  # 1 jobs, 2026-12-30
+greenhouse     84674th44metrea9999            Metrea  # 1 jobs, 2026-12-30
+greenhouse     a3c41b8b71eff8c4               Ivanti  # 1 jobs, 2026-12-30
+greenhouse     alemnafora                     Naphora Games Group  # 1 jobs, 2026-12-30
+greenhouse     amplemarket                    Amplemarket  # 1 jobs, 2026-12-30
 greenhouse     backblaze                      Backblaze  # 1 jobs, 2026-12-28
 greenhouse     baublebar                      BaubleBar  # 1 jobs, 2026-12-28
 greenhouse     benjamin                       Benjamin  # 1 jobs, 2026-12-28
