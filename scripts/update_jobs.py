@@ -29,6 +29,8 @@ OUT_FILE = DATA_DIR / "jobs.json"
 COMPANIES_FILE = DATA_DIR / "companies.txt"
 DISCOVERED_FILE = DATA_DIR / "discovered_boards.txt"   # written by scripts/discover_boards.py
 REPORT_FILE = DATA_DIR / "sources_report.json"
+DETAILS_DIR = DATA_DIR / "details"   # full job descriptions, loaded by the site only when a job is opened
+DETAILS_SHARDS = 32
 REMOTIVE_CACHE = DATA_DIR / "remotive_cache.json"   # last Remotive jobs, reused between fetches
 MAX_PER_COMPANY = 40       # keeps one big employer from crowding out the rest
 MAX_PER_DISCOVERED = 15    # lower cap for companies found automatically
@@ -46,7 +48,9 @@ MY_JOBS_SHEET_CSV = ""
 
 JOBICY_URL = "https://jobicy.com/api/v2/remote-jobs"
 REMOTEOK_URL = "https://remoteok.com/api"
-# We Work Remotely public RSS: anyone may use it, links must go back to WWR
+# We Work Remotely RSS. Turned off (Dec 2026): WWR's API terms bar storing their data and building a
+# service that competes with them. Set WWR_ENABLED = True only if WWR confirms in writing that this use is allowed.
+WWR_ENABLED = False
 WWR_FEEDS = ["https://weworkremotely.com/remote-jobs.rss"] + [
     f"https://weworkremotely.com/categories/{c}.rss" for c in (
         "remote-customer-support-jobs", "remote-product-jobs", "remote-full-stack-programming-jobs",
@@ -139,6 +143,126 @@ def as_text(value):
     if isinstance(value, list):
         return ", ".join(str(v) for v in value if v)
     return str(value or "")
+
+
+from html.parser import HTMLParser
+
+DESC_LIMIT = 20000   # characters of text kept per job description
+
+
+class _SafeHTML(HTMLParser):
+    """Keeps only simple formatting (paragraphs, lists, headings, bold, links) from a job description.
+    Everything else - scripts, styles, images, attributes - is dropped, so the site can show it safely."""
+    KEEP = {"p": "p", "br": "br", "ul": "ul", "ol": "ol", "li": "li", "strong": "strong", "b": "strong",
+            "em": "em", "i": "em", "h1": "h3", "h2": "h3", "h3": "h3", "h4": "h4", "h5": "h4", "h6": "h4",
+            "blockquote": "blockquote", "a": "a", "div": "p", "section": "p", "article": "p", "header": "p",
+            "footer": "p"}
+    DROP = {"script", "style", "iframe", "object", "embed", "noscript", "template", "svg", "form",
+            "button", "input", "select", "textarea", "head", "title"}
+    BLOCK = {"p", "ul", "ol", "li", "h3", "h4", "blockquote"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.out, self.stack, self.skip, self.used = [], [], 0, 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self.DROP:
+            self.skip += 1
+            return
+        if self.skip or self.used >= DESC_LIMIT or tag not in self.KEEP:
+            return
+        t = self.KEEP[tag]
+        if t == "br":
+            self.out.append("<br>")
+            return
+        if t == "p" and "p" in self.stack:   # nested divs: close the open paragraph first
+            self._close_to("p")
+        if t == "a":
+            href = dict(attrs).get("href") or ""
+            if not href.startswith("https://"):
+                self.stack.append("a-skip")
+                return
+            self.out.append(f'<a href="{html.escape(href, quote=True)}" target="_blank" rel="noopener nofollow">')
+        else:
+            self.out.append(f"<{t}>")
+        self.stack.append(t)
+
+    def _close_to(self, t):
+        while self.stack:
+            top = self.stack.pop()
+            if top != "a-skip":
+                self.out.append(f"</{top}>")
+            if top == t:
+                break
+
+    def handle_endtag(self, tag):
+        if tag in self.DROP:
+            self.skip = max(0, self.skip - 1)
+            return
+        if self.skip or tag not in self.KEEP or self.KEEP[tag] == "br":
+            return
+        t = self.KEEP[tag]
+        if t == "a" and "a-skip" in self.stack[-1:]:
+            self.stack.pop()
+            return
+        if t in self.stack:
+            self._close_to(t)
+
+    def handle_data(self, data):
+        if self.skip or self.used >= DESC_LIMIT:
+            return
+        data = re.sub(r"\s+", " ", data)
+        if not data.strip() and (not self.out or self.out[-1].startswith("<")):
+            return
+        if self.used + len(data) > DESC_LIMIT:
+            data = data[:DESC_LIMIT - self.used].rsplit(" ", 1)[0] + " …"
+        self.used += len(data)
+        self.out.append(html.escape(data, quote=False))
+
+    def result(self):
+        self._close_to(None) if self.stack else None
+        text = "".join(self.out)
+        text = re.sub(r"<(p|li|h3|h4|strong|em|blockquote)>\s*</\1>", "", text)   # empty elements
+        text = re.sub(r"(<br>\s*){3,}", "<br><br>", text)
+        return text.strip()
+
+
+def safe_html(value):
+    """Job description as safe, simple HTML ("" if there is none). Plain text becomes paragraphs."""
+    if not value:
+        return ""
+    value = str(value)
+    if "&lt;" in value[:400] and "<" not in value[:400]:
+        value = html.unescape(value)   # Greenhouse sends its HTML escaped
+    if not re.search(r"<[a-zA-Z/][^>]*>", value):
+        parts = [p.strip() for p in re.split(r"\n\s*\n|\r\n\s*\r\n", value) if p.strip()]
+        value = "".join("<p>" + html.escape(p).replace("\n", "<br>") + "</p>" for p in parts)
+    try:
+        parser = _SafeHTML()
+        parser.feed(value)
+        parser.close()
+        return parser.result()
+    except Exception:
+        return "<p>" + html.escape(plain_text(value, DESC_LIMIT)) + "</p>"
+
+
+def clean_tags(*groups):
+    """Up to 6 short labels from a source's own tags or departments ("Engineering", "python")."""
+    out, seen = [], set()
+    for g in groups:
+        items = g if isinstance(g, (list, tuple)) else re.split(r"\s*[,;|]\s*", str(g or ""))
+        for t in items:
+            if isinstance(t, dict):
+                t = t.get("name") or t.get("text") or ""
+            t = html.unescape(str(t or "")).replace("-", " ").replace("_", " ").strip()
+            t = re.sub(r"\s+", " ", t)
+            if not t or len(t) > 30 or t.lower() in seen:
+                continue
+            seen.add(t.lower())
+            out.append(t)
+            if len(out) == 6:
+                return out
+    return out
 
 
 WORLDWIDE_BUT = re.compile(r"\b(worldwide|global|anywhere)\s*[-(,]?\s*(usa|us|u\.s\.|united states|apac|asia|latam|"
@@ -324,6 +448,8 @@ def jobicy_jobs():
             "sourceUrl": "https://jobicy.com",
             "excerpt": excerpt,
             "realEstate": is_real_estate(title, industry),
+            "_desc": j.get("jobDescription") or "",
+            "tags": clean_tags(j.get("jobIndustry")),
         })
     return out
 
@@ -359,6 +485,8 @@ def remoteok_jobs():
             "sourceUrl": "https://remoteok.com",
             "excerpt": plain_text(desc),
             "realEstate": is_real_estate(title, tags),
+            "_desc": j.get("description") or "",
+            "tags": clean_tags(j.get("tags")),
         })
     return out
 
@@ -487,6 +615,8 @@ def himalayas_jobs(now=None):
                 "sourceUrl": guid if guid.startswith("https://himalayas.app") else "https://himalayas.app",
                 "excerpt": plain_text(j.get("excerpt") or desc),
                 "realEstate": is_real_estate(title, cats),
+                "_desc": j.get("description") or "",
+                "tags": clean_tags(j.get("categories"), j.get("parentCategories")),
             })
         time.sleep(2)
     return out
@@ -525,6 +655,8 @@ def remotive_jobs():
             "sourceUrl": "https://remotive.com",
             "excerpt": plain_text(desc),
             "realEstate": is_real_estate(title, area, tags, company),
+            "_desc": desc,
+            "tags": clean_tags(area, j.get("tags")),
         })
     return out
 
@@ -660,6 +792,7 @@ def my_jobs(today=None, text=None, prefix="mine"):
             "hybrid": row.get("hybrid", "").lower() in {"yes", "da", "y", "x", "true"} or None,
             "serbian": bool(SERBIAN_LANG.search(title + " " + row.get("note", ""))),
             "realEstate": is_real_estate(title, row.get("company", ""), row.get("note", "")) or None,
+            "_desc": row.get("note", ""),
         })
     return out
 
@@ -763,7 +896,8 @@ JOB_TYPES = {"fulltime": "Full-time", "parttime": "Part-time", "contract": "Cont
              "intern": "Internship", "internship": "Internship", "temporary": "Temporary", "freelance": "Freelance"}
 
 
-def company_job(system, board, name, title, location, url, published, job_type="", text="", key="", workplace=""):
+def company_job(system, board, name, title, location, url, published, job_type="", text="", key="", workplace="",
+                desc_html="", tags=()):
     return {
         "id": f"{system}-{board}-{key}",
         "title": html.unescape(title or "").strip(),
@@ -788,6 +922,8 @@ def company_job(system, board, name, title, location, url, published, job_type="
         "fromCompany": f"{system}/{board}",
         "officeOnly": office_only(location, workplace),
         "realEstate": is_real_estate(title or "", name or ""),
+        "_desc": desc_html or text or "",
+        "tags": clean_tags(list(tags)),
     }
 
 
@@ -795,11 +931,12 @@ def fetch_company(system, board, name):
     jobs = []
     if system in ("greenhouse", "greenhouse-eu"):
         host = "boards-api.eu.greenhouse.io" if system == "greenhouse-eu" else "boards-api.greenhouse.io"
-        data = fetch_json(f"https://{host}/v1/boards/{board}/jobs")
+        data = fetch_json(f"https://{host}/v1/boards/{board}/jobs?content=true")
         for j in data.get("jobs", []):
             jobs.append(company_job(system, board, name, j.get("title"),
                                     (j.get("location") or {}).get("name", ""), j.get("absolute_url"),
-                                    parse_date(j.get("first_published") or j.get("updated_at")), key=j.get("id")))
+                                    parse_date(j.get("first_published") or j.get("updated_at")), key=j.get("id"),
+                                    desc_html=j.get("content") or "", tags=j.get("departments") or ()))
     elif system == "ashby":
         data = fetch_json(f"https://api.ashbyhq.com/posting-api/job-board/{board}")
         for j in data.get("jobs", []):
@@ -811,7 +948,9 @@ def fetch_company(system, board, name):
             jobs.append(company_job(system, board, name, j.get("title"), loc, j.get("jobUrl") or j.get("applyUrl"),
                                     parse_date(j.get("publishedAt")), j.get("employmentType", ""),
                                     j.get("descriptionPlain", ""), key=j.get("id"),
-                                    workplace=j.get("workplaceType") or ""))
+                                    workplace=j.get("workplaceType") or "",
+                                    desc_html=j.get("descriptionHtml") or "",
+                                    tags=[t for t in (j.get("department"), j.get("team")) if t]))
     elif system == "lever":
         data = fetch_json(f"https://api.lever.co/v0/postings/{board}?mode=json")
         for j in data if isinstance(data, list) else []:
@@ -820,9 +959,13 @@ def fetch_company(system, board, name):
             jobs.append(company_job(system, board, name, j.get("text"), loc, j.get("hostedUrl") or j.get("applyUrl"),
                                     parse_date((j.get("createdAt") or 0) / 1000 or None), cats.get("commitment", ""),
                                     j.get("descriptionPlain", ""), key=j.get("id"),
-                                    workplace=j.get("workplaceType") or ""))
+                                    workplace=j.get("workplaceType") or "",
+                                    desc_html=(j.get("description") or "") + "".join(
+                                        f"<h3>{html.escape(x.get('text') or '')}</h3><ul>{x.get('content') or ''}</ul>"
+                                        for x in (j.get("lists") or []) if isinstance(x, dict)) + (j.get("additional") or ""),
+                                    tags=[t for t in (cats.get("department"), cats.get("team")) if t]))
     elif system == "workable":
-        data = fetch_json(f"https://apply.workable.com/api/v1/widget/accounts/{board}")
+        data = fetch_json(f"https://apply.workable.com/api/v1/widget/accounts/{board}?details=true")
         for j in data.get("jobs", []):
             places = j.get("locations") or [{"city": j.get("city"), "country": j.get("country")}]
             loc = " / ".join(", ".join(x for x in (p.get("city"), p.get("country")) if x) for p in places if isinstance(p, dict))
@@ -833,7 +976,8 @@ def fetch_company(system, board, name):
                                     j.get("url") or j.get("shortlink") or j.get("application_url"),
                                     parse_date(j.get("published_on") or j.get("created_at")), j.get("employment_type", ""),
                                     key=j.get("shortcode") or j.get("code") or j.get("title"),
-                                    workplace="" if remote else "onsite"))
+                                    workplace="" if remote else "onsite",
+                                    desc_html=j.get("description") or "", tags=[j["department"]] if j.get("department") else ()))
     elif system == "breezy":
         data = fetch_json(f"https://{board}.breezy.hr/json")
         for j in data if isinstance(data, list) else []:
@@ -858,7 +1002,10 @@ def fetch_company(system, board, name):
                                     parse_date(j.get("published_date")),
                                     jtype.get("name", "") if isinstance(jtype, dict) else str(jtype),
                                     key=j.get("id") or j.get("friendly_id"),
-                                    workplace="" if remote else (work or "onsite")))
+                                    workplace="" if remote else (work or "onsite"),
+                                    desc_html=j.get("description") or "",
+                                    tags=[(j.get("department") or {}).get("name", "") if isinstance(j.get("department"), dict)
+                                          else str(j.get("department") or "")]))
     elif system == "recruitee":
         data = fetch_json(f"https://{board}.recruitee.com/api/offers/")
         for j in data.get("offers", []):
@@ -875,7 +1022,10 @@ def fetch_company(system, board, name):
             jobs.append(company_job(system, board, name, j.get("title"), loc, j.get("careers_url") or j.get("careers_apply_url"),
                                     parse_date(j.get("published_at") or j.get("created_at")),
                                     j.get("employment_type_code", ""), j.get("description", ""),
-                                    key=j.get("id") or j.get("slug"), workplace=work))
+                                    key=j.get("id") or j.get("slug"), workplace=work,
+                                    desc_html=(j.get("description") or "") + (
+                                        "<h3>Requirements</h3>" + j["requirements"] if j.get("requirements") else ""),
+                                    tags=[j.get("department") or ""] + list(j.get("tags") or [])))
     return jobs
 
 
@@ -931,6 +1081,29 @@ def company_jobs():
 
 # ---------------------------------------------------------------- main
 DISCOVERED_SHOWN = [0]
+
+
+def write_details(jobs):
+    """Full descriptions go to data/details/<n>.json (32 files), not jobs.json, so the job list stays small.
+    Each job gets "d": the file number, only if it has a description. Old files are rewritten every run,
+    so descriptions of jobs no longer shown are removed."""
+    import zlib
+    shards = [{} for _ in range(DETAILS_SHARDS)]
+    for j in jobs:
+        desc = safe_html(j.pop("_desc", ""))
+        if not j.get("tags"):
+            j.pop("tags", None)
+        if len(re.sub(r"<[^>]+>", "", desc)) < 40:   # nothing more than the excerpt
+            continue
+        n = zlib.crc32(j["id"].encode("utf-8")) % DETAILS_SHARDS
+        shards[n][j["id"]] = desc
+        j["d"] = n
+    DETAILS_DIR.mkdir(parents=True, exist_ok=True)
+    for n, shard in enumerate(shards):
+        (DETAILS_DIR / f"{n}.json").write_text(json.dumps(shard, ensure_ascii=False, separators=(",", ":")),
+                                               encoding="utf-8")
+    REPORT["descriptions"] = {"jobs_with_description": sum(len(s) for s in shards),
+                              "total_kb": sum(len(json.dumps(s, ensure_ascii=False)) for s in shards) // 1024}
 
 
 def build(jobs, now=None, featured=()):
@@ -1070,8 +1243,9 @@ def main():
         kept_mine.append(j)
     mine = kept_mine
     jobicy, remoteok, remotive, companies = jobicy_jobs(), remoteok_jobs(), remotive_jobs_limited(), company_jobs()
-    wwr, himalayas = wwr_jobs(), himalayas_jobs()
-    REPORT["weworkremotely"] = {"fetched": len(wwr)}
+    wwr, himalayas = (wwr_jobs() if WWR_ENABLED else []), himalayas_jobs()
+    if WWR_ENABLED:
+        REPORT["weworkremotely"] = {"fetched": len(wwr)}
     REPORT["himalayas"] = {"fetched": len(himalayas)}
     REPORT["jobicy"] = {"fetched": len(jobicy)}
     REPORT["remoteok"] = {"fetched": len(remoteok)}
@@ -1100,6 +1274,7 @@ def main():
         print("No jobs fetched; keeping existing jobs.json")
         return
     result = build(jobs, featured=mine)
+    write_details(result["jobs"])
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     OUT_FILE.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     shown = {}
