@@ -150,6 +150,12 @@ greenhouse     backblaze                      Backblaze  # 1 jobs, 2026-12-28
 greenhouse     baublebar                      BaubleBar  # 1 jobs, 2026-12-28
 greenhouse     benjamin                       Benjamin  # 1 jobs, 2026-12-28
 greenhouse     bitmovin                       Bitmovin  # 2 jobs, 2026-12-28
+greenhouse     customerio                     Customer.io  # 2 jobs, 2026-12-30
+greenhouse     defuselabs                     Defuse Labs  # 1 jobs, 2026-12-30
+greenhouse     easyship                       Easyship  # 2 jobs, 2026-12-30
+greenhouse     edb                            EDB  # 3 jobs, 2026-12-30
+greenhouse     educate                        Educate!  # 2 jobs, 2026-12-30
+greenhouse     elementbiosciences             Element Biosciences  # 1 jobs, 2026-12-30
 greenhouse     lyft                           Lyft  # 1 jobs, 2026-12-26
 greenhouse     microblink                     Microblink  # 1 jobs, 2026-12-28
 greenhouse     modenaallergyasthma            Modena Health  # 1 jobs, 2026-12-28
@@ -166,14 +172,14 @@ greenhouse     pindropsecurity                pindropsecurity  # 1 jobs, 2026-12
 greenhouse     pippintitle                    Pippin Title  # 3 jobs, 2026-12-26
 greenhouse     platacard                      Plata Card  # 4 jobs, 2026-12-26
 greenhouse     plative                        Plative  # 2 jobs, 2026-12-26
-lever          actian                         Actian  # 1 jobs, 2026-12-28
-lever          aisle_and_abroad               Aisles & Abroad  # 1 jobs, 2026-12-28
-lever          alimentiv-2                    Alimentiv  # 1 jobs, 2026-12-28
-lever          aogarciaagency                 AO Globe Life  # 9 jobs, 2026-12-28
-lever          coinmarketcap                  CoinMarketCap  # 1 jobs, 2026-12-28
-lever          crosslaketech                  Crosslake  # 1 jobs, 2026-12-28
-lever          distro                         Distro  # 1 jobs, 2026-12-28
-lever          doola                          doola  # 1 jobs, 2026-12-28
+lever          actian                         Actian  # 1 jobs, 2026-12-30
+lever          aisle_and_abroad               Aisles & Abroad  # 1 jobs, 2026-12-30
+lever          alimentiv-2                    Alimentiv  # 1 jobs, 2026-12-30
+lever          aogarciaagency                 AO Globe Life  # 9 jobs, 2026-12-30
+lever          coinmarketcap                  CoinMarketCap  # 1 jobs, 2026-12-30
+lever          crosslaketech                  Crosslake  # 1 jobs, 2026-12-30
+lever          distro                         Distro  # 1 jobs, 2026-12-30
+lever          doola                          doola  # 1 jobs, 2026-12-30
 lever          idt                            IDT  # 1 jobs, 2026-12-28
 lever          jobgether                      Jobgether  # 4 jobs, 2026-12-28
 lever          lingarogroup                   Lingaro Group  # 1 jobs, 2026-12-28
