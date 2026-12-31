@@ -180,22 +180,27 @@ lever          coinmarketcap                  CoinMarketCap  # 1 jobs, 2026-12-3
 lever          crosslaketech                  Crosslake  # 1 jobs, 2026-12-30
 lever          distro                         Distro  # 1 jobs, 2026-12-30
 lever          doola                          doola  # 1 jobs, 2026-12-30
-lever          idt                            IDT  # 1 jobs, 2026-12-28
-lever          jobgether                      Jobgether  # 4 jobs, 2026-12-28
-lever          lingarogroup                   Lingaro Group  # 1 jobs, 2026-12-28
-lever          mangolanguage                  Mango Languages  # 1 jobs, 2026-12-28
-lever          massive-rocket                 Massive Rocket  # 2 jobs, 2026-12-28
-lever          provectus                      Provectus  # 3 jobs, 2026-12-28
-lever          superside                      Superside  # 1 jobs, 2026-12-28
-lever          sysdig                         Sysdig  # 2 jobs, 2026-12-28
-lever          toptal                         Toptal  # 1 jobs, 2026-12-28
+lever          finn                           FINN  # 1 jobs, 2026-12-31
+lever          idt                            IDT  # 1 jobs, 2026-12-31
+lever          jobgether                      Jobgether  # 2 jobs, 2026-12-31
+lever          lingarogroup                   Lingaro Group  # 1 jobs, 2026-12-31
+lever          mangolanguage                  Mango Languages  # 1 jobs, 2026-12-31
+lever          massive-rocket                 Massive Rocket  # 2 jobs, 2026-12-31
+lever          provectus                      Provectus  # 3 jobs, 2026-12-31
+lever          superside                      Superside  # 1 jobs, 2026-12-31
+lever          sysdig                         Sysdig  # 2 jobs, 2026-12-31
+lever          toptal                         Toptal  # 1 jobs, 2026-12-31
+recruitee      consulteer1                    Consulteer  # 1 jobs, 2026-12-31
+recruitee      infomedijidoo                  INFOMEDIJI d.o.o.  # 1 jobs, 2026-12-31
 recruitee      lvhglobal                      LVH Global Inc  # 3 jobs, 2026-12-29
 recruitee      mailerlite                     MailerLite  # 7 jobs, 2026-12-27
 recruitee      netconomy                      Netconomy GmbH  # 1 jobs, 2026-12-27
-recruitee      novacard                       NOVACARD  # 1 jobs, 2026-12-29
-workable       360dialog-gmbh                 360dialog GmbH  # 2 jobs, 2026-12-29
-workable       adfix                          Adfix  # 1 jobs, 2026-12-29
-workable       alex-staff-agency-careers      Alex Staff Agency  # 1 jobs, 2026-12-29
+recruitee      novacard                       NOVACARD  # 1 jobs, 2026-12-31
+recruitee      transperfect                   TransPerfect  # 2 jobs, 2026-12-31
+recruitee      transperfect4                  TransPerfect  # 2 jobs, 2026-12-31
+workable       360dialog-gmbh                 360dialog GmbH  # 2 jobs, 2026-12-31
+workable       adfix                          Adfix  # 1 jobs, 2026-12-31
+workable       alex-staff-agency-careers      Alex Staff Agency  # 1 jobs, 2026-12-31
 workable       keywords-intl1                 Keywords Studios  # 1 jobs, 2026-12-29
 workable       meanpug                        MeanPug Digital  # 1 jobs, 2026-12-29
 workable       mmdsmart-ltd                   MMDSmart Ltd  # 1 jobs, 2026-12-29

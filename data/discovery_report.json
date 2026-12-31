@@ -1,10 +1,10 @@
 {
- "last_run": "2026-12-30T23:33:56.304646+00:00",
+ "last_run": "2026-12-31T08:34:34.236449+00:00",
  "catalog_boards": 34955,
  "checked_this_run": 8000,
- "could_not_read": 6507,
- "added": 6,
+ "could_not_read": 5190,
+ "added": 5,
  "removed": 0,
- "companies_found_total": 194,
- "minutes": 2.2
+ "companies_found_total": 199,
+ "minutes": 5.0
 }
