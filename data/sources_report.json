@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-30T23:38:00.597014+00:00",
- "shown_total": 1156,
+ "updated": "2026-12-31T02:45:04.344870+00:00",
+ "shown_total": 1161,
  "shown_real_estate_construction": 38,
- "shown_engineering": 15,
+ "shown_engineering": 16,
  "shown_hybrid_serbia": 26,
- "shown_from_found_companies": 386,
+ "shown_from_found_companies": 396,
  "skipped_country_in_title": [
   "Channel Partner Sales Executive, Japan (Canonical)",
   "Devices & IOT Field Engineering Manager (Americas) (Canonical)",
@@ -586,6 +586,21 @@
   "AE Neocloud - UK (Backblaze)",
   "AI Workflow Engineer | LATAM (Backblaze)",
   "Sales Executive (USA) (Bitmovin)",
+  "Associate Account Executive, UK & Ireland (Customer.io)",
+  "Mid-Market Account Executive, Americas (Customer.io)",
+  "Mid-Market Account Executive, UK & Ireland (Customer.io)",
+  "Analytics Account Executive - Germany (EDB)",
+  "Analytics Account Executive - UK (EDB)",
+  "Principal, Forward Deployed Engineer (FDE) - USA (EDB)",
+  "VP, Strategic Alliances - UK (EDB)",
+  "VP, Strategic Alliances - USA (EDB)",
+  "VP, Strategic Pursuit - Australia (EDB)",
+  "VP, Strategic Pursuit - Netherlands (EDB)",
+  "VP, Strategic Pursuit - Switzerland (EDB)",
+  "VP, Strategic Pursuit - UK (EDB)",
+  "VP, Strategic Pursuit - USA (EDB)",
+  "Head of West Coast Philanthropy - US (Educate!)",
+  "Field Service Engineer - Belgium (Element Biosciences)",
   "Account Executive, France (OneStream)",
   "Account Executive, Italy (OneStream)",
   "Vice President, Partnerships, Americas (OneStream)",
@@ -837,7 +852,6 @@
   "Solution Architect - US (Stardog)",
   "Trust & Safety Legal Operations Specialist - US Remote (Hugging Face)",
   "Head of CX Sales, APAC (Zoom)",
-  "Solutions Architect - Israel (ClickHouse)",
   "Public Sector Partnerships Lead - France (Elevenlabs)",
   "Head of Business Development, LATAM (OpenAI)",
   "Manager, Business Development - Poland (Banyan Software)",
@@ -890,7 +904,6 @@
   "Enterprise Solutions Engineer - Sweden (Elevenlabs)",
   "Country Manager, Canada (Tenable)",
   "Sales Manager - France (Cloudbeds)",
-  "Sales Director, DACH (Sierra)",
   "Senior Product Manager, Panel (Remote, EU/UK) (Maze)",
   "Business Unit Head, Japan (BJAK)",
   "Principal Speciality Sales Engineer - UK (Zscaler)",
@@ -905,7 +918,6 @@
   "Enterprise Core Sales Engineer - France (Samsara)",
   "Enterprise Core Sales Engineer - DACH (Samsara)",
   "Regional Vice President (RVP) of Sales - US (Quantum Metric)",
-  "Partner Sales Manager - United States (JumpCloud)",
   "Senior Software Engineer, Product Engineering - UK (Ashby)",
   "Staff Software Engineer, Product Engineering - UK (Ashby)",
   "Staff Software Engineer, Product Engineering - EU (Ashby)",
@@ -921,7 +933,6 @@
   "Sr. Product Engineer, Internal Tools - LATAM (Luxury Presence)",
   "Senior Back-End Engineer (.NET/Azure) - Creative, Media & Social (Mexico) (Truelogic)",
   "Senior Back-End Engineer (.NET/Azure) - Creative, Media & Social (Brazil) (Truelogic)",
-  "Vice President of Engineering | US (Neuron7.ai)",
   "Senior Solution Architect - United States (JumpCloud)",
   "Database Support Engineer (APAC) (Supabase)",
   "Support Specialist - Tier 1 - US Remote (PerfectServe)",
@@ -2106,22 +2117,22 @@
   },
   "discovered": {
    "company": "(found automatically)",
-   "boards": 186,
-   "fetched": 17487,
+   "boards": 192,
+   "fetched": 17600,
    "errors": 0,
    "shown": 0
   },
   "himalayas": {
    "fetched": 300,
-   "shown": 274
+   "shown": 272
   },
   "jobicy": {
-   "fetched": 1262,
-   "shown": 26
+   "fetched": 1266,
+   "shown": 24
   },
   "remoteok": {
    "fetched": 100,
-   "shown": 6
+   "shown": 5
   },
   "remotive": {
    "fetched": 11,
@@ -2129,8 +2140,9 @@
    "shown": 5
   },
   "closed_at_company": {
-   "count": 37,
+   "count": 38,
    "jobs": [
+    "Sterrennacht Catalan - Audio Transcription Generalist (Welo Global, Jobicy)",
     "Alpheratz - Finnish (Finland) Translation Quality Rater (Welo Global, Jobicy)",
     "German to Swiss French - Life Sciences Linguist (Welo Global, Jobicy)",
     "English to Slovak UI & Marketing Linguist (Welo Global, Jobicy)",
@@ -2172,7 +2184,7 @@
    "shown": 0
   },
   "jobicy_too_old": {
-   "count": 19,
+   "count": 17,
    "jobs": [
     "Architect II (CannonDesign)",
     "Senior Account Manager (IMA Financial Group)",
@@ -2190,15 +2202,13 @@
     "Electrical Assessor II (CannonDesign)",
     "Senior Product Manager – Agentic Platform (PointClickCare)",
     "Principal Product Manager, Revenue Cycle Management (PointClickCare)",
-    "Implementation Support Specialist (SmithRx)",
-    "Staff Engineer (100% Remote within Spain) (Docplanner)",
-    "Staff Engineer (100% Remote within Poland) (Docplanner)"
+    "Implementation Support Specialist (SmithRx)"
    ],
    "shown": 0
   },
   "descriptions": {
-   "jobs_with_description": 1079,
-   "total_kb": 5845,
+   "jobs_with_description": 1084,
+   "total_kb": 5937,
    "shown": 0
   }
  }
