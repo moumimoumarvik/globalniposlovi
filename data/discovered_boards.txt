@@ -6,40 +6,39 @@
 # https://github.com/elearningplugins/briansjobsearch-mcp  https://briansjobsearch.com
 # Licensed under CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/); changes: filtered to
 # six job-board systems and to boards that currently have jobs open to people in Serbia.
-ashby          GDI                            Global Development Incubator  # 3 jobs, 2026-12-29
-ashby          GR8-TECH                       GR8 TECH  # 14 jobs, 2026-12-29
+ashby          GDI                            Global Development Incubator  # 3 jobs, 2026-12-31
+ashby          GR8-TECH                       GR8 TECH  # 13 jobs, 2026-12-31
 ashby          Lido.fi                        Lido  # 1 jobs, 2026-12-27
 ashby          Luminovo                       Luminovo  # 1 jobs, 2026-12-27
-ashby          Trener-Robotics                Trener  # 1 jobs, 2026-12-29
-ashby          aaru                           Aaru  # 3 jobs, 2026-12-29
-ashby          aiand                          ai&  # 1 jobs, 2026-12-29
-ashby          andromeda                      Andromeda  # 1 jobs, 2026-12-29
-ashby          asymmetric.re                  Asymmetric Research  # 1 jobs, 2026-12-29
-ashby          attio                          Attio  # 1 jobs, 2026-12-29
-ashby          ava-labs                       Ava Labs  # 1 jobs, 2026-12-29
-ashby          axelera                        Axelera AI  # 12 jobs, 2026-12-29
-ashby          bjakcareer                     Bjak  # 6 jobs, 2026-12-29
-ashby          block-labs                     Block Labs  # 2 jobs, 2026-12-29
-ashby          breakmark                      Breakmark  # 1 jobs, 2026-12-29
-ashby          bureau                         Bureau  # 1 jobs, 2026-12-29
-ashby          burga                          BURGA  # 1 jobs, 2026-12-29
-ashby          centreforeffectivealtruism     Centre for Effective Altruism  # 3 jobs, 2026-12-29
-ashby          circle                         Circle So  # 2 jobs, 2026-12-29
-ashby          clickhouse                     Clickhouse  # 1 jobs, 2026-12-29
-ashby          cohere                         Cohere  # 1 jobs, 2026-12-29
-ashby          constructor                    Constructor  # 3 jobs, 2026-12-29
-ashby          crackenagi                     Cracken  # 1 jobs, 2026-12-29
-ashby          datafold                       Datafold  # 1 jobs, 2026-12-29
-ashby          deepgram                       Deepgram  # 1 jobs, 2026-12-29
-ashby          doit                           Doit  # 1 jobs, 2026-12-29
-ashby          dourolabs.xyz                  Douro Labs  # 2 jobs, 2026-12-29
-ashby          duna                           Duna  # 2 jobs, 2026-12-29
-ashby          dune                           Dune  # 2 jobs, 2026-12-29
-ashby          eightsleep                     Eight Sleep  # 1 jobs, 2026-12-29
-ashby          elevenlabs                     ElevenLabs  # 2 jobs, 2026-12-29
-ashby          eneba                          Eneba  # 2 jobs, 2026-12-29
-ashby          engflow                        EngFlow  # 1 jobs, 2026-12-29
-ashby          fal-ai                         FAL AI  # 2 jobs, 2026-12-29
+ashby          Trener-Robotics                Trener  # 1 jobs, 2026-12-31
+ashby          aaru                           Aaru  # 2 jobs, 2026-12-31
+ashby          aiand                          ai&  # 1 jobs, 2026-12-31
+ashby          andromeda                      Andromeda  # 1 jobs, 2026-12-31
+ashby          asymmetric.re                  Asymmetric Research  # 1 jobs, 2026-12-31
+ashby          attio                          Attio  # 1 jobs, 2026-12-31
+ashby          ava-labs                       Ava Labs  # 1 jobs, 2026-12-31
+ashby          axelera                        Axelera AI  # 10 jobs, 2026-12-31
+ashby          bjakcareer                     Bjak  # 6 jobs, 2026-12-31
+ashby          block-labs                     Block Labs  # 2 jobs, 2026-12-31
+ashby          breakmark                      Breakmark  # 1 jobs, 2026-12-31
+ashby          bureau                         Bureau  # 1 jobs, 2026-12-31
+ashby          burga                          BURGA  # 1 jobs, 2026-12-31
+ashby          centreforeffectivealtruism     Centre for Effective Altruism  # 3 jobs, 2026-12-31
+ashby          circle                         Circle So  # 2 jobs, 2026-12-31
+ashby          clickhouse                     Clickhouse  # 1 jobs, 2026-12-31
+ashby          cohere                         Cohere  # 1 jobs, 2026-12-31
+ashby          constructor                    Constructor  # 3 jobs, 2026-12-31
+ashby          crackenagi                     Cracken  # 1 jobs, 2026-12-31
+ashby          datafold                       Datafold  # 1 jobs, 2026-12-31
+ashby          doit                           Doit  # 1 jobs, 2026-12-31
+ashby          dourolabs.xyz                  Douro Labs  # 1 jobs, 2026-12-31
+ashby          duna                           Duna  # 2 jobs, 2026-12-31
+ashby          dune                           Dune  # 2 jobs, 2026-12-31
+ashby          eightsleep                     Eight Sleep  # 1 jobs, 2026-12-31
+ashby          elevenlabs                     ElevenLabs  # 2 jobs, 2026-12-31
+ashby          eneba                          Eneba  # 2 jobs, 2026-12-31
+ashby          engflow                        EngFlow  # 1 jobs, 2026-12-31
+ashby          fal-ai                         FAL AI  # 2 jobs, 2026-12-31
 ashby          finagra                        Finagra  # 1 jobs, 2026-12-29
 ashby          fmjobs                         FirstMate  # 3 jobs, 2026-12-29
 ashby          foxelligroup                   Foxelli Group  # 4 jobs, 2026-12-29
@@ -201,7 +200,7 @@ recruitee      transperfect4                  TransPerfect  # 2 jobs, 2026-12-31
 workable       360dialog-gmbh                 360dialog GmbH  # 2 jobs, 2026-12-31
 workable       adfix                          Adfix  # 1 jobs, 2026-12-31
 workable       alex-staff-agency-careers      Alex Staff Agency  # 1 jobs, 2026-12-31
-workable       keywords-intl1                 Keywords Studios  # 1 jobs, 2026-12-29
+workable       keywords-intl1                 Keywords Studios  # 1 jobs, 2026-12-31
 workable       meanpug                        MeanPug Digital  # 1 jobs, 2026-12-29
 workable       mmdsmart-ltd                   MMDSmart Ltd  # 1 jobs, 2026-12-29
 workable       toloka-ai                      Mindrift  # 4 jobs, 2026-12-27
