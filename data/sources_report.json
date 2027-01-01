@@ -1,10 +1,10 @@
 {
- "updated": "2027-01-01T12:52:14.608542+00:00",
- "shown_total": 1139,
+ "updated": "2027-01-01T22:17:33.042239+00:00",
+ "shown_total": 1144,
  "shown_real_estate_construction": 37,
  "shown_engineering": 15,
  "shown_hybrid_serbia": 26,
- "shown_from_found_companies": 377,
+ "shown_from_found_companies": 395,
  "skipped_country_in_title": [
   "Channel Partner Sales Executive, Japan (Canonical)",
   "Devices & IOT Field Engineering Manager (Americas) (Canonical)",
@@ -579,11 +579,15 @@
   "Deployment Manager - US (XYZ Reality)",
   "Country Manager (UK) (sa.global)",
   "Legal Practice Development Director, Americas (sa.global)",
+  "Director of Customer Experience - MS Dynamics 365 CE, US (Talentuch)",
+  "Senior MS Dynamics 365 BC Consultant, US (Talentuch)",
   "Head of Special Air Missions - US (Metrea)",
   "Head of Strategic Relations - Australia (Metrea)",
   "Outbound Account Executive, US (Amplemarket)",
   "AE Neocloud - UK (Backblaze)",
   "AI Workflow Engineer | LATAM (Backblaze)",
+  "Customer Success Manager, EU (Bidease)",
+  "Director of Customer Success, EU (Bidease)",
   "Sales Executive (USA) (Bitmovin)",
   "Associate Account Executive, UK & Ireland (Customer.io)",
   "Mid-Market Account Executive, Americas (Customer.io)",
@@ -872,17 +876,19 @@
   "Solution Architect - US (Stardog)",
   "Trust & Safety Legal Operations Specialist - US Remote (Hugging Face)",
   "Head of CX Sales, APAC (Zoom)",
+  "VP, Strategic Alliances - USA (EDB)",
   "Strategic Alliances Partnership Manager - United States (JumpCloud)",
   "Public Sector Partnerships Lead - France (Elevenlabs)",
   "Head of Business Development, LATAM (OpenAI)",
   "Manager, Business Development - Poland (Banyan Software)",
   "Community Field Strategist - Ireland (Huntress)",
   "Business Development Representative, Australia (GitLab)",
-  "Affiliate Marketing Manager (LATAM) (Acceleration Partners)",
+  "Staff Design Engineer - Americas (Ashby)",
   "Staff Design Engineer - UK (Ashby)",
   "Staff Design Engineer - EU (Ashby)",
   "Design Engineer - UK (Ashby)",
   "Design Engineer - EU (Ashby)",
+  "Account Manager, Japan (StackAdapt)",
   "Product Success Manager II (Teamworks Football, Professional, North America) (Teamworks)",
   "Strategic Account Manager, Firefox Enterprise (DACH) (Mozilla)",
   "Claims Experience Advocate, French Market (Netherlands or France remote) (Lemonade)",
@@ -892,15 +898,13 @@
   "Support Specialist - Tier 1 - US Remote (PerfectServe)",
   "Customer Success Advisor - US Remote (PerfectServe)",
   "Senior Customer Success Manager (Nordics & Benelux) (Kong Inc.)",
-  "Business Travel Consultant - Hebrew - Portugal (TripActions)",
-  "Business Travel Consultant - English - Remote Portugal (TripActions)",
-  "Account Manager (Remote - Mexico) (Housecall Pro)",
   "Chief Information Security Officer - Japan (Binance)",
   "Senior Data Engineer (TypeScript) - Real Estate - Brazil (Truelogic)",
   "Senior Data Engineer (TypeScript) - Real Estate - Mexico (Truelogic)",
   "Principal Solutions Architect, Japan (Nebius)",
   "Staff Platform Engineer - EU (Ashby)",
   "Senior Professional Services Engineer, Japan (GitLab)",
+  "Contract and Billing Specialist - USA (Samsara)",
   "Actuary, UK (Lemonade)",
   "Actuarial Associate, UK (Lemonade)",
   "Clinical Operations Lead (Australia) (Alimentiv)",
@@ -910,15 +914,11 @@
   "Complaints Specialist, UK (Lemonade)",
   "Commercial Counsel - US (Elevenlabs)",
   "Compliance Lead, Japan (Binance)",
+  "VP, Strategic Alliances - USA (EDB)",
+  "Content Marketing Strategist (Canada) (Brafton)",
   "Marketing Lead - US (Airalo)",
   "Outbound Account Development Representative - BeNeLux (Samsara)",
   "Performance Marketer (Remote - Poland) (EverAI)",
-  "Director, Paid Marketing - Subscription (US Remote) (DuckDuckGo)",
-  "Account Development Representative - Canada (Samsara)",
-  "Commercial Account Executive, Acquisition | Remote | Netherlands (Grafana Labs)",
-  "Strategic Alliances Partnership Manager - United States (JumpCloud)",
-  "Senior Solutions Engineer (DACH), Firefox Enterprise (Mozilla)",
-  "Head of GTM, Research Services | AI-Native Research (Remote US/EU) (Maze)",
   "Senior Manager, Value Creation (North America) (Valdera)",
   "Senior Product Manager, Panel (Remote, EU/UK) (Maze)",
   "Outbound Account Development Representative - BeNeLux (Samsara)",
@@ -928,15 +928,15 @@
   "Head of GTM, Research Services | AI-Native Research (Remote US/EU) (Maze)",
   "Regional Sales Director, Nordics (Sweden) (Kong Inc.)",
   "Enterprise Account Executive, Canada (GitLab)",
+  "Content Marketing Strategist (Canada) (Brafton)",
+  "Engineering Manager - Americas (Ashby)",
+  "Engineering Manager - Canada (Ashby)",
   "Staff Agent Engineer - US Remote (TRM Labs)",
   "Agent Engineer - US Remote (TRM Labs)",
   "Software Engineering Manager, Insurance (Hands-On) - Canada (NerdWallet)",
   "Senior Software Engineer, Product Engineering - UK (Ashby)",
   "Staff Software Engineer, Product Engineering - UK (Ashby)",
   "Staff Software Engineer, Product Engineering - EU (Ashby)",
-  "Senior Software Engineer, Product Engineering - EU (Ashby)",
-  "LLM Engineer — Post-Training (Remote - UK) (EverAI)",
-  "LLM Engineer — Post-Training (Remote - Netherlands) (EverAI)",
   "Senior Solution Architect - United States (JumpCloud)",
   "Database Support Engineer (APAC) (Supabase)",
   "Support Specialist - Tier 1 - US Remote (PerfectServe)",
@@ -945,7 +945,7 @@
   "Implementations Configuration Specialist - Canada (AutoFi)",
   "Technical Support Engineer, APAC (Jamf)",
   "Technical Account Manager (Mexico) (Samsara)",
-  "Senior Field Engineer - UK (Teleport)",
+  "Staff Design Engineer - Americas (Ashby)",
   "Staff Design Engineer - UK (Ashby)",
   "Staff Design Engineer - EU (Ashby)",
   "Design Engineer - UK (Ashby)",
@@ -1341,7 +1341,7 @@
   },
   "workable/supportyourapp": {
    "company": "SupportYourApp",
-   "fetched": 383,
+   "fetched": 377,
    "skipped_location": 265,
    "skipped_country_in_title": 101,
    "skipped_office": 3,
@@ -1353,16 +1353,16 @@
     "Lima, Peru (Remote)": 7,
     "Argentina (Remote)": 7,
     "Italy (Remote)": 7,
-    "Belgrade, Serbia (Remote)": 6,
     "Bucharest, Romania (Remote)": 6,
-    "Casablanca, Morocco (Remote)": 5,
-    "Yerevan, Armenia (Remote)": 5,
     "Mexico City, Mexico (Remote)": 5,
+    "Belgrade, Serbia (Remote)": 5,
     "Tunis, Tunisia (Remote)": 5,
-    "Tiranë, Albania (Remote)": 4,
-    "Johannesburg, South Africa (Remote)": 4
+    "San José, Costa Rica (Remote)": 4,
+    "Kingston, Jamaica (Remote)": 4,
+    "Mexico (Remote)": 4,
+    "Yerevan, Armenia (Remote)": 4
    },
-   "shown": 5
+   "shown": 4
   },
   "workable/telemedi": {
    "company": "Telemedi",
@@ -1532,7 +1532,7 @@
    "skipped_location": 230,
    "skipped_country_in_title": 12,
    "top_locations": {
-    "Amsterdam, Netherlands": 36,
+    "Amsterdam, Netherlands": 34,
     "United States": 32,
     "Remote - Europe": 25,
     "Amsterdam, Netherlands; Remote - Europe": 24,
@@ -1543,10 +1543,10 @@
     "Israel": 7,
     "Zurich, Switzerland": 7,
     "New Jersey, United States": 6,
+    "Amsterdam, Netherlands; London, United Kingdom": 6,
     "Oklahoma, United States": 5,
     "Independence, Missouri, United States": 5,
-    "Lappeenranta, Finland": 4,
-    "Béthune, Pas-de-Calais, France": 4
+    "Lappeenranta, Finland": 4
    },
    "shown": 40
   },
@@ -2121,18 +2121,18 @@
   },
   "discovered": {
    "company": "(found automatically)",
-   "boards": 190,
-   "fetched": 16041,
-   "errors": 1,
+   "boards": 192,
+   "fetched": 19264,
+   "errors": 0,
    "shown": 0
   },
   "himalayas": {
    "fetched": 300,
-   "shown": 269
+   "shown": 261
   },
   "jobicy": {
-   "fetched": 1274,
-   "shown": 23
+   "fetched": 1269,
+   "shown": 20
   },
   "remoteok": {
    "fetched": 100,
@@ -2141,10 +2141,10 @@
   "remotive": {
    "fetched": 9,
    "mode": "reused saved jobs (fetches only at the 04:17 and 16:17 UTC runs)",
-   "shown": 5
+   "shown": 4
   },
   "closed_at_company": {
-   "count": 40,
+   "count": 37,
    "jobs": [
     "Project Sceptrum - Multilingual AI Coding Evaluation Specialist - Korean (Welo Global, Jobicy)",
     "Project Sceptrum - Multilingual AI Coding Evaluation Specialist - Japanese (Welo Global, Jobicy)",
@@ -2176,21 +2176,18 @@
     "MSR Project - Japanese Quality Control (Welo Global, Jobicy)",
     "Ads Quality Rater - Farsi (Turkey) (Welo Global, Jobicy)",
     "Ads Quality Rater - Cantonese (Hong Kong) (Welo Global, Jobicy)",
-    "Account Executive - Enterprise - Financial Services (Elevenlabs, Jobicy)",
     "Ads Quality Rater - Thai (Thailand) (Welo Global, Jobicy)",
     "Ads Quality Rater - Malay (Malaysia) (Welo Global, Jobicy)",
     "Sterrennacht Catalan - Audio Transcription Adjudicator (Welo Global, Jobicy)",
     "German Language Quality Manager (Welo Global, Jobicy)",
-    "MSR Project - Chinese Culture Expert (V2) (Welo Global, Jobicy)",
-    "Ads Quality Rater - Catalan (Spain) (Welo Global, Jobicy)",
-    "Ads Quality Rater - Bulgarian (Bulgaria) (Welo Global, Jobicy)",
     "English to Serbian (Cyrillic) UI & Marketing Linguist (Welo Global, Himalayas)",
+    "(English C1) Customer Support Consultant (EMEA, Remote) (SupportYourApp, Himalayas)",
     "Unified Support Engineer (remote work) (CloudLinux, Himalayas)"
    ],
    "shown": 0
   },
   "jobicy_too_old": {
-   "count": 15,
+   "count": 13,
    "jobs": [
     "Architect II (CannonDesign)",
     "Senior Account Manager (IMA Financial Group)",
@@ -2201,8 +2198,6 @@
     "Manager, Government Pricing (Model N)",
     "Supervisor, Clinical Services (LPC, LCSW, PSY, LMFT) (Solari, Inc.)",
     "Crisis Specialist I (Solari, Inc.)",
-    "Associate, Payment Integrity (Oscar)",
-    "APP - Oscar Virtual Care (Part-time) (Oscar)",
     "Sr. Product Manager -Senior Living (PointClickCare)",
     "Electrical Assessor II (CannonDesign)",
     "Senior Product Manager – Agentic Platform (PointClickCare)",
@@ -2211,8 +2206,8 @@
    "shown": 0
   },
   "descriptions": {
-   "jobs_with_description": 1066,
-   "total_kb": 5807,
+   "jobs_with_description": 1072,
+   "total_kb": 5788,
    "shown": 0
   }
  }
