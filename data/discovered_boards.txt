@@ -39,104 +39,97 @@ ashby          elevenlabs                     ElevenLabs  # 2 jobs, 2026-12-31
 ashby          eneba                          Eneba  # 2 jobs, 2026-12-31
 ashby          engflow                        EngFlow  # 1 jobs, 2026-12-31
 ashby          fal-ai                         FAL AI  # 2 jobs, 2026-12-31
-ashby          finagra                        Finagra  # 1 jobs, 2026-12-29
-ashby          fmjobs                         FirstMate  # 3 jobs, 2026-12-29
-ashby          foxelligroup                   Foxelli Group  # 4 jobs, 2026-12-29
-ashby          fundamental                    Fundamental  # 1 jobs, 2026-12-29
-ashby          fundingo                       Fundingo  # 1 jobs, 2026-12-29
-ashby          futuremedia                    Future Media  # 2 jobs, 2026-12-29
-ashby          gorgias                        Gorgias  # 1 jobs, 2026-12-29
-ashby          gt-hq                          GT  # 1 jobs, 2026-12-29
-ashby          hauler-hero                    Hauler Hero Inc.  # 1 jobs, 2026-12-29
-ashby          heymilo                        HeyMilo  # 1 jobs, 2026-12-29
-ashby          hightouch-inc                  Hightouch  # 1 jobs, 2026-12-29
-ashby          hrs                            HRS  # 1 jobs, 2026-12-29
-ashby          ideasoft                       Ideasoft  # 1 jobs, 2026-12-29
-ashby          inbeat-agency                  inBeat  # 1 jobs, 2026-12-29
-ashby          inworld-ai                     Inworld AI  # 1 jobs, 2026-12-29
-ashby          ispeedtolead                   Ispeedtolead  # 3 jobs, 2026-12-29
-ashby          jua                            Jua  # 1 jobs, 2026-12-29
-ashby          kiddom                         Kiddom  # 1 jobs, 2026-12-29
-ashby          kissmyapps                     Kiss My Apps  # 1 jobs, 2026-12-29
-ashby          langchain                      LangChain  # 2 jobs, 2026-12-29
-ashby          lemon-io                       Lemon.io  # 1 jobs, 2026-12-29
-ashby          lido.fi                        Lido  # 1 jobs, 2026-12-29
-ashby          linear                         Linear  # 1 jobs, 2026-12-29
-ashby          livekit                        LiveKit  # 2 jobs, 2026-12-29
-ashby          luminovo                       Luminovo  # 1 jobs, 2026-12-29
-ashby          makai-labs                     Makai Labs  # 1 jobs, 2026-12-29
-ashby          menlosecurity                  Menlo Security  # 2 jobs, 2026-12-29
-ashby          mimica                         Mimica  # 4 jobs, 2026-12-29
-ashby          n8n                            n8n  # 15 jobs, 2026-12-29
-ashby          nebuly                         Nebuly  # 2 jobs, 2026-12-29
-ashby          nevis                          Nevis  # 1 jobs, 2026-12-29
-ashby          oktoberagency                  OKTOBER  # 4 jobs, 2026-12-29
-ashby          opsmill                        OpsMill  # 2 jobs, 2026-12-29
-ashby          ouster                         Ouster  # 1 jobs, 2026-12-29
-ashby          oyster                         Oyster  # 2 jobs, 2026-12-29
-ashby          paymentology                   Paymentology  # 1 jobs, 2026-12-29
-ashby          pebl                           Pebl  # 1 jobs, 2026-12-29
-ashby          pencil                         Pencil  # 2 jobs, 2026-12-29
-ashby          percona                        Percona  # 6 jobs, 2026-12-29
-ashby          perplexity                     Perplexity  # 3 jobs, 2026-12-29
-ashby          pocket                         Pocket (YC W26)  # 1 jobs, 2026-12-29
-ashby          poolside                       Poolside  # 1 jobs, 2026-12-29
-ashby          pragmatike                     Pragmatike  # 5 jobs, 2026-12-29
-ashby          prevail-fund                   Prevail Fund  # 2 jobs, 2026-12-29
-ashby          qdrant.tech                    Qdrant  # 1 jobs, 2026-12-29
-ashby          qonto                          Qonto  # 2 jobs, 2026-12-29
-ashby          realitydefender                Reality Defender  # 1 jobs, 2026-12-29
-ashby          resend                         Resend  # 4 jobs, 2026-12-29
-ashby          revenuecat                     RevenueCat  # 3 jobs, 2026-12-29
-ashby          rewind                         Rewind  # 1 jobs, 2026-12-29
-ashby          rho                            Rho  # 2 jobs, 2026-12-29
-ashby          rime                           Rime Labs  # 1 jobs, 2026-12-29
-ashby          rivianvw.tech                  Rivian and Volkswagen Group Technologies  # 5 jobs, 2026-12-29
-ashby          robco                          RobCo  # 1 jobs, 2026-12-29
-ashby          rwazi                          Rwazi, Inc.  # 14 jobs, 2026-12-29
-ashby          salmon-group                   Salmon Group  # 2 jobs, 2026-12-29
-ashby          sanity                         Sanity  # 2 jobs, 2026-12-29
-ashby          scribe                         Scribe  # 1 jobs, 2026-12-29
-ashby          secfix                         Secfix  # 1 jobs, 2026-12-29
-ashby          siena                          Siena  # 1 jobs, 2026-12-29
-ashby          solanalabs                     Solana Labs  # 1 jobs, 2026-12-29
-ashby          solidgate                      Solidgate  # 2 jobs, 2026-12-29
-ashby          splitmetrics                   SplitMetrics  # 2 jobs, 2026-12-29
-ashby          squads                         Squads  # 1 jobs, 2026-12-29
-ashby          sunrise                        Sunrise Robotics  # 1 jobs, 2026-12-29
-ashby          synthesia                      Synthesia  # 2 jobs, 2026-12-29
-ashby          terra                          TERRA  # 3 jobs, 2026-12-29
-ashby          testgorilla                    TestGorilla  # 1 jobs, 2026-12-29
-ashby          the-studio                     The Utopia Venture Platform  # 1 jobs, 2026-12-29
-ashby          toogeza                        Toogeza  # 5 jobs, 2026-12-29
-ashby          trm-labs                       TRM Labs  # 3 jobs, 2026-12-30
-ashby          unicornpro                     Unicorn Pro  # 1 jobs, 2026-12-30
-ashby          vClusterLabs                   vCluster Labs  # 3 jobs, 2026-12-30
-ashby          vinci                          Vinci  # 1 jobs, 2026-12-30
-ashby          voodoo                         Voodoo  # 3 jobs, 2026-12-30
-ashby          whisk                          Whisk  # 1 jobs, 2026-12-30
-ashby          whitecircle                    White Circle  # 1 jobs, 2026-12-30
-ashby          wundergraph                    WunderGraph  # 1 jobs, 2026-12-30
-ashby          xyz-reality                    XYZ Reality  # 1 jobs, 2026-12-30
-breezy         20four7va                      20four7VA  # 15 jobs, 2026-12-30
-breezy         20four7va.test                 20four7VA  # 15 jobs, 2026-12-30
-breezy         a-hiringgroup                  A Hiring Group  # 3 jobs, 2026-12-30
-breezy         appleseed                      Appleseed  # 1 jobs, 2026-12-30
-breezy         bridger-aerospace              Bridger Aerospace  # 1 jobs, 2026-12-30
-breezy         duolingo                       Duolingo  # 2 jobs, 2026-12-30
-breezy         euler                          EULER  # 8 jobs, 2026-12-30
-breezy         insightful                     Insightful  # 1 jobs, 2026-12-30
-breezy         jibble-group                   Jibble  # 3 jobs, 2026-12-30
-breezy         laulau                         LAULAU  # 12 jobs, 2026-12-30
-breezy         park-west-gallery              Park West Gallery  # 2 jobs, 2026-12-30
-breezy         pathways                       Reliant  # 3 jobs, 2026-12-30
-breezy         prime-coalition                Prime Coalition  # 1 jobs, 2026-12-30
-breezy         proper-expression              ProperExpression  # 2 jobs, 2026-12-30
-breezy         reliant-intl                   Reliant Mission  # 2 jobs, 2026-12-30
-breezy         sa-global                      sa.global  # 1 jobs, 2026-12-30
-breezy         showami                        Showami  # 1 jobs, 2026-12-30
-breezy         sponsorunited                  SponsorUnited  # 1 jobs, 2026-12-30
-breezy         startupblink                   StartupBlink  # 1 jobs, 2026-12-30
+ashby          finagra                        Finagra  # 1 jobs, 2027-01-01
+ashby          fmjobs                         FirstMate  # 3 jobs, 2027-01-01
+ashby          foxelligroup                   Foxelli Group  # 4 jobs, 2027-01-01
+ashby          fundamental                    Fundamental  # 1 jobs, 2027-01-01
+ashby          futuremedia                    Future Media  # 2 jobs, 2027-01-01
+ashby          gorgias                        Gorgias  # 1 jobs, 2027-01-01
+ashby          gt-hq                          GT  # 1 jobs, 2027-01-01
+ashby          hightouch-inc                  Hightouch  # 1 jobs, 2027-01-01
+ashby          hrs                            HRS  # 1 jobs, 2027-01-01
+ashby          inbeat-agency                  inBeat  # 1 jobs, 2027-01-01
+ashby          inworld-ai                     Inworld AI  # 1 jobs, 2027-01-01
+ashby          ispeedtolead                   Ispeedtolead  # 3 jobs, 2027-01-01
+ashby          jua                            Jua  # 1 jobs, 2027-01-01
+ashby          kiddom                         Kiddom  # 1 jobs, 2027-01-01
+ashby          kissmyapps                     Kiss My Apps  # 1 jobs, 2027-01-01
+ashby          langchain                      LangChain  # 1 jobs, 2027-01-01
+ashby          lemon-io                       Lemon.io  # 1 jobs, 2027-01-01
+ashby          linear                         Linear  # 1 jobs, 2027-01-01
+ashby          livekit                        LiveKit  # 1 jobs, 2027-01-01
+ashby          luminovo                       Luminovo  # 1 jobs, 2027-01-01
+ashby          makai-labs                     Makai Labs  # 1 jobs, 2027-01-01
+ashby          menlosecurity                  Menlo Security  # 2 jobs, 2027-01-01
+ashby          mimica                         Mimica  # 4 jobs, 2027-01-01
+ashby          n8n                            n8n  # 12 jobs, 2027-01-01
+ashby          nebuly                         Nebuly  # 2 jobs, 2027-01-01
+ashby          nevis                          Nevis  # 1 jobs, 2027-01-01
+ashby          oktoberagency                  OKTOBER  # 4 jobs, 2027-01-01
+ashby          opsmill                        OpsMill  # 2 jobs, 2027-01-01
+ashby          ouster                         Ouster  # 1 jobs, 2027-01-01
+ashby          paymentology                   Paymentology  # 1 jobs, 2027-01-01
+ashby          pebl                           Pebl  # 1 jobs, 2027-01-01
+ashby          pencil                         Pencil  # 2 jobs, 2027-01-01
+ashby          percona                        Percona  # 5 jobs, 2027-01-01
+ashby          perplexity                     Perplexity  # 3 jobs, 2027-01-01
+ashby          pocket                         Pocket (YC W26)  # 1 jobs, 2027-01-01
+ashby          poolside                       Poolside  # 1 jobs, 2027-01-01
+ashby          pragmatike                     Pragmatike  # 5 jobs, 2027-01-01
+ashby          prevail-fund                   Prevail Fund  # 2 jobs, 2027-01-01
+ashby          qdrant.tech                    Qdrant  # 1 jobs, 2027-01-01
+ashby          qonto                          Qonto  # 1 jobs, 2027-01-01
+ashby          realitydefender                Reality Defender  # 1 jobs, 2027-01-01
+ashby          resend                         Resend  # 5 jobs, 2027-01-01
+ashby          revenuecat                     RevenueCat  # 3 jobs, 2027-01-01
+ashby          rewind                         Rewind  # 1 jobs, 2027-01-01
+ashby          rho                            Rho  # 2 jobs, 2027-01-01
+ashby          rime                           Rime Labs  # 1 jobs, 2027-01-01
+ashby          rivianvw.tech                  Rivian and Volkswagen Group Technologies  # 5 jobs, 2027-01-01
+ashby          robco                          RobCo  # 1 jobs, 2027-01-01
+ashby          rwazi                          Rwazi, Inc.  # 14 jobs, 2027-01-01
+ashby          salmon-group                   Salmon Group  # 1 jobs, 2027-01-01
+ashby          sanity                         Sanity  # 2 jobs, 2027-01-01
+ashby          scribe                         Scribe  # 1 jobs, 2027-01-01
+ashby          secfix                         Secfix  # 1 jobs, 2027-01-01
+ashby          solanalabs                     Solana Labs  # 1 jobs, 2027-01-01
+ashby          solidgate                      Solidgate  # 2 jobs, 2027-01-01
+ashby          splitmetrics                   SplitMetrics  # 2 jobs, 2027-01-01
+ashby          squads                         Squads  # 1 jobs, 2027-01-01
+ashby          sunrise                        Sunrise Robotics  # 1 jobs, 2027-01-01
+ashby          synthesia                      Synthesia  # 2 jobs, 2027-01-01
+ashby          terra                          TERRA  # 3 jobs, 2027-01-01
+ashby          testgorilla                    TestGorilla  # 1 jobs, 2027-01-01
+ashby          the-flex                       The Flex  # 6 jobs, 2027-01-01
+ashby          the-studio                     The Utopia Venture Platform  # 1 jobs, 2027-01-01
+ashby          toogeza                        Toogeza  # 5 jobs, 2027-01-01
+ashby          trm-labs                       TRM Labs  # 3 jobs, 2027-01-01
+ashby          unicornpro                     Unicorn Pro  # 1 jobs, 2027-01-01
+ashby          vClusterLabs                   vCluster Labs  # 3 jobs, 2027-01-01
+ashby          vinci                          Vinci  # 1 jobs, 2027-01-01
+ashby          voodoo                         Voodoo  # 2 jobs, 2027-01-01
+ashby          whisk                          Whisk  # 1 jobs, 2027-01-01
+ashby          whitecircle                    White Circle  # 1 jobs, 2027-01-01
+ashby          wundergraph                    WunderGraph  # 1 jobs, 2027-01-01
+ashby          xyz-reality                    XYZ Reality  # 1 jobs, 2027-01-01
+breezy         20four7va                      20four7VA  # 15 jobs, 2027-01-01
+breezy         20four7va.test                 20four7VA  # 15 jobs, 2027-01-01
+breezy         a-hiringgroup                  A Hiring Group  # 3 jobs, 2027-01-01
+breezy         appleseed                      Appleseed  # 1 jobs, 2027-01-01
+breezy         duolingo                       Duolingo  # 2 jobs, 2027-01-01
+breezy         euler                          EULER  # 7 jobs, 2027-01-01
+breezy         insightful                     Insightful  # 1 jobs, 2027-01-01
+breezy         jibble-group                   Jibble  # 3 jobs, 2027-01-01
+breezy         laulau                         LAULAU  # 12 jobs, 2027-01-01
+breezy         park-west-gallery              Park West Gallery  # 2 jobs, 2027-01-01
+breezy         pathways                       Reliant  # 3 jobs, 2027-01-01
+breezy         prime-coalition                Prime Coalition  # 1 jobs, 2027-01-01
+breezy         proper-expression              ProperExpression  # 2 jobs, 2027-01-01
+breezy         reliant-intl                   Reliant Mission  # 2 jobs, 2027-01-01
+breezy         sa-global                      sa.global  # 1 jobs, 2027-01-01
+breezy         showami                        Showami  # 1 jobs, 2027-01-01
+breezy         sponsorunited                  SponsorUnited  # 1 jobs, 2027-01-01
+breezy         startupblink                   StartupBlink  # 1 jobs, 2027-01-01
 breezy         superdispatch                  Super Dispatch  # 1 jobs, 2026-12-30
 breezy         transparent-hiring             Transparent Hiring  # 1 jobs, 2026-12-30
 breezy         veta-virtual-inc               Veta Virtual  # 3 jobs, 2026-12-30
