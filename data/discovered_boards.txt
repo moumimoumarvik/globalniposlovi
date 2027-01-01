@@ -130,18 +130,20 @@ breezy         sa-global                      sa.global  # 1 jobs, 2027-01-01
 breezy         showami                        Showami  # 1 jobs, 2027-01-01
 breezy         sponsorunited                  SponsorUnited  # 1 jobs, 2027-01-01
 breezy         startupblink                   StartupBlink  # 1 jobs, 2027-01-01
-breezy         superdispatch                  Super Dispatch  # 1 jobs, 2026-12-30
-breezy         transparent-hiring             Transparent Hiring  # 1 jobs, 2026-12-30
-breezy         veta-virtual-inc               Veta Virtual  # 3 jobs, 2026-12-30
-breezy         world-renew                    World Renew  # 1 jobs, 2026-12-30
-greenhouse     84674th44metrea9999            Metrea  # 1 jobs, 2026-12-30
-greenhouse     a3c41b8b71eff8c4               Ivanti  # 1 jobs, 2026-12-30
-greenhouse     alemnafora                     Naphora Games Group  # 1 jobs, 2026-12-30
-greenhouse     amplemarket                    Amplemarket  # 1 jobs, 2026-12-30
-greenhouse     backblaze                      Backblaze  # 1 jobs, 2026-12-28
-greenhouse     baublebar                      BaubleBar  # 1 jobs, 2026-12-28
-greenhouse     benjamin                       Benjamin  # 1 jobs, 2026-12-28
-greenhouse     bitmovin                       Bitmovin  # 2 jobs, 2026-12-28
+breezy         superdispatch                  Super Dispatch  # 2 jobs, 2027-01-01
+breezy         talentuch                      Talentuch  # 1 jobs, 2027-01-01
+breezy         transparent-hiring             Transparent Hiring  # 1 jobs, 2027-01-01
+breezy         veta-virtual-inc               Veta Virtual  # 3 jobs, 2027-01-01
+breezy         world-renew                    World Renew  # 1 jobs, 2027-01-01
+greenhouse     84674th44metrea9999            Metrea  # 1 jobs, 2027-01-01
+greenhouse     a3c41b8b71eff8c4               Ivanti  # 1 jobs, 2027-01-01
+greenhouse     alemnafora                     Naphora Games Group  # 1 jobs, 2027-01-01
+greenhouse     amplemarket                    Amplemarket  # 1 jobs, 2027-01-01
+greenhouse     backblaze                      Backblaze  # 1 jobs, 2027-01-01
+greenhouse     benjamin                       Benjamin  # 1 jobs, 2027-01-01
+greenhouse     bidease                        Bidease  # 1 jobs, 2027-01-01
+greenhouse     bitmovin                       Bitmovin  # 2 jobs, 2027-01-01
+greenhouse     boosta                         Boosta  # 15 jobs, 2027-01-01
 greenhouse     customerio                     Customer.io  # 2 jobs, 2026-12-30
 greenhouse     defuselabs                     Defuse Labs  # 1 jobs, 2026-12-30
 greenhouse     easyship                       Easyship  # 2 jobs, 2026-12-30
