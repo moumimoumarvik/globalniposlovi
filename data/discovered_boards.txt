@@ -166,24 +166,26 @@ greenhouse     pindropsecurity                pindropsecurity  # 1 jobs, 2026-12
 greenhouse     pippintitle                    Pippin Title  # 3 jobs, 2026-12-26
 greenhouse     platacard                      Plata Card  # 4 jobs, 2026-12-26
 greenhouse     plative                        Plative  # 2 jobs, 2026-12-26
-lever          actian                         Actian  # 1 jobs, 2026-12-30
-lever          aisle_and_abroad               Aisles & Abroad  # 1 jobs, 2026-12-30
-lever          alimentiv-2                    Alimentiv  # 1 jobs, 2026-12-30
-lever          aogarciaagency                 AO Globe Life  # 9 jobs, 2026-12-30
-lever          coinmarketcap                  CoinMarketCap  # 1 jobs, 2026-12-30
-lever          crosslaketech                  Crosslake  # 1 jobs, 2026-12-30
-lever          distro                         Distro  # 1 jobs, 2026-12-30
-lever          doola                          doola  # 1 jobs, 2026-12-30
-lever          finn                           FINN  # 1 jobs, 2026-12-31
-lever          idt                            IDT  # 1 jobs, 2026-12-31
+greenhouse     sharegate                      ShareGate  # 1 jobs, 2027-01-02
+greenhouse     sharegateen                    Workleap  # 1 jobs, 2027-01-02
+greenhouse     smartcatplatforminc            Smartcat  # 3 jobs, 2027-01-02
+greenhouse     sonymusicentertainment         Sony Music Entertainment  # 5 jobs, 2027-01-02
+greenhouse     sportygroup                    Sportygroup  # 2 jobs, 2027-01-02
+lever          aisle_and_abroad               Aisles & Abroad  # 1 jobs, 2027-01-02
+lever          alimentiv-2                    Alimentiv  # 1 jobs, 2027-01-02
+lever          aogarciaagency                 AO Globe Life  # 9 jobs, 2027-01-02
+lever          coinmarketcap                  CoinMarketCap  # 1 jobs, 2027-01-02
+lever          doola                          doola  # 1 jobs, 2027-01-02
+lever          finn                           FINN  # 1 jobs, 2027-01-02
+lever          idt                            IDT  # 1 jobs, 2027-01-02
 lever          jobgether                      Jobgether  # 2 jobs, 2026-12-31
-lever          lingarogroup                   Lingaro Group  # 1 jobs, 2026-12-31
-lever          mangolanguage                  Mango Languages  # 1 jobs, 2026-12-31
-lever          massive-rocket                 Massive Rocket  # 2 jobs, 2026-12-31
-lever          provectus                      Provectus  # 3 jobs, 2026-12-31
-lever          superside                      Superside  # 1 jobs, 2026-12-31
-lever          sysdig                         Sysdig  # 2 jobs, 2026-12-31
-lever          toptal                         Toptal  # 1 jobs, 2026-12-31
+lever          lingarogroup                   Lingaro Group  # 1 jobs, 2027-01-02
+lever          mangolanguage                  Mango Languages  # 1 jobs, 2027-01-02
+lever          massive-rocket                 Massive Rocket  # 2 jobs, 2027-01-02
+lever          provectus                      Provectus  # 3 jobs, 2027-01-02
+lever          superside                      Superside  # 1 jobs, 2027-01-02
+lever          sysdig                         Sysdig  # 2 jobs, 2027-01-02
+lever          toptal                         Toptal  # 1 jobs, 2027-01-02
 recruitee      consulteer1                    Consulteer  # 1 jobs, 2026-12-31
 recruitee      infomedijidoo                  INFOMEDIJI d.o.o.  # 1 jobs, 2026-12-31
 recruitee      lvhglobal                      LVH Global Inc  # 3 jobs, 2026-12-29
