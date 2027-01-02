@@ -192,12 +192,13 @@ recruitee      lvhglobal                      LVH Global Inc  # 3 jobs, 2026-12-
 recruitee      mailerlite                     MailerLite  # 7 jobs, 2026-12-27
 recruitee      netconomy                      Netconomy GmbH  # 1 jobs, 2026-12-27
 recruitee      novacard                       NOVACARD  # 1 jobs, 2026-12-31
+recruitee      techbizglobal                  TechBiz Global GmbH  # 1 jobs, 2027-01-02
 recruitee      transperfect                   TransPerfect  # 2 jobs, 2026-12-31
 recruitee      transperfect4                  TransPerfect  # 2 jobs, 2026-12-31
-workable       360dialog-gmbh                 360dialog GmbH  # 2 jobs, 2026-12-31
-workable       adfix                          Adfix  # 1 jobs, 2026-12-31
-workable       alex-staff-agency-careers      Alex Staff Agency  # 1 jobs, 2026-12-31
-workable       keywords-intl1                 Keywords Studios  # 1 jobs, 2026-12-31
+workable       360dialog-gmbh                 360dialog GmbH  # 2 jobs, 2027-01-02
+workable       adfix                          Adfix  # 1 jobs, 2027-01-02
+workable       alex-staff-agency-careers      Alex Staff Agency  # 1 jobs, 2027-01-02
+workable       keywords-intl1                 Keywords Studios  # 1 jobs, 2027-01-02
 workable       meanpug                        MeanPug Digital  # 1 jobs, 2026-12-29
 workable       mmdsmart-ltd                   MMDSmart Ltd  # 1 jobs, 2026-12-29
 workable       toloka-ai                      Mindrift  # 4 jobs, 2026-12-27
