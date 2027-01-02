@@ -1,10 +1,10 @@
 {
- "updated": "2027-01-02T11:31:50.744936+00:00",
- "shown_total": 1145,
+ "updated": "2027-01-02T20:47:09.998062+00:00",
+ "shown_total": 1134,
  "shown_real_estate_construction": 37,
  "shown_engineering": 15,
  "shown_hybrid_serbia": 25,
- "shown_from_found_companies": 396,
+ "shown_from_found_companies": 385,
  "skipped_country_in_title": [
   "Channel Partner Sales Executive, Japan (Canonical)",
   "Devices & IOT Field Engineering Manager (Americas) (Canonical)",
@@ -621,7 +621,6 @@
   "[Job-33210] Senior Plataform Developer, DevSecOps & Security Automation, Brazil (Jobgether)",
   "Alpheratz - Finnish (Finland) Translation Quality Rater (Jobgether)",
   "Business Development Executive - IT (Remote - India) (Jobgether)",
-  "Commercial Account Executive - Benelux (Jobgether)",
   "Customer Success Manager - Remote, Portugal (Jobgether)",
   "Customer Success Manager - Remote, United Kingdom (Jobgether)",
   "Customer Support Representative - Dublin, Ireland (Jobgether)",
@@ -877,6 +876,7 @@
   "Solution Architect - US (Stardog)",
   "Trust & Safety Legal Operations Specialist - US Remote (Hugging Face)",
   "Head of CX Sales, APAC (Zoom)",
+  "Senior Channel Manager - Spain (Lightspeed Commerce)",
   "VP, Strategic Alliances - USA (EDB)",
   "Strategic Alliances Partnership Manager - United States (JumpCloud)",
   "Public Sector Partnerships Lead - France (Elevenlabs)",
@@ -894,8 +894,6 @@
   "Strategic Account Manager, Firefox Enterprise (DACH) (Mozilla)",
   "Claims Experience Advocate, French Market (Netherlands or France remote) (Lemonade)",
   "Technical Manager – Customer Success (AI Field Services | AI & ML) | USA (Neuron7.ai)",
-  "Senior Solution Architect - United States (JumpCloud)",
-  "Database Support Engineer (APAC) (Supabase)",
   "Cybersecurity Consultant - USA (CloudSEK)",
   "Chief Information Security Officer - Japan (Binance)",
   "Senior Data Engineer (TypeScript) - Real Estate - Brazil (Truelogic)",
@@ -912,6 +910,9 @@
   "Complaints Specialist, UK (Lemonade)",
   "Commercial Counsel - US (Elevenlabs)",
   "Compliance Lead, Japan (Binance)",
+  "Enterprise Account Executive - USA (CloudSEK)",
+  "Regional Sales Manager - LATAM (Echodyne)",
+  "Senior Channel Manager - Spain (Lightspeed Commerce)",
   "Performance Marketer (Remote - Turkey) (EverAI)",
   "Performance Marketer (Remote - Ukraine) (EverAI)",
   "Performance Marketer (Remote - Greece) (EverAI)",
@@ -921,17 +922,15 @@
   "Principal Sales Engineer - France (Zscaler)",
   "Enterprise Account Executive, Growth | Remote | Netherlands (Grafana Labs)",
   "VP, Strategic Alliances - USA (EDB)",
-  "Content Marketing Strategist (Canada) (Brafton)",
-  "Marketing Lead - US (Airalo)",
   "Senior Manager, Value Creation (North America) (Valdera)",
   "Senior Product Manager, Panel (Remote, EU/UK) (Maze)",
   "Project Manager, Delivery - Americas (Parallel Wireless)",
+  "Enterprise Account Executive - USA (CloudSEK)",
+  "Regional Sales Manager - LATAM (Echodyne)",
   "Channel Account Manager, APAC (UpGuard)",
   "Principal Sales Engineer - France (Zscaler)",
   "Enterprise Account Executive, Growth | Remote | Netherlands (Grafana Labs)",
   "Outbound Account Development Representative - BeNeLux (Samsara)",
-  "Account Development Representative - Canada (Samsara)",
-  "Commercial Account Executive, Acquisition | Remote | Netherlands (Grafana Labs)",
   "Content Marketing Strategist (Canada) (Brafton)",
   "Engineering Manager - Americas (Ashby)",
   "Engineering Manager - Canada (Ashby)",
@@ -945,7 +944,6 @@
   "Enterprise Support Engineer, APAC (Jamf)",
   "Support Engineer I | UK (ExtraHop)",
   "Implementations Configuration Specialist - Canada (AutoFi)",
-  "Technical Support Engineer, APAC (Jamf)",
   "Staff Design Engineer - Americas (Ashby)",
   "Staff Design Engineer - UK (Ashby)",
   "Staff Design Engineer - EU (Ashby)",
@@ -1529,11 +1527,11 @@
   },
   "greenhouse/nebius": {
    "company": "Nebius",
-   "fetched": 312,
-   "skipped_location": 230,
+   "fetched": 311,
+   "skipped_location": 229,
    "skipped_country_in_title": 12,
    "top_locations": {
-    "Amsterdam, Netherlands": 34,
+    "Amsterdam, Netherlands": 33,
     "United States": 32,
     "Remote - Europe": 25,
     "Amsterdam, Netherlands; Remote - Europe": 24,
@@ -2122,18 +2120,18 @@
   },
   "discovered": {
    "company": "(found automatically)",
-   "boards": 194,
-   "fetched": 19210,
+   "boards": 195,
+   "fetched": 19250,
    "errors": 0,
    "shown": 0
   },
   "himalayas": {
    "fetched": 300,
-   "shown": 258
+   "shown": 259
   },
   "jobicy": {
-   "fetched": 1275,
-   "shown": 23
+   "fetched": 1264,
+   "shown": 22
   },
   "remoteok": {
    "fetched": 100,
@@ -2141,11 +2139,11 @@
   },
   "remotive": {
    "fetched": 9,
-   "mode": "reused saved jobs (fetches only at the 04:17 and 16:17 UTC runs)",
+   "mode": "fetched",
    "shown": 4
   },
   "closed_at_company": {
-   "count": 29,
+   "count": 28,
    "jobs": [
     "Project Sceptrum - Multilingual AI Coding Evaluation Specialist - Korean (Welo Global, Jobicy)",
     "Project Sceptrum - Multilingual AI Coding Evaluation Specialist - Japanese (Welo Global, Jobicy)",
@@ -2154,7 +2152,7 @@
     "Sterrennacht Catalan - Audio Transcription Generalist (Welo Global, Jobicy)",
     "Alpheratz - Finnish (Finland) Translation Quality Rater (Welo Global, Jobicy)",
     "German to Swiss French - Life Sciences Linguist (Welo Global, Jobicy)",
-    "Threat Intelligence Analyst, Crypto (Transnational Crime Organizations) (TRM Labs, Jobicy)",
+    "Hydrus - Voice Contributor - Dutch (Netherlands) (Welo Global, Jobicy)",
     "Ads Quality Rater - Korean (Welo Global, Jobicy)",
     "Partner Lead Experience (Welo Global, Jobicy)",
     "Senior German Patent Linguist (Welo Global, Jobicy)",
@@ -2174,7 +2172,6 @@
     "Ads Quality Rater - Thai (Thailand) (Welo Global, Jobicy)",
     "Ads Quality Rater - Malay (Malaysia) (Welo Global, Jobicy)",
     "English to Serbian (Cyrillic) UI & Marketing Linguist (Welo Global, Himalayas)",
-    "(English C1) Customer Support Consultant (EMEA, Remote) (SupportYourApp, Himalayas)",
     "Unified Support Engineer (remote work) (CloudLinux, Himalayas)"
    ],
    "shown": 0
@@ -2187,7 +2184,7 @@
     "Staff Platform Security Engineer (100% Remote within Poland) (Docplanner)",
     "Staff Platform Security Engineer (100% Remote within Spain) (Docplanner)",
     "Senior Platform Engineer (100% Remote within Türkiye) (Docplanner)",
-    "Accounting Superheroes - Associates, Managers, Senior Managers (van den Boom &#038; Associates)",
+    "Accounting Superheroes - Associates, Managers, Senior Managers (van den Boom & Associates)",
     "Manager, Government Pricing (Model N)",
     "Supervisor, Clinical Services (LPC, LCSW, PSY, LMFT) (Solari, Inc.)",
     "Sr. Product Manager -Senior Living (PointClickCare)",
@@ -2197,8 +2194,8 @@
    "shown": 0
   },
   "descriptions": {
-   "jobs_with_description": 1076,
-   "total_kb": 5816,
+   "jobs_with_description": 1068,
+   "total_kb": 5762,
    "shown": 0
   }
  }
