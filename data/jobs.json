@@ -1,6 +1,6 @@
 {
- "updated": "2027-01-01T22:17:33.042239+00:00",
- "count": 1144,
+ "updated": "2027-01-02T02:45:55.223874+00:00",
+ "count": 1143,
  "jobs": [
   {
    "id": "himalayas-https-himalayas-app-companies-yousign-jobs-security-engineer",
@@ -20613,78 +20613,6 @@
    "eligible": "anywhere"
   },
   {
-   "id": "ashby-fal-ai-a2f0450a-d654-41a1-948e-601d402875e3",
-   "title": "Safety Operations",
-   "company": "FAL AI",
-   "location": "Remote - Global",
-   "type": "Full-time",
-   "level": "",
-   "category": "ops",
-   "async": false,
-   "salaryMin": null,
-   "salaryMax": null,
-   "currency": null,
-   "published": "2026-12-03T00:05:09.725000+00:00",
-   "url": "https://jobs.ashbyhq.com/fal-ai/a2f0450a-d654-41a1-948e-601d402875e3",
-   "source": "FAL AI",
-   "sourceUrl": "https://jobs.ashbyhq.com/fal-ai",
-   "excerpt": "fal is the generative media ecosystem powering the next generation of AI products. We build the infrastructure, tools, and model access that teams need to move from idea to production, and do it at scale without…",
-   "tags": [
-    "Operations"
-   ],
-   "serbian": false,
-   "eligible": "anywhere",
-   "d": 26
-  },
-  {
-   "id": "workable-lago-1-AF5D4FA753",
-   "title": "Amazon Advertising Strategist",
-   "company": "Lago",
-   "location": "Serbia (Remote)",
-   "type": "Full-time",
-   "level": "",
-   "category": "marketing",
-   "async": false,
-   "salaryMin": null,
-   "salaryMax": null,
-   "currency": null,
-   "published": "2026-12-03T00:00:00+00:00",
-   "url": "https://apply.workable.com/j/AF5D4FA753",
-   "source": "Lago",
-   "sourceUrl": "https://apply.workable.com/lago-1/",
-   "excerpt": "",
-   "tags": [
-    "E commerce"
-   ],
-   "serbian": false,
-   "eligible": "serbia",
-   "d": 17
-  },
-  {
-   "id": "workable-lago-1-E3D6575AF7",
-   "title": "Front-end Engineer | Talent Marketplace",
-   "company": "Lago",
-   "location": "Serbia (Remote)",
-   "type": "Other",
-   "level": "",
-   "category": "software",
-   "async": false,
-   "salaryMin": null,
-   "salaryMax": null,
-   "currency": null,
-   "published": "2026-12-03T00:00:00+00:00",
-   "url": "https://apply.workable.com/j/E3D6575AF7",
-   "source": "Lago",
-   "sourceUrl": "https://apply.workable.com/lago-1/",
-   "excerpt": "",
-   "tags": [
-    "HireLago Talent Marketplace"
-   ],
-   "serbian": false,
-   "eligible": "serbia",
-   "d": 2
-  },
-  {
    "id": "greenhouse-canonical-5569916",
    "title": "Accountant",
    "company": "Canonical",
@@ -26564,6 +26492,30 @@
    "d": 26
   },
   {
+   "id": "workable-lago-1-AF5D4FA753",
+   "title": "Amazon Advertising Strategist",
+   "company": "Lago",
+   "location": "Serbia (Remote)",
+   "type": "Full-time",
+   "level": "",
+   "category": "marketing",
+   "async": false,
+   "salaryMin": null,
+   "salaryMax": null,
+   "currency": null,
+   "published": null,
+   "url": "https://apply.workable.com/j/AF5D4FA753",
+   "source": "Lago",
+   "sourceUrl": "https://apply.workable.com/lago-1/",
+   "excerpt": "",
+   "tags": [
+    "E commerce"
+   ],
+   "serbian": false,
+   "eligible": "serbia",
+   "d": 17
+  },
+  {
    "id": "workable-lago-1-3A89E40E6D",
    "title": "Amazon Brand Manager",
    "company": "Lago",
@@ -26730,6 +26682,30 @@
    "serbian": false,
    "eligible": "serbia",
    "d": 24
+  },
+  {
+   "id": "workable-lago-1-E3D6575AF7",
+   "title": "Front-end Engineer | Talent Marketplace",
+   "company": "Lago",
+   "location": "Serbia (Remote)",
+   "type": "Other",
+   "level": "",
+   "category": "software",
+   "async": false,
+   "salaryMin": null,
+   "salaryMax": null,
+   "currency": null,
+   "published": null,
+   "url": "https://apply.workable.com/j/E3D6575AF7",
+   "source": "Lago",
+   "sourceUrl": "https://apply.workable.com/lago-1/",
+   "excerpt": "",
+   "tags": [
+    "HireLago Talent Marketplace"
+   ],
+   "serbian": false,
+   "eligible": "serbia",
+   "d": 2
   },
   {
    "id": "workable-lago-1-1EF71212E9",
@@ -27862,7 +27838,7 @@
   },
   {
    "id": "ashby-whippy-32f11a25-0dc3-4572-877d-6c6938289234",
-   "title": "Quantitative Marketing Manager",
+   "title": "Marketing Manager",
    "company": "Whippy",
    "location": "Remote - Worldwide",
    "type": "Full-time",
@@ -27876,7 +27852,7 @@
    "url": "https://jobs.ashbyhq.com/whippy/32f11a25-0dc3-4572-877d-6c6938289234",
    "source": "Whippy",
    "sourceUrl": "https://jobs.ashbyhq.com/whippy",
-   "excerpt": "Hi, I'm David, CEO and co-founder of Whippy. I'm hiring a Quantitative Marketing Manager to own the story of what Whippy is worth to a staffing company, prove it with numbers, and turn it into deals, retention, and…",
+   "excerpt": "Remote | US Eastern hours | Full time Hi, I'm David, CEO and cofounder of Whippy. I'm hiring a Marketing Manager to own the story of what Whippy is worth to a staffing company, prove it with real numbers, and get it in…",
    "tags": [
     "Marketing"
    ],

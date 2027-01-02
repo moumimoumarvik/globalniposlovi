@@ -1,10 +1,10 @@
 {
- "updated": "2027-01-01T22:17:33.042239+00:00",
- "shown_total": 1144,
+ "updated": "2027-01-02T02:45:55.223874+00:00",
+ "shown_total": 1143,
  "shown_real_estate_construction": 37,
  "shown_engineering": 15,
  "shown_hybrid_serbia": 26,
- "shown_from_found_companies": 395,
+ "shown_from_found_companies": 394,
  "skipped_country_in_title": [
   "Channel Partner Sales Executive, Japan (Canonical)",
   "Devices & IOT Field Engineering Manager (Americas) (Canonical)",
@@ -934,9 +934,6 @@
   "Staff Agent Engineer - US Remote (TRM Labs)",
   "Agent Engineer - US Remote (TRM Labs)",
   "Software Engineering Manager, Insurance (Hands-On) - Canada (NerdWallet)",
-  "Senior Software Engineer, Product Engineering - UK (Ashby)",
-  "Staff Software Engineer, Product Engineering - UK (Ashby)",
-  "Staff Software Engineer, Product Engineering - EU (Ashby)",
   "Senior Solution Architect - United States (JumpCloud)",
   "Database Support Engineer (APAC) (Supabase)",
   "Support Specialist - Tier 1 - US Remote (PerfectServe)",
@@ -2131,7 +2128,7 @@
    "shown": 261
   },
   "jobicy": {
-   "fetched": 1269,
+   "fetched": 1263,
    "shown": 20
   },
   "remoteok": {
@@ -2144,7 +2141,7 @@
    "shown": 4
   },
   "closed_at_company": {
-   "count": 37,
+   "count": 32,
    "jobs": [
     "Project Sceptrum - Multilingual AI Coding Evaluation Specialist - Korean (Welo Global, Jobicy)",
     "Project Sceptrum - Multilingual AI Coding Evaluation Specialist - Japanese (Welo Global, Jobicy)",
@@ -2171,11 +2168,6 @@
     "English to Bulgarian Review Lead for UI, Marketing & Product Content (Welo Global, Jobicy)",
     "Project Beid - Korean E-commerce Product Matching Annotation Reviewer (Welo Global, Jobicy)",
     "MSR Project - Spanish (Spain) Quality Control (Welo Global, Jobicy)",
-    "MSR Project - Portuguese (Brazil) Quality Control (Welo Global, Jobicy)",
-    "MSR Project - Korean Quality Control (Welo Global, Jobicy)",
-    "MSR Project - Japanese Quality Control (Welo Global, Jobicy)",
-    "Ads Quality Rater - Farsi (Turkey) (Welo Global, Jobicy)",
-    "Ads Quality Rater - Cantonese (Hong Kong) (Welo Global, Jobicy)",
     "Ads Quality Rater - Thai (Thailand) (Welo Global, Jobicy)",
     "Ads Quality Rater - Malay (Malaysia) (Welo Global, Jobicy)",
     "Sterrennacht Catalan - Audio Transcription Adjudicator (Welo Global, Jobicy)",
@@ -2187,7 +2179,7 @@
    "shown": 0
   },
   "jobicy_too_old": {
-   "count": 13,
+   "count": 12,
    "jobs": [
     "Architect II (CannonDesign)",
     "Senior Account Manager (IMA Financial Group)",
@@ -2197,7 +2189,6 @@
     "Accounting Superheroes - Associates, Managers, Senior Managers (van den Boom &#038; Associates)",
     "Manager, Government Pricing (Model N)",
     "Supervisor, Clinical Services (LPC, LCSW, PSY, LMFT) (Solari, Inc.)",
-    "Crisis Specialist I (Solari, Inc.)",
     "Sr. Product Manager -Senior Living (PointClickCare)",
     "Electrical Assessor II (CannonDesign)",
     "Senior Product Manager – Agentic Platform (PointClickCare)",
@@ -2206,8 +2197,8 @@
    "shown": 0
   },
   "descriptions": {
-   "jobs_with_description": 1072,
-   "total_kb": 5788,
+   "jobs_with_description": 1071,
+   "total_kb": 5780,
    "shown": 0
   }
  }
